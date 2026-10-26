@@ -42,9 +42,14 @@ export async function FeaturedStock() {
           {t("all")}
         </Link>
       </Reveal>
-      <Reveal as="ul" stagger={0.12} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* En móvil, carrusel horizontal: seis tarjetas apiladas ocuparían varias pantallas */}
+      <Reveal
+        as="ul"
+        stagger={0.12}
+        className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+      >
         {vehicles.map((v) => (
-          <li key={v.id}>
+          <li key={v.id} className="w-[85%] flex-none snap-start sm:w-auto">
             <VehicleCard vehicle={v} />
           </li>
         ))}

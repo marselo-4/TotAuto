@@ -62,7 +62,7 @@ export default async function SellPage({ params }: Props) {
         </div>
 
         <aside className="lg:col-span-5">
-          <Reveal delay={0.1} className="sticky top-24 rounded-card border border-line bg-bg-elev p-7 md:p-9">
+          <Reveal delay={0.1} className="rounded-card lg:sticky lg:top-24 border border-line bg-bg-elev p-7 md:p-9">
             <p className="eyebrow mb-3">{t("form.eyebrow")}</p>
             <h2 className="display text-3xl md:text-4xl">{t("form.title")}</h2>
             <p className="mt-3 text-sm text-fg-muted">{t("form.text")}</p>

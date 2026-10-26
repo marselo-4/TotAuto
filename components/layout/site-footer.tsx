@@ -32,7 +32,7 @@ export function SiteFooter() {
           <li><Link href="/legal/cookies" className="hover:text-fg">{t("cookies")}</Link> · <CookieSettingsLink className="hover:text-fg" /></li>
         </ul>
       </div>
-      <div className="container-x flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 text-xs text-fg-faint">
+      <div className="container-x flex flex-wrap items-center justify-between gap-3 border-t border-line pb-24 pt-5 text-xs text-fg-faint md:pb-5">
         <span>© {new Date().getFullYear()} {t("rights")}</span>
         <NextLink href="/admin" className="hover:text-fg">{t("panel")}</NextLink>
       </div>

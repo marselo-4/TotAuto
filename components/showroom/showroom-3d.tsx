@@ -30,7 +30,7 @@ export function Showroom3D() {
   const can3d = mode === "high" || mode === "low";
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-bg-elev-2 md:aspect-[21/9]">
+    <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-bg-elev-2 sm:aspect-[16/10] md:aspect-[21/9]">
       {started && can3d ? (
         <>
           <ShowroomExplorer quality={mode === "high" ? "high" : "low"} spot={spot} />
@@ -48,7 +48,7 @@ export function Showroom3D() {
                 </button>
               ))}
             </div>
-            <p className="rounded-full bg-bg/70 px-3 py-1 text-xs text-fg-muted backdrop-blur">{t("hint")}</p>
+            <p className="hidden rounded-full bg-bg/70 px-3 py-1 text-xs text-fg-muted backdrop-blur sm:block">{t("hint")}</p>
           </div>
         </>
       ) : (

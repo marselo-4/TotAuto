@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLenis } from "lenis/react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -23,6 +24,23 @@ export function SiteHeader() {
   const locale = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const lenis = useLenis();
+
+  // Menú abierto: la página de fondo no se desplaza y Escape lo cierra
+  useEffect(() => {
+    if (!open) return;
+    lenis?.stop();
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      lenis?.start();
+      root.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, lenis]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-md">
@@ -85,13 +103,18 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" className="container-x border-t border-line bg-bg pb-6 pt-4 xl:hidden" aria-label="Principal móvil">
+        <nav
+          id="mobile-nav"
+          data-lenis-prevent
+          className="container-x h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-bg pb-8 pt-4 xl:hidden"
+          aria-label="Principal móvil"
+        >
           <ul className="flex flex-col gap-1">
             {NAV.map((item) => (
               <li key={item.key}>
                 <Link
                   href={item.href}
-                  className="block py-3 display text-3xl"
+                  className="block py-2.5 display text-[1.75rem] sm:py-3 sm:text-3xl"
                   onClick={() => setOpen(false)}
                 >
                   {t(item.key)}

@@ -30,7 +30,8 @@ export function StockFiltersBar({ makes, filters, count }: { makes: string[]; fi
 
   return (
     <div className={`flex flex-col gap-4 border-y border-line py-5 transition-opacity ${pending ? "opacity-60" : ""}`} aria-busy={pending}>
-      <div className="flex flex-wrap items-center gap-3">
+      {/* En móvil, rejilla de dos columnas; en pantallas mayores, píldoras en línea */}
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
         <Select label={t("filters.make")} value={filters.make ?? ""} onChange={(v) => set("marca", v)}>
           <option value="">{t("filters.anyMake")}</option>
           {makes.map((m) => (
@@ -60,13 +61,11 @@ export function StockFiltersBar({ makes, filters, count }: { makes: string[]; fi
           <option value="showroom">{t("filters.inStock")}</option>
           <option value="pedido">{t("filters.onDemand")}</option>
         </Select>
-        <div className="ms-auto flex items-center gap-3">
-          <Select label={t("filters.sort")} value={filters.sort ?? "featured"} onChange={(v) => set("orden", v === "featured" ? "" : v)}>
-            {SORT_OPTIONS.map((s) => (
-              <option key={s} value={s}>{t(`sort.${s}`)}</option>
-            ))}
-          </Select>
-        </div>
+        <Select label={t("filters.sort")} value={filters.sort ?? "featured"} onChange={(v) => set("orden", v === "featured" ? "" : v)} className="sm:ms-auto">
+          {SORT_OPTIONS.map((s) => (
+            <option key={s} value={s}>{t(`sort.${s}`)}</option>
+          ))}
+        </Select>
       </div>
       <div className="flex items-center gap-4 text-sm text-fg-muted">
         <span aria-live="polite">{t("filters.count", { count })}</span>
@@ -85,24 +84,28 @@ function Select({
   value,
   onChange,
   children,
+  className = "",
 }: {
+  className?: string;
   label: string;
   value: string;
   onChange: (v: string) => void;
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex items-center gap-2 rounded-full border border-line bg-bg-elev px-4 py-2 text-sm transition-colors focus-within:border-line-strong hover:border-line-strong">
-      <span className="text-fg-faint">{label}</span>
+    <label
+      className={`relative flex min-w-0 flex-col rounded-md border border-line bg-bg-elev px-3 py-2 text-sm transition-colors focus-within:border-line-strong hover:border-line-strong sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:px-4 ${className}`}
+    >
+      <span className="text-xs text-fg-faint sm:text-sm">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="cursor-pointer appearance-none bg-transparent pr-4 text-fg outline-none"
+        className="w-full min-w-0 cursor-pointer appearance-none truncate bg-transparent pr-5 text-fg outline-none sm:w-auto sm:pr-4"
         style={{ backgroundImage: "none" }}
       >
         {children}
       </select>
-      <span aria-hidden className="-ml-4 text-fg-faint">▾</span>
+      <span aria-hidden className="pointer-events-none absolute bottom-2.5 right-3 text-fg-faint sm:static sm:-ml-4">▾</span>
     </label>
   );
 }

@@ -93,11 +93,11 @@ export default async function VehiclePage({ params }: Props) {
         </nav>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <VehicleGallery images={images} make={v.make} />
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="eyebrow">{v.make}</p>
             <h1 className="display mt-2 text-4xl md:text-5xl">
               {v.model}
@@ -117,8 +117,8 @@ export default async function VehiclePage({ params }: Props) {
               <span>{stock(`gearbox.${v.gearbox}`)}</span>
             </div>
 
-            <div className="mt-8 flex items-end gap-3">
-              <p className="font-display tnum text-5xl">{formatPrice(v.price_eur, locale)}</p>
+            <div className="mt-8 flex flex-wrap items-end gap-3">
+              <p className="font-display tnum text-4xl sm:text-5xl">{formatPrice(v.price_eur, locale)}</p>
               {v.status === "reserved" && <span className="mb-2 rounded-sm bg-bg-elev-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider">{stock("reserved")}</span>}
               {v.status === "sold" && <span className="mb-2 rounded-sm bg-bg-elev-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider">{stock("sold")}</span>}
               {onDemand && v.status === "available" && <span className="mb-2 rounded-sm border border-line-strong px-3 py-1 text-xs font-semibold uppercase tracking-wider">{t("onDemand.badge")}</span>}
@@ -195,9 +195,9 @@ export default async function VehiclePage({ params }: Props) {
 
         {related.length > 0 && (
           <section className="mt-24">
-            <Reveal className="mb-8 flex items-end justify-between gap-6">
+            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
               <h2 className="display text-4xl md:text-5xl">{t("related")}</h2>
-              <Link href="/stock" className="text-sm text-fg-muted hover:text-fg">{t("backToStock")} →</Link>
+              <Link href="/stock" className="whitespace-nowrap text-sm text-fg-muted hover:text-fg">{t("backToStock")} →</Link>
             </Reveal>
             <Reveal as="ul" stagger={0.1} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (

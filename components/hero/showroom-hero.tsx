@@ -50,8 +50,8 @@ const subscribe = () => () => {};
 const getMode = () => (cachedMode ??= detectMode());
 const getServerMode = (): Mode => "pending";
 
-const btnPrimary = "rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink transition-opacity hover:opacity-90";
-const btnSecondary = "rounded-sm border border-line-strong px-6 py-3.5 btn-label transition-colors hover:border-fg";
+const btnPrimary = "rounded-sm bg-accent text-center px-6 py-3.5 btn-label text-accent-ink transition-opacity hover:opacity-90";
+const btnSecondary = "rounded-sm text-center border border-line-strong px-6 py-3.5 btn-label transition-colors hover:border-fg";
 
 export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: string[] }) {
   const section = useRef<HTMLElement>(null);
@@ -147,18 +147,18 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
                 stage === i + 1 ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               }`}
             >
-              <div className="container-x pb-16 md:pb-24">
+              <div className="container-x pb-10 md:pb-24">
                 <p className="eyebrow mb-4">{c.eyebrow}</p>
-                <h2 className="display max-w-4xl text-4xl md:text-6xl">{c.title}</h2>
-                {c.text && <p className="mt-5 max-w-lg text-fg-muted md:text-lg">{c.text}</p>}
+                <h2 className="display max-w-4xl text-[2rem] sm:text-4xl md:text-6xl">{c.title}</h2>
+                {c.text && <p className="mt-4 max-w-lg text-fg-muted md:mt-5 md:text-lg">{c.text}</p>}
                 {last ? (
-                  <div className={`${clickable} mt-8 flex flex-wrap gap-3`}>
+                  <div className={`${clickable} mt-7 grid gap-3 sm:mt-8 sm:flex sm:flex-wrap`}>
                     <Link href="/stock" className={btnPrimary}>{copy.ctaStock}</Link>
                     <Link href="/showroom" className={btnSecondary}>{copy.ctaVisit}</Link>
                   </div>
                 ) : (
                   c.cta && (
-                    <div className={`${clickable} mt-8`}>
+                    <div className={`${clickable} mt-7 grid sm:mt-8 sm:block`}>
                       <Link href={c.cta.href} className={btnPrimary}>{c.cta.label}</Link>
                     </div>
                   )
@@ -178,24 +178,27 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
 
 function HeroIntro({ copy, makes }: { copy: HeroCopy; makes: string[] }) {
   return (
-    <div className="container-x relative w-full pb-16 pt-40 md:pb-24">
-      <p className="eyebrow mb-6">{copy.eyebrow}</p>
-      <SplitReveal as="h1" className="display max-w-7xl text-[2.75rem] md:text-6xl lg:text-7xl xl:text-[5.5rem]" delay={0.15} masked={false}>
+    <div className="container-x relative w-full pb-8 pt-28 md:pb-24 md:pt-40">
+      <p className="eyebrow mb-4 md:mb-6">{copy.eyebrow}</p>
+      <SplitReveal as="h1" className="display max-w-7xl text-[2.25rem] sm:text-[2.75rem] md:text-6xl lg:text-7xl xl:text-[5.5rem]" delay={0.15} masked={false}>
         {copy.title}
       </SplitReveal>
-      <p className="mt-8 max-w-xl text-lg text-fg-muted md:text-xl">{copy.lead}</p>
-      <div className="mt-10 flex flex-wrap gap-3">
+      <p className="mt-5 max-w-xl text-fg-muted sm:text-lg md:mt-8 md:text-xl [@media(max-height:600px)]:hidden">{copy.lead}</p>
+      <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap md:mt-10">
         <Link href="/stock" className={btnPrimary}>{copy.ctaStock}</Link>
         <Link href="/importacion" className={btnSecondary}>{copy.ctaImport}</Link>
       </div>
       {makes.length > 0 && (
-        <nav aria-label={copy.findByMake} className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="eyebrow me-2">{copy.findByMake}</span>
+        <nav
+          aria-label={copy.findByMake}
+          className="-mx-[var(--gutter)] mt-6 flex items-center gap-2 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 md:mt-8 [&::-webkit-scrollbar]:hidden"
+        >
+          <span className="eyebrow me-2 shrink-0">{copy.findByMake}</span>
           {makes.map((m) => (
             <Link
               key={m}
               href={`/stock?marca=${encodeURIComponent(m)}`}
-              className="rounded-full border border-line bg-bg/40 px-3.5 py-1.5 text-sm text-fg-muted backdrop-blur transition-colors hover:border-fg hover:text-fg"
+              className="shrink-0 rounded-full border border-line bg-bg/40 px-3.5 py-1.5 text-sm text-fg-muted backdrop-blur transition-colors hover:border-fg hover:text-fg"
             >
               {m}
             </Link>
