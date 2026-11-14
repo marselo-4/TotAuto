@@ -44,10 +44,14 @@ function detectMode(): Mode {
   return "3d-high";
 }
 
+// Recorrido 3D desactivado temporalmente: mientras dura la obra del local se muestra la imagen
+// fija (póster). Cuando esté acabado y tengamos vídeo, se sustituye o se vuelve a poner a `true`.
+const HERO_3D_ENABLED = false;
+
 // El modo se detecta una vez en el cliente; en el servidor es "pending" (se renderiza el póster).
 let cachedMode: Mode | null = null;
 const subscribe = () => () => {};
-const getMode = () => (cachedMode ??= detectMode());
+const getMode = () => (cachedMode ??= HERO_3D_ENABLED ? detectMode() : "poster");
 const getServerMode = (): Mode => "pending";
 
 const btnPrimary = "rounded-sm bg-accent text-center px-6 py-3.5 btn-label text-accent-ink transition-opacity hover:opacity-90";
