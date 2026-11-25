@@ -2,9 +2,9 @@
 export const site = {
   name: "Tot Auto",
   legalEntity: "GUIXASGILS SL", // CIF y dirección fiscal pendientes
-  phone: "+34 690 609 107",
+  phone: "+34 746 084 202",
   // Número de WhatsApp del showroom (formato internacional sin "+")
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "34690609107",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "34746084202",
   email: "info@totauto.net",
   address: {
     street: "Av. Raval del Carme, 79",
