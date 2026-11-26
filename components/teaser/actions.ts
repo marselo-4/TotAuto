@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
 import { getLocale, getTranslations } from "next-intl/server";
+import { site } from "@/lib/site";
 
 const Schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -42,5 +43,37 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
     console.error("[waitlist]", error.message);
     return { status: "error", message: t("errorServer") };
   }
+
+  await notifyNewSignup({ name, email: email.toLowerCase(), phone: phone || null, locale });
   return { status: "ok" };
+}
+
+/**
+ * Aviso interno por email de cada alta nueva (Resend). Opcional: sin RESEND_API_KEY no hace
+ * nada. Si falla, el alta ya está guardada y el usuario ve éxito igualmente.
+ */
+async function notifyNewSignup(s: { name: string; email: string; phone: string | null; locale: string }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+  try {
+    const { Resend } = await import("resend");
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: process.env.LEADS_FROM ?? "Tot Auto <onboarding@resend.dev>",
+      to: process.env.LEADS_TO ?? site.email,
+      replyTo: s.email,
+      subject: `[Lista de espera] ${s.name}`,
+      text: [
+        "Nueva alta en la lista de espera de totauto.net",
+        "",
+        `Nombre: ${s.name}`,
+        `Email: ${s.email}`,
+        `Teléfono: ${s.phone ?? "(no lo ha dejado)"}`,
+        `Idioma: ${s.locale === "ca" ? "catalán" : "castellano"}`,
+      ].join("\n"),
+    });
+    if (error) console.error("[waitlist email]", error.message);
+  } catch (err) {
+    console.error("[waitlist email]", err);
+  }
 }
