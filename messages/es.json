@@ -2,12 +2,12 @@
   "meta": {
     "siteName": "Tot Auto",
     "defaultTitle": "Tot Auto · Showroom de deportivos y alta gama en Tàrrega",
-    "defaultDescription": "Pocos coches, todos elegidos. Deportivos y alta gama seleccionados, importación a medida y 40 años de oficio en el motor. Tàrrega, Lleida."
+    "defaultDescription": "Pocos coches, todos elegidos. Deportivos y alta gama seleccionados, coches a la carta importados a precio cerrado y 40 años de oficio en el motor. Tàrrega, Lleida."
   },
   "nav": {
     "stock": "Stock",
     "showroom": "Showroom",
-    "import": "Importación a medida",
+    "import": "Coches a la carta",
     "sell": "Vende tu coche",
     "about": "Nosotros",
     "contact": "Contacto",
@@ -38,10 +38,10 @@
         "cta": "Ver el stock"
       },
       "2": {
-        "eyebrow": "Importación a medida",
-        "title": "Y si no está, lo traemos.",
-        "text": "Lo buscamos en toda Europa, lo verificamos en origen y lo matriculamos. Precio cerrado antes de empezar.",
-        "cta": "Encargar una búsqueda"
+        "eyebrow": "Coches a la carta",
+        "title": "Y si no está, lo pides a la carta.",
+        "text": "Tú eliges modelo, año, kilómetros y equipamiento. Lo traemos de Europa con kilómetros certificados y precio cerrado antes de empezar.",
+        "cta": "Pedir un coche a la carta"
       },
       "3": {
         "eyebrow": "Tàrrega · Lleida",
@@ -55,31 +55,36 @@
       "all": "Ver todo el stock",
       "count": "{count, plural, =0 {Sin unidades publicadas} one {# coche disponible} other {# coches disponibles}}",
       "importLead": "¿No está el que buscas?",
-      "importCta": "Lo buscamos en toda Europa",
+      "importCta": "Pídelo a la carta",
       "emptyTitle": "Próximas llegadas.",
-      "emptyText": "Estamos renovando el stock. Dinos qué buscas y te avisamos en cuanto entre, o te lo traemos a medida.",
-      "emptyCta": "Encargar una búsqueda"
+      "emptyText": "Estamos renovando el stock. Dinos qué buscas y te avisamos en cuanto entre, o te lo traemos a la carta.",
+      "emptyCta": "Pedir un coche a la carta"
     },
     "import": {
-      "eyebrow": "Importación a medida",
-      "title": "El coche que buscas, encontrado.",
-      "lead": "Si no está en el showroom, lo buscamos en toda Europa. Lo verificamos, lo traemos y lo matriculamos. Tú solo eliges.",
+      "eyebrow": "Coches a la carta",
+      "title": "Tú lo eliges. Nosotros lo traemos.",
+      "lead": "Si no está en el showroom, lo pides a la carta: tú pones modelo, año, kilómetros y equipamiento; nosotros lo traemos de Europa, verificado y matriculado.",
       "imageAlt": "Sala trasera del showroom, zona de fotos",
+      "points": {
+        "0": "Precio cerrado",
+        "1": "20 % de entrada",
+        "2": "Km certificados"
+      },
       "steps": {
         "0": {
-          "title": "Nos cuentas qué quieres",
-          "text": "Modelo, versión, año, kilómetros, color. O una idea y te asesoramos."
+          "title": "Nos dices qué quieres",
+          "text": "Modelo, año, kilómetros máximos, equipamiento y presupuesto. O una idea y te asesoramos."
         },
         "1": {
-          "title": "Buscamos y verificamos",
-          "text": "Rastreamos el mercado europeo, revisamos historial y estado real del coche."
+          "title": "Te presentamos unidades",
+          "text": "De concesionarios oficiales, con historial revisado y el precio cerrado puesto en Tàrrega."
         },
         "2": {
-          "title": "Lo traemos listo para conducir",
-          "text": "Transporte, IVA, matriculación y papeles. Precio cerrado antes de empezar."
+          "title": "Reservas con el 20 %",
+          "text": "Lo compramos, lo traemos y lo matriculamos. Pagas el resto cuando lo recoges."
         }
       },
-      "cta": "Encargar una búsqueda"
+      "cta": "Pedir mi coche a la carta"
     },
     "stats": {
       "years": "años en el motor",
@@ -121,18 +126,18 @@
       "phone": "Teléfono",
       "cta": "Pedir cita"
     },
-    "ctaImport": "Importación a medida",
+    "ctaImport": "Coches a la carta",
     "findByMake": "Buscar por marca"
   },
   "pages": {
     "stock": {
       "title": "Stock",
-      "lead": "Deportivos y alta gama seleccionados uno a uno, verificados y listos para conducir. Si no está aquí, lo importamos a medida.",
+      "lead": "Deportivos y alta gama seleccionados uno a uno, verificados y listos para conducir. Si no está aquí, lo traemos a la carta.",
       "importCard": {
-        "eyebrow": "Importación a medida",
+        "eyebrow": "Coches a la carta",
         "title": "¿No está el que buscas?",
-        "text": "Lo buscamos en toda Europa, lo verificamos y lo traemos matriculado. Primeras propuestas en 48 h.",
-        "cta": "Encargar una búsqueda"
+        "text": "Tú eliges modelo, año, kilómetros y equipamiento. Lo traemos de Europa a precio cerrado, con un 20 % de entrada.",
+        "cta": "Pedir un coche a la carta"
       },
       "sellCard": {
         "eyebrow": "Compramos tu coche",
@@ -141,7 +146,7 @@
         "cta": "Pedir tasación"
       },
       "emptyTitle": "Ahora mismo no hay unidades publicadas.",
-      "emptyText": "Dinos qué buscas: lo tenemos a punto de entrar o lo traemos a medida."
+      "emptyText": "Dinos qué buscas: lo tenemos a punto de entrar o lo traemos a la carta."
     },
     "showroom": {
       "title": "El showroom",
@@ -189,52 +194,138 @@
       }
     },
     "import": {
-      "eyebrow": "Importación a medida",
-      "title": "El coche que buscas, encontrado.",
-      "lead": "Si no está en el showroom, lo buscamos en toda Europa. Lo verificamos, lo traemos y lo matriculamos. Tú solo eliges.",
+      "eyebrow": "Coches a la carta · Importación a medida",
+      "metaTitle": "Coches a la carta: importación de deportivos a precio cerrado",
+      "metaDescription": "Elige modelo, año, kilómetros y equipamiento. Lo traemos de concesionarios oficiales de Europa con kilómetros certificados, a precio cerrado y con un 20 % de entrada. Tàrrega, Lleida.",
+      "title": "Tú lo eliges. Nosotros lo traemos.",
+      "lead": "Dinos qué coche quieres: modelo, año, kilómetros y equipamiento. Lo localizamos en concesionarios oficiales de Europa, revisamos su historial y te lo entregamos en Tàrrega, matriculado y a precio cerrado.",
+      "cta": "Pedir mi coche a la carta",
+      "ctaWhatsapp": "Hablarlo por WhatsApp",
+      "whatsappMessage": "Hola, quiero pedir un coche a la carta. Busco: ",
       "imageAlt": "Sala trasera del showroom, zona de fotos",
-      "promise": {
-        "title": "Un precio cerrado antes de empezar.",
-        "text": "Sabrás lo que cuesta el coche puesto en Tàrrega, con transporte, impuestos y matriculación incluidos, antes de dar el primer paso. Sin sorpresas al final."
+      "facts": {
+        "0": {
+          "value": "Precio cerrado",
+          "label": "firmado antes de empezar"
+        },
+        "1": {
+          "value": "20 % de entrada",
+          "label": "y el resto, a la entrega"
+        },
+        "2": {
+          "value": "Km certificados",
+          "label": "e historial revisado"
+        },
+        "3": {
+          "value": "40 años",
+          "label": "en el sector del automóvil"
+        }
       },
-      "how": {
-        "eyebrow": "Cómo funciona",
-        "title": "Cuatro pasos, sin sobresaltos.",
-        "steps": {
+      "menu": {
+        "eyebrow": "La carta",
+        "title": "Pídelo como lo quieres.",
+        "text": "No te enseñamos lo que hay: buscamos lo que pides. Cuanto más concreto, mejor. Y si solo tienes una idea, te decimos qué versiones y qué años merecen la pena.",
+        "items": {
           "0": {
-            "title": "Nos cuentas qué quieres",
-            "text": "Modelo, versión, año, kilómetros, color, presupuesto. O una idea aproximada: te asesoramos sobre qué versiones y años merecen la pena."
+            "label": "Marca y modelo",
+            "hint": "911, M3, RS6, AMG GT…"
           },
           "1": {
-            "title": "Buscamos y seleccionamos",
-            "text": "Rastreamos los mercados alemán, belga, holandés e italiano. Te enviamos las mejores unidades con fotos, historial y precio final."
+            "label": "Año",
+            "hint": "a partir de cuál"
           },
           "2": {
-            "title": "Verificamos en origen",
-            "text": "Revisión mecánica y documental en el concesionario de origen: kilómetros, mantenimientos, golpes, equipamiento. Si no cuadra, no se compra."
+            "label": "Kilómetros",
+            "hint": "tu máximo"
           },
           "3": {
-            "title": "Lo traemos listo para conducir",
-            "text": "Transporte cerrado, IVA, ITV de importación, matriculación y tasas. Lo recoges en el showroom con placas españolas."
+            "label": "Equipamiento",
+            "hint": "lo imprescindible"
+          },
+          "4": {
+            "label": "Color y tapicería",
+            "hint": "si lo tienes claro"
+          },
+          "5": {
+            "label": "Presupuesto",
+            "hint": "puesto en Tàrrega"
           }
         }
       },
-      "includes": {
-        "eyebrow": "Qué incluye",
-        "title": "Todo lo que hay entre el anuncio y tu garaje.",
+      "why": {
+        "eyebrow": "Por qué a la carta",
+        "title": "Mejor coche, mejor precio y alguien que responde.",
         "items": {
-          "0": "Búsqueda y comparativa de unidades en toda Europa",
-          "1": "Verificación de historial y revisión técnica en origen",
-          "2": "Gestión de compra y pago seguro al vendedor",
-          "3": "Transporte en camión cerrado hasta Tàrrega",
-          "4": "IVA, impuesto de matriculación, ITV y placas",
-          "5": "Entrega en el showroom con la documentación al día"
+          "0": {
+            "title": "Equipamiento top",
+            "text": "En Europa hay más unidades y mejor configuradas. Elegimos las que llevan los extras que aquí casi no se encuentran."
+          },
+          "1": {
+            "title": "Mantenimiento al día",
+            "text": "Solo unidades con las revisiones hechas y documentadas. Lo que no se puede demostrar, no entra."
+          },
+          "2": {
+            "title": "Ahorro",
+            "text": "Más oferta y precios más ajustados que en el mercado español. Te enseñamos la comparativa antes de decidir."
+          },
+          "3": {
+            "title": "Origen de confianza",
+            "text": "Compramos en concesionarios oficiales o en profesionales con buena reputación contrastada."
+          },
+          "4": {
+            "title": "Historial y kilómetros",
+            "text": "Historial revisado y kilómetros certificados en cada coche, antes de comprarlo."
+          },
+          "5": {
+            "title": "40 años y un local",
+            "text": "No somos una web sin cara. Un showroom en Tàrrega y cuarenta años en el sector responden de cada entrega."
+          }
+        }
+      },
+      "how": {
+        "eyebrow": "Cómo funciona",
+        "title": "Cuatro pasos. Un solo precio.",
+        "steps": {
+          "0": {
+            "title": "Nos dices qué quieres",
+            "text": "Modelo, año, kilómetros máximos, equipamiento y presupuesto. Por formulario, por WhatsApp o en el showroom."
+          },
+          "1": {
+            "title": "Te presentamos unidades",
+            "text": "En 48 horas tienes las primeras propuestas: coches concretos con su historial, su equipamiento y el precio cerrado puesto en Tàrrega."
+          },
+          "2": {
+            "title": "Reservas con el 20 %",
+            "text": "Eliges, firmamos el encargo y pagas la entrada. Nosotros compramos el coche, lo traemos y lo matriculamos."
+          },
+          "3": {
+            "title": "Lo recoges en Tàrrega",
+            "text": "Con placas españolas y la documentación al día. Lo ves en el showroom y pagas el resto."
+          }
+        }
+      },
+      "terms": {
+        "eyebrow": "Condiciones",
+        "title": "Las cuentas, por delante.",
+        "items": {
+          "0": {
+            "title": "Precio cerrado",
+            "text": "El precio que firmas es el que pagas: coche, transporte, impuestos, ITV y matriculación. Sin extras al final."
+          },
+          "1": {
+            "title": "20 % de entrada",
+            "text": "En un encargo normal reservas con el 20 % del precio. El resto, cuando recoges el coche en Tàrrega."
+          },
+          "2": {
+            "title": "Más de 50.000 € o modelos raros",
+            "text": "En coches de más de 50.000 € y en modelos difíciles de encontrar, la entrada se estudia caso a caso. La sabrás antes de firmar nada."
+          }
         }
       },
       "timing": {
         "eyebrow": "Plazos",
-        "title": "Lo normal son cuatro a seis semanas.",
-        "text": "Depende del coche y de dónde esté. Las unidades disponibles en concesionario viajan en dos semanas; una búsqueda exigente puede llevar más. Te decimos el plazo real al cerrar el encargo.",
+        "title": "De cuatro a seis semanas.",
+        "text": "Depende del coche y de dónde esté. Te decimos el plazo real al cerrar el encargo.",
         "items": {
           "0": {
             "value": "48 h",
@@ -250,36 +341,88 @@
           }
         }
       },
+      "compare": {
+        "eyebrow": "La diferencia",
+        "title": "A la carta o por tu cuenta.",
+        "ours": "Coches a la carta",
+        "theirs": "Importar por tu cuenta",
+        "rows": {
+          "0": {
+            "topic": "Precio",
+            "ours": "Cerrado y firmado antes de empezar",
+            "theirs": "Vas sumando transporte, impuestos y tasas sobre la marcha"
+          },
+          "1": {
+            "topic": "Vendedor",
+            "ours": "Concesionario oficial o profesional con buena reputación",
+            "theirs": "Quien haya publicado el anuncio"
+          },
+          "2": {
+            "topic": "Kilómetros e historial",
+            "ours": "Certificados y revisados antes de comprar",
+            "theirs": "Lo que diga el anuncio"
+          },
+          "3": {
+            "topic": "Pago",
+            "ours": "20 % de entrada y el resto al recogerlo",
+            "theirs": "Todo por adelantado, a alguien que no conoces"
+          },
+          "4": {
+            "topic": "Papeles",
+            "ours": "Transporte, IVA, ITV y matriculación incluidos",
+            "theirs": "Gestorías, citas y semanas de trámites"
+          },
+          "5": {
+            "topic": "Si algo falla",
+            "ours": "Un local en Tàrrega y 40 años de oficio",
+            "theirs": "Un teléfono en otro país"
+          }
+        }
+      },
       "faq": {
         "eyebrow": "Preguntas",
         "title": "Lo que nos suelen preguntar.",
         "items": {
           "0": {
-            "q": "¿Sale más barato importar?",
-            "a": "En deportivos y alta gama, casi siempre: más oferta, más unidades con poco uso y precios más ajustados. Te enseñamos la comparativa con el mercado español antes de decidir."
+            "q": "¿Sale más barato que comprarlo aquí?",
+            "a": "En deportivos y alta gama, casi siempre: hay más oferta, más unidades con poco uso y precios más ajustados. Te enseñamos la comparativa con el mercado español antes de decidir."
           },
           "1": {
+            "q": "¿De dónde salen los coches?",
+            "a": "De concesionarios oficiales o de profesionales con buena reputación contrastada, sobre todo en Alemania. De cada unidad revisamos el historial y certificamos los kilómetros antes de comprarla."
+          },
+          "2": {
+            "q": "¿Qué pago y cuándo?",
+            "a": "En un encargo normal, el 20 % de entrada al cerrar el encargo y el resto a la entrega en Tàrrega. Todo por transferencia, con contrato y factura."
+          },
+          "3": {
+            "q": "¿Y si el coche pasa de 50.000 € o es un modelo raro?",
+            "a": "También lo traemos. En esos casos la entrada se estudia según el coche y te la decimos antes de firmar."
+          },
+          "4": {
+            "q": "¿Puede cambiar el precio una vez cerrado?",
+            "a": "No. El precio que firmas incluye el coche, el transporte, los impuestos, la ITV y la matriculación."
+          },
+          "5": {
             "q": "¿Qué pasa con la garantía?",
             "a": "La garantía oficial del fabricante es europea y sigue vigente en España. Para unidades fuera de garantía ofrecemos una garantía mecánica de 12 meses."
           },
-          "2": {
+          "6": {
             "q": "¿Puedo ver el coche antes de comprarlo?",
             "a": "Sí. Te enviamos fotos y vídeo detallados y, si quieres, organizamos la visita en origen. Y siempre puedes verlo en el showroom antes de pagar el resto."
-          },
-          "3": {
-            "q": "¿Qué pago y cuándo?",
-            "a": "Una señal al cerrar el encargo y el resto a la entrega en Tàrrega. Todo por transferencia, con contrato y factura de cada concepto."
           }
         }
       },
       "form": {
-        "eyebrow": "Encargo",
-        "title": "Dinos qué buscas.",
-        "text": "Te respondemos en 48 horas con las primeras propuestas y el precio estimado puesto en Tàrrega.",
+        "eyebrow": "Tu encargo",
+        "title": "Pide tu coche a la carta.",
+        "text": "Pedir propuestas no te compromete a nada. En 48 horas tienes las primeras unidades con su precio cerrado puesto en Tàrrega.",
         "model": "Marca y modelo que buscas",
-        "budget": "Presupuesto aproximado (€)",
         "year": "Año a partir de",
-        "messagePlaceholder": "Versión, color, kilómetros máximos, equipamiento imprescindible…"
+        "km": "Kilómetros máximos",
+        "budget": "Presupuesto aproximado (€)",
+        "messagePlaceholder": "Equipamiento imprescindible, versión, color, cambio…",
+        "or": "O si prefieres,"
       }
     },
     "sell": {
@@ -542,7 +685,7 @@
       "photo": "Foto"
     },
     "importHint": "¿Otra versión, color o kilometraje?",
-    "importHintCta": "Te lo buscamos a medida",
+    "importHintCta": "Te lo traemos a la carta",
     "whatsappMessageOnDemand": "Hola, me interesa encargar el {title} ({year}) que tenéis bajo pedido.",
     "onDemand": {
       "badge": "Bajo pedido",

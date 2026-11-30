@@ -18,7 +18,7 @@ const LeadSchema = z.object({
 
 const TYPE_LABEL: Record<z.infer<typeof LeadSchema>["type"], string> = {
   vehicle: "Pregunta por un coche",
-  import: "Encargo de importación a medida",
+  import: "Encargo de coche a la carta (importación)",
   sell: "Quiere vender su coche",
   contact: "Contacto general",
 };

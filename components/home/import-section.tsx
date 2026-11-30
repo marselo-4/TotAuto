@@ -7,6 +7,7 @@ import { SplitReveal } from "@/components/ui/split-reveal";
 export function ImportSection() {
   const t = useTranslations("home.import");
   const steps = [0, 1, 2] as const;
+  const points = [0, 1, 2] as const;
 
   return (
     <section className="border-y border-line bg-bg-elev">
@@ -26,6 +27,13 @@ export function ImportSection() {
             <p className="eyebrow mb-4">{t("eyebrow")}</p>
             <SplitReveal as="h2" className="display text-4xl md:text-5xl">{t("title")}</SplitReveal>
             <p className="mt-6 max-w-lg text-lg text-fg-muted">{t("lead")}</p>
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {points.map((i) => (
+                <li key={i} className="rounded-sm border border-accent/40 px-3 py-1.5 btn-label text-accent">
+                  {t(`points.${i}`)}
+                </li>
+              ))}
+            </ul>
           </Reveal>
           <Reveal as="ul" stagger={0.12} className="mt-10 grid gap-5" delay={0.15}>
             {steps.map((i) => (

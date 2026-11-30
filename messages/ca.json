@@ -2,12 +2,12 @@
   "meta": {
     "siteName": "Tot Auto",
     "defaultTitle": "Tot Auto · Showroom d'esportius i alta gamma a Tàrrega",
-    "defaultDescription": "Pocs cotxes, tots triats. Esportius i alta gamma seleccionats, importació a mida i 40 anys d'ofici al motor. Tàrrega, Lleida."
+    "defaultDescription": "Pocs cotxes, tots triats. Esportius i alta gamma seleccionats, cotxes a la carta importats a preu tancat i 40 anys d'ofici al motor. Tàrrega, Lleida."
   },
   "nav": {
     "stock": "Estoc",
     "showroom": "Showroom",
-    "import": "Importació a mida",
+    "import": "Cotxes a la carta",
     "sell": "Ven el teu cotxe",
     "about": "Nosaltres",
     "contact": "Contacte",
@@ -38,10 +38,10 @@
         "cta": "Veure l'estoc"
       },
       "2": {
-        "eyebrow": "Importació a mida",
-        "title": "I si no hi és, el portem.",
-        "text": "El busquem per tot Europa, el verifiquem a origen i el matriculem. Preu tancat abans de començar.",
-        "cta": "Encarregar una cerca"
+        "eyebrow": "Cotxes a la carta",
+        "title": "I si no hi és, el demanes a la carta.",
+        "text": "Tu tries model, any, quilòmetres i equipament. El portem d'Europa amb quilòmetres certificats i preu tancat abans de començar.",
+        "cta": "Demanar un cotxe a la carta"
       },
       "3": {
         "eyebrow": "Tàrrega · Lleida",
@@ -55,31 +55,36 @@
       "all": "Veure tot l'estoc",
       "count": "{count, plural, =0 {Sense unitats publicades} one {# cotxe disponible} other {# cotxes disponibles}}",
       "importLead": "No hi és el que busques?",
-      "importCta": "El busquem per tot Europa",
+      "importCta": "Demana'l a la carta",
       "emptyTitle": "Properes arribades.",
-      "emptyText": "Estem renovant l'estoc. Digue'ns què busques i t'avisem quan entri, o te'l portem a mida.",
-      "emptyCta": "Encarregar una cerca"
+      "emptyText": "Estem renovant l'estoc. Digue'ns què busques i t'avisem quan entri, o te'l portem a la carta.",
+      "emptyCta": "Demanar un cotxe a la carta"
     },
     "import": {
-      "eyebrow": "Importació a mida",
-      "title": "El cotxe que busques, trobat.",
-      "lead": "Si no és al showroom, el busquem per tot Europa. El verifiquem, el portem i el matriculem. Tu només tries.",
+      "eyebrow": "Cotxes a la carta",
+      "title": "Tu el tries. Nosaltres el portem.",
+      "lead": "Si no és al showroom, el demanes a la carta: tu hi poses model, any, quilòmetres i equipament; nosaltres el portem d'Europa, verificat i matriculat.",
       "imageAlt": "Sala del darrere del showroom, zona de fotos",
+      "points": {
+        "0": "Preu tancat",
+        "1": "20 % d'entrada",
+        "2": "Km certificats"
+      },
       "steps": {
         "0": {
-          "title": "Ens expliques què vols",
-          "text": "Model, versió, any, quilòmetres, color. O una idea i t'assessorem."
+          "title": "Ens dius què vols",
+          "text": "Model, any, quilòmetres màxims, equipament i pressupost. O una idea i t'assessorem."
         },
         "1": {
-          "title": "Busquem i verifiquem",
-          "text": "Rastregem el mercat europeu, revisem historial i estat real del cotxe."
+          "title": "Et presentem unitats",
+          "text": "De concessionaris oficials, amb historial revisat i el preu tancat posat a Tàrrega."
         },
         "2": {
-          "title": "El portem a punt per conduir",
-          "text": "Transport, IVA, matriculació i papers. Preu tancat abans de començar."
+          "title": "Reserves amb el 20 %",
+          "text": "El comprem, el portem i el matriculem. Pagues la resta quan el reculls."
         }
       },
-      "cta": "Encarregar una cerca"
+      "cta": "Demanar el meu cotxe a la carta"
     },
     "stats": {
       "years": "anys al motor",
@@ -121,18 +126,18 @@
       "phone": "Telèfon",
       "cta": "Demanar cita"
     },
-    "ctaImport": "Importació a mida",
+    "ctaImport": "Cotxes a la carta",
     "findByMake": "Cercar per marca"
   },
   "pages": {
     "stock": {
       "title": "Estoc",
-      "lead": "Esportius i alta gamma seleccionats un a un, verificats i a punt per conduir. Si no hi és, l'importem a mida.",
+      "lead": "Esportius i alta gamma seleccionats un a un, verificats i a punt per conduir. Si no hi és, el portem a la carta.",
       "importCard": {
-        "eyebrow": "Importació a mida",
+        "eyebrow": "Cotxes a la carta",
         "title": "No hi és el que busques?",
-        "text": "El busquem per tot Europa, el verifiquem i el portem matriculat. Primeres propostes en 48 h.",
-        "cta": "Encarregar una cerca"
+        "text": "Tu tries model, any, quilòmetres i equipament. El portem d'Europa a preu tancat, amb un 20 % d'entrada.",
+        "cta": "Demanar un cotxe a la carta"
       },
       "sellCard": {
         "eyebrow": "Comprem el teu cotxe",
@@ -141,7 +146,7 @@
         "cta": "Demanar taxació"
       },
       "emptyTitle": "Ara mateix no hi ha unitats publicades.",
-      "emptyText": "Digue'ns què busques: el tenim a punt d'entrar o el portem a mida."
+      "emptyText": "Digue'ns què busques: el tenim a punt d'entrar o el portem a la carta."
     },
     "showroom": {
       "title": "El showroom",
@@ -189,52 +194,138 @@
       }
     },
     "import": {
-      "eyebrow": "Importació a mida",
-      "title": "El cotxe que busques, trobat.",
-      "lead": "Si no és al showroom, el busquem per tot Europa. El verifiquem, el portem i el matriculem. Tu només tries.",
+      "eyebrow": "Cotxes a la carta · Importació a mida",
+      "metaTitle": "Cotxes a la carta: importació d'esportius a preu tancat",
+      "metaDescription": "Tria model, any, quilòmetres i equipament. El portem de concessionaris oficials d'Europa amb quilòmetres certificats, a preu tancat i amb un 20 % d'entrada. Tàrrega, Lleida.",
+      "title": "Tu el tries. Nosaltres el portem.",
+      "lead": "Digue'ns quin cotxe vols: model, any, quilòmetres i equipament. El localitzem en concessionaris oficials d'Europa, en revisem l'historial i te'l lliurem a Tàrrega, matriculat i a preu tancat.",
+      "cta": "Demanar el meu cotxe a la carta",
+      "ctaWhatsapp": "Parlar-ne per WhatsApp",
+      "whatsappMessage": "Hola, vull demanar un cotxe a la carta. Busco: ",
       "imageAlt": "Sala del darrere del showroom, zona de fotos",
-      "promise": {
-        "title": "Un preu tancat abans de començar.",
-        "text": "Sabràs què costa el cotxe posat a Tàrrega, amb transport, impostos i matriculació inclosos, abans de fer el primer pas. Sense sorpreses al final."
+      "facts": {
+        "0": {
+          "value": "Preu tancat",
+          "label": "signat abans de començar"
+        },
+        "1": {
+          "value": "20 % d'entrada",
+          "label": "i la resta, al lliurament"
+        },
+        "2": {
+          "value": "Km certificats",
+          "label": "i historial revisat"
+        },
+        "3": {
+          "value": "40 anys",
+          "label": "al sector de l'automoció"
+        }
       },
-      "how": {
-        "eyebrow": "Com funciona",
-        "title": "Quatre passos, sense ensurts.",
-        "steps": {
+      "menu": {
+        "eyebrow": "La carta",
+        "title": "Demana'l com el vols.",
+        "text": "No t'ensenyem el que hi ha: busquem el que demanes. Com més concret, millor. I si només tens una idea, et diem quines versions i quins anys valen la pena.",
+        "items": {
           "0": {
-            "title": "Ens expliques què vols",
-            "text": "Model, versió, any, quilòmetres, color, pressupost. O una idea aproximada: t'assessorem sobre quines versions i anys valen la pena."
+            "label": "Marca i model",
+            "hint": "911, M3, RS6, AMG GT…"
           },
           "1": {
-            "title": "Busquem i seleccionem",
-            "text": "Rastregem els mercats alemany, belga, holandès i italià. T'enviem les millors unitats amb fotos, historial i preu final."
+            "label": "Any",
+            "hint": "a partir de quin"
           },
           "2": {
-            "title": "Verifiquem a l'origen",
-            "text": "Revisió mecànica i documental al concessionari d'origen: quilòmetres, manteniments, cops, equipament. Si no quadra, no es compra."
+            "label": "Quilòmetres",
+            "hint": "el teu màxim"
           },
           "3": {
-            "title": "El portem a punt per conduir",
-            "text": "Transport tancat, IVA, ITV d'importació, matriculació i taxes. El reculls al showroom amb plaques espanyoles."
+            "label": "Equipament",
+            "hint": "l'imprescindible"
+          },
+          "4": {
+            "label": "Color i tapisseria",
+            "hint": "si ho tens clar"
+          },
+          "5": {
+            "label": "Pressupost",
+            "hint": "posat a Tàrrega"
           }
         }
       },
-      "includes": {
-        "eyebrow": "Què inclou",
-        "title": "Tot el que hi ha entre l'anunci i el teu garatge.",
+      "why": {
+        "eyebrow": "Per què a la carta",
+        "title": "Millor cotxe, millor preu i algú que respon.",
         "items": {
-          "0": "Cerca i comparativa d'unitats per tot Europa",
-          "1": "Verificació d'historial i revisió tècnica a l'origen",
-          "2": "Gestió de compra i pagament segur al venedor",
-          "3": "Transport en camió tancat fins a Tàrrega",
-          "4": "IVA, impost de matriculació, ITV i plaques",
-          "5": "Lliurament al showroom amb la documentació al dia"
+          "0": {
+            "title": "Equipament top",
+            "text": "A Europa hi ha més unitats i més ben configurades. Triem les que porten els extres que aquí gairebé no es troben."
+          },
+          "1": {
+            "title": "Manteniment al dia",
+            "text": "Només unitats amb les revisions fetes i documentades. El que no es pot demostrar, no entra."
+          },
+          "2": {
+            "title": "Estalvi",
+            "text": "Més oferta i preus més ajustats que al mercat espanyol. T'ensenyem la comparativa abans de decidir."
+          },
+          "3": {
+            "title": "Origen de confiança",
+            "text": "Comprem en concessionaris oficials o en professionals amb bona reputació contrastada."
+          },
+          "4": {
+            "title": "Historial i quilòmetres",
+            "text": "Historial revisat i quilòmetres certificats a cada cotxe, abans de comprar-lo."
+          },
+          "5": {
+            "title": "40 anys i un local",
+            "text": "No som una web sense cara. Un showroom a Tàrrega i quaranta anys al sector responen de cada lliurament."
+          }
+        }
+      },
+      "how": {
+        "eyebrow": "Com funciona",
+        "title": "Quatre passos. Un sol preu.",
+        "steps": {
+          "0": {
+            "title": "Ens dius què vols",
+            "text": "Model, any, quilòmetres màxims, equipament i pressupost. Per formulari, per WhatsApp o al showroom."
+          },
+          "1": {
+            "title": "Et presentem unitats",
+            "text": "En 48 hores tens les primeres propostes: cotxes concrets amb el seu historial, el seu equipament i el preu tancat posat a Tàrrega."
+          },
+          "2": {
+            "title": "Reserves amb el 20 %",
+            "text": "Tries, signem l'encàrrec i pagues l'entrada. Nosaltres comprem el cotxe, el portem i el matriculem."
+          },
+          "3": {
+            "title": "El reculls a Tàrrega",
+            "text": "Amb plaques espanyoles i la documentació al dia. El veus al showroom i pagues la resta."
+          }
+        }
+      },
+      "terms": {
+        "eyebrow": "Condicions",
+        "title": "Els comptes, per endavant.",
+        "items": {
+          "0": {
+            "title": "Preu tancat",
+            "text": "El preu que signes és el que pagues: cotxe, transport, impostos, ITV i matriculació. Sense extres al final."
+          },
+          "1": {
+            "title": "20 % d'entrada",
+            "text": "En un encàrrec normal reserves amb el 20 % del preu. La resta, quan reculls el cotxe a Tàrrega."
+          },
+          "2": {
+            "title": "Més de 50.000 € o models rars",
+            "text": "En cotxes de més de 50.000 € i en models difícils de trobar, l'entrada s'estudia cas per cas. La sabràs abans de signar res."
+          }
         }
       },
       "timing": {
         "eyebrow": "Terminis",
-        "title": "El normal són de quatre a sis setmanes.",
-        "text": "Depèn del cotxe i d'on sigui. Les unitats disponibles a concessionari viatgen en dues setmanes; una cerca exigent pot trigar més. Et diem el termini real en tancar l'encàrrec.",
+        "title": "De quatre a sis setmanes.",
+        "text": "Depèn del cotxe i d'on sigui. Et diem el termini real en tancar l'encàrrec.",
         "items": {
           "0": {
             "value": "48 h",
@@ -250,36 +341,88 @@
           }
         }
       },
+      "compare": {
+        "eyebrow": "La diferència",
+        "title": "A la carta o pel teu compte.",
+        "ours": "Cotxes a la carta",
+        "theirs": "Importar pel teu compte",
+        "rows": {
+          "0": {
+            "topic": "Preu",
+            "ours": "Tancat i signat abans de començar",
+            "theirs": "Vas sumant transport, impostos i taxes sobre la marxa"
+          },
+          "1": {
+            "topic": "Venedor",
+            "ours": "Concessionari oficial o professional amb bona reputació",
+            "theirs": "Qui hagi publicat l'anunci"
+          },
+          "2": {
+            "topic": "Quilòmetres i historial",
+            "ours": "Certificats i revisats abans de comprar",
+            "theirs": "El que digui l'anunci"
+          },
+          "3": {
+            "topic": "Pagament",
+            "ours": "20 % d'entrada i la resta en recollir-lo",
+            "theirs": "Tot per avançat, a algú que no coneixes"
+          },
+          "4": {
+            "topic": "Papers",
+            "ours": "Transport, IVA, ITV i matriculació inclosos",
+            "theirs": "Gestories, cites i setmanes de tràmits"
+          },
+          "5": {
+            "topic": "Si alguna cosa falla",
+            "ours": "Un local a Tàrrega i 40 anys d'ofici",
+            "theirs": "Un telèfon en un altre país"
+          }
+        }
+      },
       "faq": {
         "eyebrow": "Preguntes",
         "title": "El que ens solen preguntar.",
         "items": {
           "0": {
-            "q": "Surt més barat importar?",
-            "a": "En esportius i alta gamma, gairebé sempre: més oferta, més unitats amb poc ús i preus més ajustats. T'ensenyem la comparativa amb el mercat espanyol abans de decidir."
+            "q": "Surt més barat que comprar-lo aquí?",
+            "a": "En esportius i alta gamma, gairebé sempre: hi ha més oferta, més unitats amb poc ús i preus més ajustats. T'ensenyem la comparativa amb el mercat espanyol abans de decidir."
           },
           "1": {
+            "q": "D'on surten els cotxes?",
+            "a": "De concessionaris oficials o de professionals amb bona reputació contrastada, sobretot a Alemanya. De cada unitat en revisem l'historial i en certifiquem els quilòmetres abans de comprar-la."
+          },
+          "2": {
+            "q": "Què pago i quan?",
+            "a": "En un encàrrec normal, el 20 % d'entrada en tancar l'encàrrec i la resta al lliurament a Tàrrega. Tot per transferència, amb contracte i factura."
+          },
+          "3": {
+            "q": "I si el cotxe passa de 50.000 € o és un model rar?",
+            "a": "També el portem. En aquests casos l'entrada s'estudia segons el cotxe i te la diem abans de signar."
+          },
+          "4": {
+            "q": "Pot canviar el preu un cop tancat?",
+            "a": "No. El preu que signes inclou el cotxe, el transport, els impostos, la ITV i la matriculació."
+          },
+          "5": {
             "q": "Què passa amb la garantia?",
             "a": "La garantia oficial del fabricant és europea i segueix vigent a Espanya. Per a unitats fora de garantia oferim una garantia mecànica de 12 mesos."
           },
-          "2": {
+          "6": {
             "q": "Puc veure el cotxe abans de comprar-lo?",
             "a": "Sí. T'enviem fotos i vídeo detallats i, si vols, organitzem la visita a l'origen. I sempre el pots veure al showroom abans de pagar la resta."
-          },
-          "3": {
-            "q": "Què pago i quan?",
-            "a": "Un senyal en tancar l'encàrrec i la resta al lliurament a Tàrrega. Tot per transferència, amb contracte i factura de cada concepte."
           }
         }
       },
       "form": {
-        "eyebrow": "Encàrrec",
-        "title": "Digue'ns què busques.",
-        "text": "Et responem en 48 hores amb les primeres propostes i el preu estimat posat a Tàrrega.",
+        "eyebrow": "El teu encàrrec",
+        "title": "Demana el teu cotxe a la carta.",
+        "text": "Demanar propostes no et compromet a res. En 48 hores tens les primeres unitats amb el seu preu tancat posat a Tàrrega.",
         "model": "Marca i model que busques",
-        "budget": "Pressupost aproximat (€)",
         "year": "Any a partir de",
-        "messagePlaceholder": "Versió, color, quilòmetres màxims, equipament imprescindible…"
+        "km": "Quilòmetres màxims",
+        "budget": "Pressupost aproximat (€)",
+        "messagePlaceholder": "Equipament imprescindible, versió, color, canvi…",
+        "or": "O si ho prefereixes,"
       }
     },
     "sell": {
@@ -542,7 +685,7 @@
       "photo": "Foto"
     },
     "importHint": "Una altra versió, color o quilometratge?",
-    "importHintCta": "Te'l busquem a mida",
+    "importHintCta": "Te'l portem a la carta",
     "whatsappMessageOnDemand": "Hola, m'interessa encarregar el {title} ({year}) que teniu sota comanda.",
     "onDemand": {
       "badge": "Sota comanda",

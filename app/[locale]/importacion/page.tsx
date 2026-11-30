@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageIntro } from "@/components/ui/page-intro";
 import { seoAlternates } from "@/lib/seo";
+import { site, whatsappLink } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
 import { LeadForm } from "@/components/vehicle/lead-form";
 
@@ -11,41 +12,124 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.import" });
-  return { title: t("title"), description: t("lead"), alternates: seoAlternates(locale, "/importacion") };
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: seoAlternates(locale, "/importacion"),
+  };
 }
 
+const FACTS = [0, 1, 2, 3] as const;
+const MENU = [0, 1, 2, 3, 4, 5] as const;
+const WHY = [0, 1, 2, 3, 4, 5] as const;
+const STEPS = [0, 1, 2, 3] as const;
+const TERMS = [0, 1, 2] as const;
+const TIMING = [0, 1, 2] as const;
+const COMPARE = [0, 1, 2, 3, 4, 5] as const;
+const FAQS = [0, 1, 2, 3, 4, 5, 6] as const;
+
+/**
+ * «Coches a la carta»: importación a medida a precio cerrado.
+ * Orden pensado para vender: oferta y condiciones arriba (precio cerrado, 20 % de entrada),
+ * luego qué elige el cliente, por qué fiarse, cómo funciona, comparación con importar por libre,
+ * objeciones (FAQ) y el encargo.
+ */
 export default async function ImportPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("pages.import");
-  const steps = [0, 1, 2, 3] as const;
-  const includes = [0, 1, 2, 3, 4, 5] as const;
-  const faqs = [0, 1, 2, 3] as const;
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((i) => ({
+      "@type": "Question",
+      name: t(`faq.items.${i}.q`),
+      acceptedAnswer: { "@type": "Answer", text: t(`faq.items.${i}.a`) },
+    })),
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <PageIntro eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
-      {/* Imagen + promesa */}
-      <section className="container-x grid gap-8 pb-24 md:grid-cols-12 md:items-end">
-        <Reveal className="relative aspect-[16/9] overflow-hidden rounded-card md:col-span-8">
-          <Image src="/img/showroom-trasera.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" />
+      {/* Llamadas a la acción + las cuatro condiciones que definen la oferta */}
+      <section className="container-x pb-16 md:pb-24">
+        <Reveal y={16} delay={0.45} className="flex flex-wrap gap-3">
+          <a href="#encargo" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+            {t("cta")}
+          </a>
+          <a
+            href={whatsappLink(t("whatsappMessage"))}
+            target="_blank"
+            rel="noopener"
+            className="rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg"
+          >
+            {t("ctaWhatsapp")}
+          </a>
         </Reveal>
-        <Reveal delay={0.1} className="md:col-span-4">
-          <p className="font-display text-3xl md:text-4xl">{t("promise.title")}</p>
-          <p className="mt-4 text-fg-muted">{t("promise.text")}</p>
+        <Reveal as="ul" stagger={0.08} delay={0.55} className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 md:mt-20 md:grid-cols-4">
+          {FACTS.map((i) => (
+            <li key={i}>
+              <p className="font-display text-xl text-accent md:text-2xl">{t(`facts.${i}.value`)}</p>
+              <p className="mt-1.5 text-sm text-fg-muted">{t(`facts.${i}.label`)}</p>
+            </li>
+          ))}
         </Reveal>
       </section>
 
-      {/* Pasos */}
+      {/* La carta: lo que elige el cliente */}
+      <section className="border-y border-line bg-bg-elev">
+        <div className="container-x grid gap-12 py-24 md:grid-cols-12 md:items-center md:gap-16 md:py-32">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card md:col-span-6">
+            <Image src="/img/showroom-trasera.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          </Reveal>
+          <div className="md:col-span-6">
+            <Reveal>
+              <p className="eyebrow mb-4">{t("menu.eyebrow")}</p>
+              <h2 className="display text-4xl md:text-5xl">{t("menu.title")}</h2>
+              <p className="mt-6 max-w-lg text-fg-muted">{t("menu.text")}</p>
+            </Reveal>
+            <Reveal as="ul" stagger={0.06} delay={0.1} className="mt-10">
+              {MENU.map((i) => (
+                <li key={i} className="flex items-baseline gap-3 border-b border-line py-3.5">
+                  <span className="font-display text-lg">{t(`menu.items.${i}.label`)}</span>
+                  <span aria-hidden className="min-w-6 flex-1 translate-y-[-0.25em] border-b border-dotted border-line-strong" />
+                  <span className="text-right text-sm text-fg-muted">{t(`menu.items.${i}.hint`)}</span>
+                </li>
+              ))}
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Por qué a la carta: los seis puntos fuertes */}
+      <section className="container-x py-24 md:py-32">
+        <Reveal className="mb-12 max-w-4xl md:mb-16">
+          <p className="eyebrow mb-4">{t("why.eyebrow")}</p>
+          <h2 className="display text-4xl md:text-6xl">{t("why.title")}</h2>
+        </Reveal>
+        <Reveal as="ul" stagger={0.08} className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {WHY.map((i) => (
+            <li key={i} className="border-t border-line pt-5">
+              <span className="tnum text-sm text-accent">0{i + 1}</span>
+              <p className="mt-3 font-display text-2xl">{t(`why.items.${i}.title`)}</p>
+              <p className="mt-3 text-fg-muted">{t(`why.items.${i}.text`)}</p>
+            </li>
+          ))}
+        </Reveal>
+      </section>
+
+      {/* Cómo funciona */}
       <section className="border-y border-line bg-bg-elev">
         <div className="container-x py-24 md:py-32">
           <Reveal className="mb-12">
             <p className="eyebrow mb-4">{t("how.eyebrow")}</p>
             <h2 className="display text-4xl md:text-6xl">{t("how.title")}</h2>
           </Reveal>
-          <Reveal as="ul" stagger={0.1} className="grid gap-8 md:grid-cols-4">
-            {steps.map((i) => (
+          <Reveal as="ol" stagger={0.1} className="grid gap-8 md:grid-cols-4">
+            {STEPS.map((i) => (
               <li key={i} className="border-t border-line pt-5">
                 <span className="font-display text-3xl text-accent">0{i + 1}</span>
                 <p className="mt-3 font-medium">{t(`how.steps.${i}.title`)}</p>
@@ -56,28 +140,30 @@ export default async function ImportPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Qué incluye + plazos */}
-      <section className="container-x grid gap-12 py-24 md:grid-cols-2 md:py-32">
-        <Reveal>
-          <p className="eyebrow mb-4">{t("includes.eyebrow")}</p>
-          <h2 className="display text-4xl md:text-5xl">{t("includes.title")}</h2>
-          <ul className="mt-8 grid gap-3">
-            {includes.map((i) => (
-              <li key={i} className="flex gap-3 border-b border-line pb-3">
-                <span className="text-accent">✓</span>
-                <span>{t(`includes.items.${i}`)}</span>
+      {/* Condiciones + plazos */}
+      <section className="container-x grid gap-16 py-24 md:grid-cols-12 md:gap-12 md:py-32">
+        <div className="md:col-span-7">
+          <Reveal>
+            <p className="eyebrow mb-4">{t("terms.eyebrow")}</p>
+            <h2 className="display text-4xl md:text-5xl">{t("terms.title")}</h2>
+          </Reveal>
+          <Reveal as="ul" stagger={0.08} delay={0.1} className="mt-8">
+            {TERMS.map((i) => (
+              <li key={i} className="grid gap-2 border-b border-line py-6 sm:grid-cols-[14rem_1fr] sm:gap-8">
+                <p className="font-display text-xl text-accent">{t(`terms.items.${i}.title`)}</p>
+                <p className="text-fg-muted">{t(`terms.items.${i}.text`)}</p>
               </li>
             ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={0.1}>
+          </Reveal>
+        </div>
+        <Reveal delay={0.1} className="md:col-span-4 md:col-start-9">
           <p className="eyebrow mb-4">{t("timing.eyebrow")}</p>
-          <h2 className="display text-4xl md:text-5xl">{t("timing.title")}</h2>
+          <h2 className="display text-3xl md:text-4xl">{t("timing.title")}</h2>
           <p className="mt-6 text-fg-muted">{t("timing.text")}</p>
           <dl className="mt-8 grid grid-cols-3 gap-4">
-            {[0, 1, 2].map((i) => (
+            {TIMING.map((i) => (
               <div key={i} className="border-t border-line pt-4">
-                <dt className="font-display text-3xl">{t(`timing.items.${i}.value`)}</dt>
+                <dt className="font-display tnum text-3xl">{t(`timing.items.${i}.value`)}</dt>
                 <dd className="mt-1 text-sm text-fg-muted">{t(`timing.items.${i}.label`)}</dd>
               </div>
             ))}
@@ -85,15 +171,55 @@ export default async function ImportPage({ params }: Props) {
         </Reveal>
       </section>
 
+      {/* A la carta frente a importar por tu cuenta */}
+      <section className="border-y border-line bg-bg-elev">
+        <div className="container-x py-24 md:py-32">
+          <Reveal className="mb-10 md:mb-14">
+            <p className="eyebrow mb-4">{t("compare.eyebrow")}</p>
+            <h2 className="display text-4xl md:text-6xl">{t("compare.title")}</h2>
+          </Reveal>
+          <Reveal>
+            <table className="w-full border-collapse text-left">
+              <thead className="max-md:sr-only">
+                <tr className="border-b border-line-strong">
+                  <td className="w-1/5 py-4" />
+                  <th scope="col" className="w-2/5 py-4 pr-6 eyebrow text-accent">{t("compare.ours")}</th>
+                  <th scope="col" className="w-2/5 py-4 eyebrow">{t("compare.theirs")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE.map((i) => (
+                  <tr key={i} className="border-b border-line max-md:grid max-md:gap-2 max-md:py-5">
+                    <th scope="row" className="eyebrow md:py-5 md:pr-6 md:align-top">{t(`compare.rows.${i}.topic`)}</th>
+                    <td className="md:py-5 md:pr-6 md:align-top">
+                      <span className="flex gap-3">
+                        <span aria-hidden className="text-accent">✓</span>
+                        <span>{t(`compare.rows.${i}.ours`)}</span>
+                      </span>
+                    </td>
+                    <td className="text-fg-muted md:py-5 md:align-top">
+                      <span className="flex gap-3">
+                        <span aria-hidden className="text-fg-faint">✕</span>
+                        <span>{t(`compare.rows.${i}.theirs`)}</span>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section className="border-t border-line">
+      <section>
         <div className="container-x grid gap-10 py-24 md:grid-cols-12 md:py-32">
           <Reveal className="md:col-span-4">
             <p className="eyebrow mb-4">{t("faq.eyebrow")}</p>
             <h2 className="display text-4xl md:text-5xl">{t("faq.title")}</h2>
           </Reveal>
           <Reveal as="div" stagger={0.08} className="md:col-span-8">
-            {faqs.map((i) => (
+            {FAQS.map((i) => (
               <details key={i} className="group border-b border-line py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg">
                   {t(`faq.items.${i}.q`)}
@@ -106,23 +232,40 @@ export default async function ImportPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Formulario de encargo */}
-      <section className="container-x pb-32">
+      {/* El encargo */}
+      <section id="encargo" className="container-x scroll-mt-24 pb-32">
         <Reveal className="grid gap-10 rounded-card border border-line bg-bg-elev p-7 md:grid-cols-2 md:p-12">
           <div>
             <p className="eyebrow mb-3">{t("form.eyebrow")}</p>
             <h2 className="display text-4xl md:text-5xl">{t("form.title")}</h2>
             <p className="mt-4 max-w-md text-fg-muted">{t("form.text")}</p>
+            <ul className="mt-8 grid max-w-md gap-3 text-sm">
+              {FACTS.slice(0, 3).map((i) => (
+                <li key={i} className="flex gap-3">
+                  <span aria-hidden className="text-accent">✓</span>
+                  <span>{t(`facts.${i}.value`)} <span className="text-fg-muted">· {t(`facts.${i}.label`)}</span></span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <LeadForm
-            type="import"
-            messagePlaceholder={t("form.messagePlaceholder")}
-            extraFields={[
-              { name: "model", label: t("form.model"), required: true, full: true },
-              { name: "budget", label: t("form.budget") },
-              { name: "year", label: t("form.year") },
-            ]}
-          />
+          <div>
+            <LeadForm
+              type="import"
+              messagePlaceholder={t("form.messagePlaceholder")}
+              extraFields={[
+                { name: "model", label: t("form.model"), required: true, full: true },
+                { name: "year", label: t("form.year") },
+                { name: "km", label: t("form.km") },
+                { name: "budget", label: t("form.budget"), full: true },
+              ]}
+            />
+            <p className="mt-5 text-center text-xs text-fg-faint">
+              {t("form.or")}{" "}
+              <a href={whatsappLink(t("whatsappMessage"))} target="_blank" rel="noopener" className="text-accent underline-offset-4 hover:underline">
+                WhatsApp · {site.phone}
+              </a>
+            </p>
+          </div>
         </Reveal>
       </section>
     </>
