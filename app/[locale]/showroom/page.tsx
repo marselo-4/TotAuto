@@ -73,8 +73,8 @@ export default async function ShowroomPage({ params }: Props) {
               <dd className="mt-1">{site.address.street} · {site.address.postalCode} {site.address.city} ({site.address.region})</dd>
             </div>
             <div className="border-t border-line pt-4">
-              <dt className="eyebrow">{t("visit.hours")}</dt>
-              <dd className="mt-1">{t("visit.hoursText")}</dd>
+              <dt className="eyebrow">{t("visit.visits")}</dt>
+              <dd className="mt-1">{t("visit.visitsText")}</dd>
             </div>
             <div className="border-t border-line pt-4">
               <dt className="eyebrow">{t("visit.phone")}</dt>
@@ -82,7 +82,7 @@ export default async function ShowroomPage({ params }: Props) {
             </div>
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contacto" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">{t("visit.cta")}</Link>
+            <Link href="/contacto#cita" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">{t("visit.cta")}</Link>
             <a href={mapsUrl} target="_blank" rel="noopener" className="rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg">{t("visit.directions")}</a>
           </div>
         </Reveal>

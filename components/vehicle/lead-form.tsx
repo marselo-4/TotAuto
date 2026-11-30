@@ -9,7 +9,9 @@ export type ExtraField = {
   name: string;
   label: string;
   placeholder?: string;
-  type?: "text" | "number" | "tel";
+  type?: "text" | "number" | "tel" | "date";
+  /** Si hay opciones, el campo es un desplegable */
+  options?: string[];
   required?: boolean;
   /** ancho completo en la rejilla */
   full?: boolean;
@@ -27,6 +29,9 @@ export function LeadForm({
   messagePlaceholder,
   extraFields = [],
   compact = false,
+  submitLabel,
+  okTitle,
+  okText,
 }: {
   type: "vehicle" | "import" | "sell" | "contact";
   vehicleId?: string;
@@ -34,6 +39,10 @@ export function LeadForm({
   messagePlaceholder?: string;
   extraFields?: ExtraField[];
   compact?: boolean;
+  /** Textos propios del botón y de la confirmación (p. ej. «Pedir cita») */
+  submitLabel?: string;
+  okTitle?: string;
+  okText?: string;
 }) {
   const t = useTranslations("leadForm");
   const locale = useLocale();
@@ -74,14 +83,17 @@ export function LeadForm({
   if (status === "ok") {
     return (
       <div className="rounded-card border border-accent/40 bg-bg-elev p-6">
-        <p className="font-display text-2xl">{t("okTitle")}</p>
-        <p className="mt-2 text-sm text-fg-muted">{t("okText")}</p>
+        <p className="font-display text-2xl">{okTitle ?? t("okTitle")}</p>
+        <p className="mt-2 text-sm text-fg-muted">{okText ?? t("okText")}</p>
       </div>
     );
   }
 
   const field = "w-full rounded-md border border-line bg-bg px-4 py-3 text-sm outline-none transition-colors placeholder:text-fg-faint focus:border-accent";
   const cols = compact ? "" : "sm:grid-cols-2";
+  // Fecha local de hoy (AAAA-MM-DD) para no dejar pedir cita en el pasado
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
   return (
     <form onSubmit={onSubmit} className="grid gap-3">
@@ -91,18 +103,35 @@ export function LeadForm({
       </div>
       <input name="email" type="email" autoComplete="email" placeholder={t("email")} aria-label={t("email")} className={field} />
       {extraFields.length > 0 && (
-        <div className={`grid gap-3 ${cols}`}>
-          {extraFields.map((f) => (
-            <input
-              key={f.name}
-              name={f.name}
-              type={f.type ?? "text"}
-              required={f.required}
-              placeholder={f.placeholder ?? f.label}
-              aria-label={f.label}
-              className={`${field} ${f.full ? "sm:col-span-2" : ""}`}
-            />
-          ))}
+        <div className={`grid items-end gap-3 ${cols}`}>
+          {extraFields.map((f) =>
+            f.options || f.type === "date" ? (
+              // Desplegables y fechas no enseñan placeholder: llevan la etiqueta visible encima
+              <label key={f.name} className={`grid gap-1.5 ${f.full ? "sm:col-span-2" : ""}`}>
+                <span className="text-xs text-fg-muted">{f.label}</span>
+                {f.options ? (
+                  <select name={f.name} required={f.required} defaultValue="" className={`${field} [color-scheme:dark]`}>
+                    <option value="">{t("choose")}</option>
+                    {f.options.map((o) => (
+                      <option key={o} value={o}>{o}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <input name={f.name} type="date" min={today} suppressHydrationWarning required={f.required} className={`${field} [color-scheme:dark]`} />
+                )}
+              </label>
+            ) : (
+              <input
+                key={f.name}
+                name={f.name}
+                type={f.type ?? "text"}
+                required={f.required}
+                placeholder={f.placeholder ?? f.label}
+                aria-label={f.label}
+                className={`${field} ${f.full ? "sm:col-span-2" : ""}`}
+              />
+            ),
+          )}
         </div>
       )}
       <textarea
@@ -123,7 +152,7 @@ export function LeadForm({
         disabled={status === "sending"}
         className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-60"
       >
-        {status === "sending" ? t("sending") : t("send")}
+        {status === "sending" ? t("sending") : (submitLabel ?? t("send"))}
       </button>
       {status === "error" && (
         <p role="alert" className="text-sm text-red-300">

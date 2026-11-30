@@ -57,17 +57,30 @@ export default async function ContactPage({ params }: Props) {
             </li>
           </ul>
           <div className="mt-6 border-t border-line pt-5">
-            <p className="eyebrow">{t("hours")}</p>
-            <p className="mt-2 text-fg-muted">{t("hoursText")}</p>
+            <p className="eyebrow">{t("visits")}</p>
+            <p className="mt-2 text-fg-muted">{t("visitsText")}</p>
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="rounded-card border border-line bg-bg-elev p-7 md:p-10 lg:col-span-7">
+        <Reveal delay={0.1} className="lg:col-span-7">
+          <div id="cita" className="scroll-mt-28 rounded-card border border-line bg-bg-elev p-7 md:p-10">
           <p className="eyebrow mb-3">{t("form.eyebrow")}</p>
           <h2 className="display text-3xl md:text-4xl">{t("form.title")}</h2>
           <p className="mt-3 max-w-md text-sm text-fg-muted">{t("form.text")}</p>
           <div className="mt-6">
-            <LeadForm type="contact" messagePlaceholder={t("form.messagePlaceholder")} />
+            <LeadForm
+              type="contact"
+              messagePlaceholder={t("form.messagePlaceholder")}
+              submitLabel={t("form.send")}
+              okTitle={t("form.okTitle")}
+              okText={t("form.okText")}
+              extraFields={[
+                { name: "reason", label: t("form.reason"), options: [0, 1, 2, 3].map((i) => t(`form.reasons.${i}`)), full: true },
+                { name: "day", label: t("form.day"), type: "date" },
+                { name: "slot", label: t("form.slot"), options: [0, 1, 2].map((i) => t(`form.slots.${i}`)) },
+              ]}
+            />
+          </div>
           </div>
         </Reveal>
       </section>

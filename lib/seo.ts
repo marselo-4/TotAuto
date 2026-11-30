@@ -82,7 +82,7 @@ const postalAddress = {
   addressCountry: site.address.country,
 };
 
-/** El negocio local. Horario: el publicado en contacto (sábados solo con cita, no se declara). */
+/** El negocio local. Sin horario: las visitas son solo con cita, según disponibilidad. */
 export function dealerJsonLd(locale: string, description: string) {
   return {
     "@context": "https://schema.org",
@@ -99,10 +99,6 @@ export function dealerJsonLd(locale: string, description: string) {
     address: postalAddress,
     geo: { "@type": "GeoCoordinates", latitude: site.address.lat, longitude: site.address.lng },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${site.address.lat},${site.address.lng}`,
-    openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:30", closes: "13:30" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "16:00", closes: "19:30" },
-    ],
     areaServed: ["Tàrrega", "Lleida", "Catalunya", "España"],
     foundingDate: "1986",
     knowsLanguage: ["es", "ca"],

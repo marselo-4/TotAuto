@@ -81,7 +81,7 @@ export function SiteHeader() {
             ))}
           </div>
           <Link
-            href="/contacto"
+            href="/contacto#cita"
             className="hidden rounded-sm border border-accent px-4 py-2 btn-label text-accent transition-colors hover:bg-accent hover:text-accent-ink md:inline-flex"
           >
             {t("cta")}

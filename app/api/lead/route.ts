@@ -73,6 +73,7 @@ export async function POST(req: Request) {
         `Teléfono: ${lead.phone}`,
         lead.email ? `Email: ${lead.email}` : null,
         `Idioma: ${lead.locale}`,
+        ...Object.entries(lead.extra ?? {}).map(([k, v]) => `${k}: ${String(v)}`),
         "",
         lead.message || "(sin mensaje)",
       ].filter((l): l is string => l !== null);

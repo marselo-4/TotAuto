@@ -34,7 +34,7 @@ export function ContactBand() {
             <p className="eyebrow">Email</p>
             <p className="mt-2 text-lg">{site.email}</p>
           </a>
-          <Link href="/contacto" className="flex items-center justify-center rounded-card bg-accent p-5 text-center text-accent-ink transition-opacity hover:opacity-90">
+          <Link href="/contacto#cita" className="flex items-center justify-center rounded-card bg-accent p-5 text-center text-accent-ink transition-opacity hover:opacity-90">
             <span className="text-lg font-medium">{t("cta")}</span>
           </Link>
         </div>

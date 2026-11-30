@@ -187,12 +187,12 @@
         "title": "Con cita, sin prisas.",
         "text": "Atendemos con cita previa para dedicarte el tiempo que haga falta: ver el coche a solas, probarlo y resolver dudas de financiación o importación.",
         "address": "Dirección",
-        "hours": "Horario",
-        "hoursText": "Lunes a viernes de 9:30 a 13:30 y de 16:00 a 19:30 · Sábados por la mañana con cita",
         "phone": "Teléfono",
         "cta": "Pedir cita",
         "directions": "Cómo llegar",
-        "imageAlt": "Fachada del showroom de noche"
+        "imageAlt": "Fachada del showroom de noche",
+        "visits": "Visitas",
+        "visitsText": "Con cita previa, según disponibilidad"
       },
       "metaTitle": "Showroom de coches deportivos en Tàrrega",
       "metaDescription": "Visita el showroom de Tot Auto en Av. Raval del Carme 79, Tàrrega (Lleida): dos salas de exposición, recorrido en 3D y visita privada con cita."
@@ -565,22 +565,39 @@
     },
     "contact": {
       "title": "Contacto",
-      "lead": "Llámanos, escríbenos o pide cita para una visita privada.",
+      "lead": "Pide cita para una visita privada, llámanos o escríbenos.",
       "whatsapp": "Escribir ahora",
       "whatsappMessage": "Hola, quiero información sobre el showroom de Tot Auto.",
       "phone": "Teléfono",
       "address": "Dirección",
       "directions": "Cómo llegar",
-      "hours": "Horario",
-      "hoursText": "Lunes a viernes de 9:30 a 13:30 y de 16:00 a 19:30. Sábados por la mañana con cita previa.",
       "form": {
-        "eyebrow": "Escríbenos",
-        "title": "¿En qué te ayudamos?",
-        "text": "Te respondemos en el día laborable siguiente como muy tarde.",
-        "messagePlaceholder": "Cuéntanos qué necesitas…"
+        "eyebrow": "Cita previa",
+        "title": "Pide tu cita.",
+        "text": "Atendemos solo con cita para dedicarte el tiempo que haga falta. Elige el día que prefieras y te confirmamos la hora por teléfono o WhatsApp.",
+        "reason": "Motivo de la visita",
+        "reasons": {
+          "0": "Ver un coche del stock",
+          "1": "Pedir un coche a la carta",
+          "2": "Vender mi coche",
+          "3": "Otra consulta"
+        },
+        "day": "Día que prefieres",
+        "slot": "Franja",
+        "slots": {
+          "0": "Mañana",
+          "1": "Tarde",
+          "2": "Me da igual"
+        },
+        "messagePlaceholder": "Qué coche quieres ver o qué necesitas…",
+        "send": "Pedir cita",
+        "okTitle": "Cita solicitada.",
+        "okText": "Te llamamos o escribimos para confirmar el día y la hora."
       },
       "metaTitle": "Contacto y cita en el showroom de Tàrrega",
-      "metaDescription": "Teléfono, WhatsApp, dirección y horario de Tot Auto en Tàrrega (Lleida). Pide cita para una visita privada al showroom."
+      "metaDescription": "Pide cita para visitar el showroom de Tot Auto en Tàrrega (Lleida). Teléfono, WhatsApp, email y dirección.",
+      "visits": "Visitas",
+      "visitsText": "Solo con cita previa. Dinos qué día te va bien y te confirmamos la hora según disponibilidad."
     },
     "legalNotice": {
       "title": "Aviso legal"
@@ -724,7 +741,8 @@
     "sending": "Enviando…",
     "okTitle": "Recibido.",
     "okText": "Te contactamos en breve por teléfono o email.",
-    "errorText": "No se ha podido enviar. Prueba por WhatsApp o inténtalo de nuevo."
+    "errorText": "No se ha podido enviar. Prueba por WhatsApp o inténtalo de nuevo.",
+    "choose": "Elegir…"
   },
   "legal": {
     "eyebrow": "Legal",

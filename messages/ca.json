@@ -187,12 +187,12 @@
         "title": "Amb cita, sense presses.",
         "text": "Atenem amb cita prèvia per dedicar-te el temps que calgui: veure el cotxe a soles, provar-lo i resoldre dubtes de finançament o importació.",
         "address": "Adreça",
-        "hours": "Horari",
-        "hoursText": "De dilluns a divendres de 9:30 a 13:30 i de 16:00 a 19:30 · Dissabtes al matí amb cita",
         "phone": "Telèfon",
         "cta": "Demanar cita",
         "directions": "Com arribar-hi",
-        "imageAlt": "Façana del showroom de nit"
+        "imageAlt": "Façana del showroom de nit",
+        "visits": "Visites",
+        "visitsText": "Amb cita prèvia, segons disponibilitat"
       },
       "metaTitle": "Showroom de cotxes esportius a Tàrrega",
       "metaDescription": "Visita el showroom de Tot Auto a l'Av. Raval del Carme 79, Tàrrega (Lleida): dues sales d'exposició, recorregut en 3D i visita privada amb cita."
@@ -565,22 +565,39 @@
     },
     "contact": {
       "title": "Contacte",
-      "lead": "Truca'ns, escriu-nos o demana cita per a una visita privada.",
+      "lead": "Demana cita per a una visita privada, truca'ns o escriu-nos.",
       "whatsapp": "Escriure ara",
       "whatsappMessage": "Hola, vull informació sobre el showroom de Tot Auto.",
       "phone": "Telèfon",
       "address": "Adreça",
       "directions": "Com arribar-hi",
-      "hours": "Horari",
-      "hoursText": "De dilluns a divendres de 9:30 a 13:30 i de 16:00 a 19:30. Dissabtes al matí amb cita prèvia.",
       "form": {
-        "eyebrow": "Escriu-nos",
-        "title": "En què t'ajudem?",
-        "text": "Et responem com a molt tard el dia laborable següent.",
-        "messagePlaceholder": "Explica'ns què necessites…"
+        "eyebrow": "Cita prèvia",
+        "title": "Demana la teva cita.",
+        "text": "Atenem només amb cita per dedicar-te el temps que calgui. Tria el dia que prefereixis i et confirmem l'hora per telèfon o WhatsApp.",
+        "reason": "Motiu de la visita",
+        "reasons": {
+          "0": "Veure un cotxe de l'estoc",
+          "1": "Demanar un cotxe a la carta",
+          "2": "Vendre el meu cotxe",
+          "3": "Una altra consulta"
+        },
+        "day": "Dia que prefereixes",
+        "slot": "Franja",
+        "slots": {
+          "0": "Matí",
+          "1": "Tarda",
+          "2": "M'és igual"
+        },
+        "messagePlaceholder": "Quin cotxe vols veure o què necessites…",
+        "send": "Demanar cita",
+        "okTitle": "Cita sol·licitada.",
+        "okText": "Et truquem o t'escrivim per confirmar el dia i l'hora."
       },
       "metaTitle": "Contacte i cita al showroom de Tàrrega",
-      "metaDescription": "Telèfon, WhatsApp, adreça i horari de Tot Auto a Tàrrega (Lleida). Demana cita per a una visita privada al showroom."
+      "metaDescription": "Demana cita per visitar el showroom de Tot Auto a Tàrrega (Lleida). Telèfon, WhatsApp, correu i adreça.",
+      "visits": "Visites",
+      "visitsText": "Només amb cita prèvia. Digue'ns quin dia et va bé i et confirmem l'hora segons disponibilitat."
     },
     "legalNotice": {
       "title": "Avís legal"
@@ -724,7 +741,8 @@
     "sending": "Enviant…",
     "okTitle": "Rebut.",
     "okText": "Et contactem aviat per telèfon o email.",
-    "errorText": "No s'ha pogut enviar. Prova per WhatsApp o torna-ho a intentar."
+    "errorText": "No s'ha pogut enviar. Prova per WhatsApp o torna-ho a intentar.",
+    "choose": "Tria…"
   },
   "legal": {
     "eyebrow": "Legal",
