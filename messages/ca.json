@@ -146,7 +146,9 @@
         "cta": "Demanar taxació"
       },
       "emptyTitle": "Ara mateix no hi ha unitats publicades.",
-      "emptyText": "Digue'ns què busques: el tenim a punt d'entrar o el portem a la carta."
+      "emptyText": "Digue'ns què busques: el tenim a punt d'entrar o el portem a la carta.",
+      "metaTitle": "Esportius i alta gamma d'ocasió a Lleida",
+      "metaDescription": "Cotxes esportius i d'alta gamma en venda a Tàrrega (Lleida): seleccionats un a un, amb historial verificat i preu a la vista. Si no hi és, el portem a la carta."
     },
     "showroom": {
       "title": "El showroom",
@@ -191,11 +193,13 @@
         "cta": "Demanar cita",
         "directions": "Com arribar-hi",
         "imageAlt": "Façana del showroom de nit"
-      }
+      },
+      "metaTitle": "Showroom de cotxes esportius a Tàrrega",
+      "metaDescription": "Visita el showroom de Tot Auto a l'Av. Raval del Carme 79, Tàrrega (Lleida): dues sales d'exposició, recorregut en 3D i visita privada amb cita."
     },
     "import": {
       "eyebrow": "Cotxes a la carta · Importació a mida",
-      "metaTitle": "Cotxes a la carta: importació d'esportius a preu tancat",
+      "metaTitle": "Cotxes a la carta: importació a preu tancat",
       "metaDescription": "Tria model, any, quilòmetres i equipament. El portem de concessionaris oficials d'Europa amb quilòmetres certificats, a preu tancat i amb un 20 % d'entrada. Tàrrega, Lleida.",
       "title": "Tu el tries. Nosaltres el portem.",
       "lead": "Digue'ns quin cotxe vols: model, any, quilòmetres i equipament. El localitzem en concessionaris oficials d'Europa, en revisem l'historial i te'l lliurem a Tàrrega, matriculat i a preu tancat.",
@@ -423,7 +427,8 @@
         "budget": "Pressupost aproximat (€)",
         "messagePlaceholder": "Equipament imprescindible, versió, color, canvi…",
         "or": "O si ho prefereixes,"
-      }
+      },
+      "serviceName": "Importació de cotxes a la carta"
     },
     "sell": {
       "eyebrow": "Comprem el teu cotxe",
@@ -483,7 +488,9 @@
         "messagePlaceholder": "Versió, color, extres, estat… i si té finançament pendent.",
         "or": "O si ho prefereixes,",
         "whatsappMessage": "Hola, vull una taxació per vendre el meu cotxe."
-      }
+      },
+      "metaTitle": "Ven el teu esportiu: taxació en 24 hores",
+      "metaDescription": "Comprem esportius i cotxes d'alta gamma a Lleida i Catalunya. Taxació en 24 hores, pagament immediat per transferència i papers resolts."
     },
     "about": {
       "eyebrow": "Des del 1986",
@@ -552,7 +559,9 @@
         "title": "Parlem del teu proper cotxe?",
         "stock": "Veure l'estoc",
         "contact": "Contacte"
-      }
+      },
+      "metaTitle": "Sobre nosaltres: 40 anys al motor",
+      "metaDescription": "Tot Auto va néixer a Tàrrega el 1986. Quaranta anys d'ofici a l'automòbil, avui al servei d'un showroom d'esportius i alta gamma a Lleida."
     },
     "contact": {
       "title": "Contacte",
@@ -569,7 +578,9 @@
         "title": "En què t'ajudem?",
         "text": "Et responem com a molt tard el dia laborable següent.",
         "messagePlaceholder": "Explica'ns què necessites…"
-      }
+      },
+      "metaTitle": "Contacte i cita al showroom de Tàrrega",
+      "metaDescription": "Telèfon, WhatsApp, adreça i horari de Tot Auto a Tàrrega (Lleida). Demana cita per a una visita privada al showroom."
     },
     "legalNotice": {
       "title": "Avís legal"
@@ -652,7 +663,7 @@
     "ctaWhatsapp": "Preguntar per WhatsApp",
     "ctaCall": "Trucar",
     "whatsappMessage": "Hola, m'interessa el {title} ({year}) que teniu al showroom.",
-    "metaDescription": "{title} de {year}, {km}. {price}. Seleccionat i verificat per Tot Auto, showroom d'esportius a Tàrrega.",
+    "metaDescription": "{title}, {km}, per {price}. Seleccionat i verificat per Tot Auto, showroom d'esportius i alta gamma a Tàrrega (Lleida).",
     "specs": {
       "year": "Any",
       "km": "Quilòmetres",
@@ -698,7 +709,10 @@
         "2": "Entrega al showroom en 4 a 6 setmanes"
       },
       "note": "Disponibilitat subjecta a confirmació: la unitat es pot vendre a origen abans de l'encàrrec."
-    }
+    },
+    "metaTitle": "{title} en venda",
+    "metaTitleOnDemand": "{title} d'importació, sota comanda",
+    "metaDescriptionOnDemand": "{title}, {km}, per {price} posat a Tàrrega i matriculat. Unitat verificada a l'origen que Tot Auto importa sota comanda en 4 a 6 setmanes."
   },
   "leadForm": {
     "name": "Nom",

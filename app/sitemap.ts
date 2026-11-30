@@ -17,7 +17,8 @@ const STATIC: Array<{ path: string; priority: number; changeFrequency: MetadataR
 ];
 
 function entry(path: string, extra: Partial<MetadataRoute.Sitemap[number]>): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(routing.locales.map((l) => [l, localizedUrl(l, path)]));
+  const languages: Record<string, string> = Object.fromEntries(routing.locales.map((l) => [l, localizedUrl(l, path)]));
+  languages["x-default"] = localizedUrl(routing.defaultLocale, path);
   return routing.locales.map((l) => ({ url: localizedUrl(l, path), alternates: { languages }, ...extra }));
 }
 

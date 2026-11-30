@@ -4,11 +4,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
-import { seoAlternates } from "@/lib/seo";
+import { breadcrumbJsonLd, localizedUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import { site, whatsappLink } from "@/lib/site";
 import { VehicleCard } from "@/components/vehicle/vehicle-card";
 import { StockFiltersBar } from "@/components/stock/stock-filters";
-import { listMakes, listVehicles, parseStockFilters } from "@/lib/vehicles";
+import { listMakes, listVehicles, parseStockFilters, vehicleTitle } from "@/lib/vehicles";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -18,7 +19,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.stock" });
-  return { title: t("title"), description: t("lead"), alternates: seoAlternates(locale, "/stock") };
+  return pageMetadata({ locale, path: "/stock", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function StockPage({ params, searchParams }: Props) {
@@ -33,8 +34,25 @@ export default async function StockPage({ params, searchParams }: Props) {
     listMakes(),
   ]);
 
+  const jsonLd = [
+    breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/stock" }]),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: t("metaTitle"),
+      numberOfItems: vehicles.length,
+      itemListElement: vehicles.map((v, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${vehicleTitle(v)} ${v.year}`,
+        url: localizedUrl(locale, `/stock/${v.slug}`),
+      })),
+    },
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageIntro eyebrow="Tot Auto" title={t("title")} lead={t("lead")} />
       <section className="container-x pb-20">
         <Suspense>

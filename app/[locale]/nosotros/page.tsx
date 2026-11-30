@@ -3,7 +3,8 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageIntro } from "@/components/ui/page-intro";
-import { seoAlternates } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { CountUp } from "@/components/ui/count-up";
 import { VehicleCard } from "@/components/vehicle/vehicle-card";
@@ -14,7 +15,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.about" });
-  return { title: t("title"), description: t("lead"), alternates: seoAlternates(locale, "/nosotros") };
+  return pageMetadata({ locale, path: "/nosotros", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function AboutPage({ params }: Props) {
@@ -26,6 +27,7 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/nosotros" }])} />
       <PageIntro eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
       {/* Historia */}

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageIntro } from "@/components/ui/page-intro";
-import { seoAlternates } from "@/lib/seo";
+import { breadcrumbJsonLd, DEALER_ID, localizedUrl, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import { site, whatsappLink } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
 import { LeadForm } from "@/components/vehicle/lead-form";
@@ -12,11 +13,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.import" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: seoAlternates(locale, "/importacion"),
-  };
+  return pageMetadata({ locale, path: "/importacion", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 const FACTS = [0, 1, 2, 3] as const;
@@ -49,9 +46,20 @@ export default async function ImportPage({ params }: Props) {
     })),
   };
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: t("serviceName"),
+    serviceType: t("serviceName"),
+    description: t("metaDescription"),
+    url: localizedUrl(locale, "/importacion"),
+    provider: { "@id": DEALER_ID },
+    areaServed: ["Lleida", "Catalunya", "España"],
+  };
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <JsonLd data={[breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/importacion" }]), serviceJsonLd, faqJsonLd]} />
       <PageIntro eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
       {/* Llamadas a la acción + las cuatro condiciones que definen la oferta */}

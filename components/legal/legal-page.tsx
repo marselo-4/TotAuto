@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageIntro } from "@/components/ui/page-intro";
 import type { LegalDoc } from "@/lib/legal/types";
-import { seoAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import * as es from "@/lib/legal/es";
 import * as ca from "@/lib/legal/ca";
 
@@ -16,7 +16,9 @@ const LEGAL_PATH: Record<LegalKey, string> = { avisoLegal: "/legal/aviso-legal",
 
 export async function legalMetadata(locale: string, key: LegalKey): Promise<Metadata> {
   const doc = getLegalDoc(locale, key);
-  return { title: doc.title, robots: { index: true, follow: false }, alternates: seoAlternates(locale, LEGAL_PATH[key]) };
+  const text = doc.intro ?? doc.title;
+  const intro = text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
+  return pageMetadata({ locale, path: LEGAL_PATH[key], title: doc.title, description: intro, robots: { index: true, follow: false } });
 }
 
 export async function LegalPage({ locale, docKey }: { locale: string; docKey: LegalKey }) {

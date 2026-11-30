@@ -146,7 +146,9 @@
         "cta": "Pedir tasación"
       },
       "emptyTitle": "Ahora mismo no hay unidades publicadas.",
-      "emptyText": "Dinos qué buscas: lo tenemos a punto de entrar o lo traemos a la carta."
+      "emptyText": "Dinos qué buscas: lo tenemos a punto de entrar o lo traemos a la carta.",
+      "metaTitle": "Deportivos y alta gama de ocasión en Lleida",
+      "metaDescription": "Coches deportivos y de alta gama en venta en Tàrrega (Lleida): seleccionados uno a uno, con historial verificado y precio a la vista. Si no está, lo traemos a la carta."
     },
     "showroom": {
       "title": "El showroom",
@@ -191,11 +193,13 @@
         "cta": "Pedir cita",
         "directions": "Cómo llegar",
         "imageAlt": "Fachada del showroom de noche"
-      }
+      },
+      "metaTitle": "Showroom de coches deportivos en Tàrrega",
+      "metaDescription": "Visita el showroom de Tot Auto en Av. Raval del Carme 79, Tàrrega (Lleida): dos salas de exposición, recorrido en 3D y visita privada con cita."
     },
     "import": {
       "eyebrow": "Coches a la carta · Importación a medida",
-      "metaTitle": "Coches a la carta: importación de deportivos a precio cerrado",
+      "metaTitle": "Coches a la carta: importación a precio cerrado",
       "metaDescription": "Elige modelo, año, kilómetros y equipamiento. Lo traemos de concesionarios oficiales de Europa con kilómetros certificados, a precio cerrado y con un 20 % de entrada. Tàrrega, Lleida.",
       "title": "Tú lo eliges. Nosotros lo traemos.",
       "lead": "Dinos qué coche quieres: modelo, año, kilómetros y equipamiento. Lo localizamos en concesionarios oficiales de Europa, revisamos su historial y te lo entregamos en Tàrrega, matriculado y a precio cerrado.",
@@ -423,7 +427,8 @@
         "budget": "Presupuesto aproximado (€)",
         "messagePlaceholder": "Equipamiento imprescindible, versión, color, cambio…",
         "or": "O si prefieres,"
-      }
+      },
+      "serviceName": "Importación de coches a la carta"
     },
     "sell": {
       "eyebrow": "Compramos tu coche",
@@ -483,7 +488,9 @@
         "messagePlaceholder": "Versión, color, extras, estado… y si tiene financiación pendiente.",
         "or": "O si prefieres,",
         "whatsappMessage": "Hola, quiero una tasación para vender mi coche."
-      }
+      },
+      "metaTitle": "Vende tu deportivo: tasación en 24 horas",
+      "metaDescription": "Compramos deportivos y coches de alta gama en Lleida y Cataluña. Tasación en 24 horas, pago inmediato por transferencia y papeles resueltos."
     },
     "about": {
       "eyebrow": "Desde 1986",
@@ -552,7 +559,9 @@
         "title": "¿Hablamos de tu próximo coche?",
         "stock": "Ver el stock",
         "contact": "Contacto"
-      }
+      },
+      "metaTitle": "Sobre nosotros: 40 años en el motor",
+      "metaDescription": "Tot Auto nació en Tàrrega en 1986. Cuarenta años de oficio en el automóvil, hoy al servicio de un showroom de deportivos y alta gama en Lleida."
     },
     "contact": {
       "title": "Contacto",
@@ -569,7 +578,9 @@
         "title": "¿En qué te ayudamos?",
         "text": "Te respondemos en el día laborable siguiente como muy tarde.",
         "messagePlaceholder": "Cuéntanos qué necesitas…"
-      }
+      },
+      "metaTitle": "Contacto y cita en el showroom de Tàrrega",
+      "metaDescription": "Teléfono, WhatsApp, dirección y horario de Tot Auto en Tàrrega (Lleida). Pide cita para una visita privada al showroom."
     },
     "legalNotice": {
       "title": "Aviso legal"
@@ -652,7 +663,7 @@
     "ctaWhatsapp": "Preguntar por WhatsApp",
     "ctaCall": "Llamar",
     "whatsappMessage": "Hola, me interesa el {title} ({year}) que tenéis en el showroom.",
-    "metaDescription": "{title} de {year}, {km}. {price}. Seleccionado y verificado por Tot Auto, showroom de deportivos en Tàrrega.",
+    "metaDescription": "{title}, {km}, por {price}. Seleccionado y verificado por Tot Auto, showroom de deportivos y alta gama en Tàrrega (Lleida).",
     "specs": {
       "year": "Año",
       "km": "Kilómetros",
@@ -698,7 +709,10 @@
         "2": "Entrega en el showroom en 4 a 6 semanas"
       },
       "note": "Disponibilidad sujeta a confirmación: la unidad puede venderse en origen antes del encargo."
-    }
+    },
+    "metaTitle": "{title} en venta",
+    "metaTitleOnDemand": "{title} de importación, bajo pedido",
+    "metaDescriptionOnDemand": "{title}, {km}, por {price} puesto en Tàrrega y matriculado. Unidad verificada en origen que Tot Auto importa bajo pedido en 4 a 6 semanas."
   },
   "leadForm": {
     "name": "Nombre",

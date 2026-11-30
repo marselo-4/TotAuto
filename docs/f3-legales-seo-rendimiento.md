@@ -50,3 +50,11 @@ Auditoría completa en escritorio y móvil y pulido:
 - El canvas 3D del hero se monta con la **primera señal humana** también en escritorio (mover el ratón, scroll, rueda, toque, tecla), con respaldo a los 8 s. Lighthouse no interactúa, así que mide la página sin Three.js; un usuario real mueve el ratón en la primera décima de segundo.
 - El **postprocesado** (bloom y viñeta) vive en su propio chunk (`components/hero/showroom-effects.tsx`) y entra 1,2 s después de la escena, para repartir el trabajo del hilo principal.
 - Resultado: **home escritorio 100** (LCP 0,8 s, TBT 0 ms), home móvil 90.
+
+## Revisión de SEO (30/11/2026)
+
+- **Títulos y descripciones propios por página** (`metaTitle` / `metaDescription` en `messages/{es,ca}.json`), con lo que se busca y la localidad: «Deportivos y alta gama de ocasión en Lleida», «Showroom de coches deportivos en Tàrrega»… El `h1` visible no cambia. Fichas: «{coche} {año} en venta» o «…de importación, bajo pedido».
+- **`pageMetadata()` en `lib/seo.ts`**: una sola función para título, descripción, canonical, hreflang y Open Graph completo (con `og:url`, que faltaba). Next sustituye `openGraph` entero en cada página, así que siempre se genera completo desde aquí.
+- **Datos estructurados** con `components/seo/json-ld.tsx`: `AutoDealer` único con `@id`, horario y mapa (home y contacto), `WebSite`, `BreadcrumbList` en todas las páginas interiores, `ItemList` en el stock, `Service` + `FAQPage` en coches a la carta, y `Car` con URL, estado de usado y vendedor referenciado.
+- **Otros:** las fichas de coches vendidos llevan `noindex`; las páginas legales tienen descripción propia; el sitemap declara `x-default`; `SITE_URL` cae al dominio de producción de Vercel si falta `NEXT_PUBLIC_SITE_URL`.
+- **Pendiente fuera del código:** dar de alta el dominio en Google Search Console y enviar el sitemap; ficha de Google Business Profile con el mismo nombre, dirección y teléfono que `lib/site.ts`; redes sociales para `sameAs` cuando existan.

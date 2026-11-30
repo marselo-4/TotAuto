@@ -17,7 +17,8 @@ import {
   vehicleTitle,
 } from "@/lib/vehicles";
 import { site, whatsappLink } from "@/lib/site";
-import { seoAlternates } from "@/lib/seo";
+import { breadcrumbJsonLd, localizedUrl, pageMetadata, sellerRef } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -28,12 +29,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "vehicle" });
   const title = `${vehicleTitle(v)} ${v.year}`;
   const cover = sortedImages(v)[0];
-  return {
-    title,
-    description: t("metaDescription", { title, year: v.year, km: formatKm(v.km, locale), price: formatPrice(v.price_eur, locale) }),
-    alternates: seoAlternates(locale, `/stock/${slug}`),
-    openGraph: cover ? { images: [{ url: imageUrl(cover.path) }] } : undefined,
-  };
+  const onDemand = isOnDemand(v);
+  return pageMetadata({
+    locale,
+    path: `/stock/${slug}`,
+    title: t(onDemand ? "metaTitleOnDemand" : "metaTitle", { title }),
+    description: t(onDemand ? "metaDescriptionOnDemand" : "metaDescription", {
+      title,
+      km: formatKm(v.km, locale),
+      price: formatPrice(v.price_eur, locale),
+    }),
+    image: cover ? { url: imageUrl(cover.path), alt: cover.alt ?? title } : undefined,
+    // Un coche vendido sigue visible para quien llega por un enlace, pero no se indexa
+    robots: v.status === "sold" ? { index: false, follow: true } : undefined,
+  });
 }
 
 export default async function VehiclePage({ params }: Props) {
@@ -41,7 +50,13 @@ export default async function VehiclePage({ params }: Props) {
   setRequestLocale(locale);
   const v = await getVehicleBySlug(slug);
   if (!v) notFound();
-  const [t, stock, related] = await Promise.all([getTranslations("vehicle"), getTranslations("stock"), listRelatedVehicles(v.id)]);
+  const [t, stock, pages, related] = await Promise.all([
+    getTranslations("vehicle"),
+    getTranslations("stock"),
+    getTranslations("pages.stock"),
+    listRelatedVehicles(v.id),
+  ]);
+  const pageUrl = localizedUrl(locale, `/stock/${slug}`);
   const currentLocale = await getLocale();
 
   const title = vehicleTitle(v);
@@ -67,6 +82,9 @@ export default async function VehiclePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Car",
     name: `${title} ${v.year}`,
+    url: pageUrl,
+    description: description || undefined,
+    itemCondition: "https://schema.org/UsedCondition",
     brand: { "@type": "Brand", name: v.make },
     model: v.model,
     vehicleModelDate: String(v.year),
@@ -77,16 +95,25 @@ export default async function VehiclePage({ params }: Props) {
     image: images.map((i) => i.src),
     offers: {
       "@type": "Offer",
+      url: pageUrl,
       price: v.price_eur,
       priceCurrency: "EUR",
       availability: v.status !== "available" ? "https://schema.org/SoldOut" : onDemand ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
-      seller: { "@type": "AutoDealer", name: site.name, telephone: site.phone, address: { "@type": "PostalAddress", streetAddress: site.address.street, postalCode: site.address.postalCode, addressLocality: site.address.city, addressCountry: site.address.country } },
+      seller: sellerRef,
     },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd(locale, [
+            { name: pages("metaTitle"), path: "/stock" },
+            { name: `${title} ${v.year}`, path: `/stock/${slug}` },
+          ]),
+          jsonLd,
+        ]}
+      />
       <article className="container-x pb-32 pt-28 md:pb-24 md:pt-36">
         <nav aria-label="breadcrumb" className="mb-6 text-sm text-fg-muted">
           <Link href="/stock" className="hover:text-fg">← {t("backToStock")}</Link>
@@ -100,6 +127,7 @@ export default async function VehiclePage({ params }: Props) {
           <div className="min-w-0 lg:col-span-5">
             <p className="eyebrow">{v.make}</p>
             <h1 className="display mt-2 text-4xl md:text-5xl">
+              <span className="sr-only">{v.make} </span>
               {v.model}
               {v.version && <span className="block text-fg-muted">{v.version}</span>}
             </h1>
