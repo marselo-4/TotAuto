@@ -428,7 +428,13 @@
         "messagePlaceholder": "Equipament imprescindible, versió, color, canvi…",
         "or": "O si ho prefereixes,"
       },
-      "serviceName": "Importació de cotxes a la carta"
+      "serviceName": "Importació de cotxes a la carta",
+      "carta": {
+        "eyebrow": "Models",
+        "title": "Els que més ens demanen.",
+        "text": "Preu tancat orientatiu de cada model, lliurat i matriculat a Tàrrega. Si el teu no és a la llista, demana'l igualment: busquem qualsevol marca i versió.",
+        "from": "des de {price}"
+      }
     },
     "sell": {
       "eyebrow": "Comprem el teu cotxe",
@@ -607,6 +613,154 @@
     },
     "cookies": {
       "title": "Política de galetes"
+    },
+    "models": {
+      "eyebrow": "Cotxes a la carta · {make}",
+      "back": "Cotxes a la carta",
+      "metaTitle": "Importar {name} d'Alemanya: preu tancat des de {price}",
+      "metaDescription": "{name} d'importació a preu tancat des de {price}, lliurat i matriculat a Tàrrega (Lleida). Versions, extres habituals i què revisem abans de comprar-lo.",
+      "title": "{name} d'importació",
+      "serviceName": "Importació a la carta: {name}",
+      "cta": "Demanar un {name} a la carta",
+      "ctaWhatsapp": "Parlar-ne per WhatsApp",
+      "whatsappMessage": "Hola, m'interessa un {name} d'importació. Busco: ",
+      "price": {
+        "label": "Preu tancat des de",
+        "note": "El preu «des de» correspon a les unitats més assequibles: de {yearFrom} a {yearTo}, amb equipament bàsic i més quilòmetres (fins a {kmTo} km), sempre sense accidents i amb l'historial revisat. Amb menys quilòmetres o més extres, el preu puja. Inclou cotxe, transport, impostos, ITV i matriculació, lliurat a Tàrrega.",
+        "disclaimer": "Preu orientatiu a {date}. El definitiu es tanca per escrit sobre la unitat concreta, abans de reservar."
+      },
+      "versions": {
+        "eyebrow": "Versions",
+        "title": "El preu, segons la versió.",
+        "colVersion": "Versió",
+        "colPower": "Potència",
+        "colFrom": "Preu tancat",
+        "from": "des de {price}",
+        "upTo": "fins a {max} CV",
+        "between": "{min}–{max} CV",
+        "over": "més de {min} CV"
+      },
+      "market": {
+        "eyebrow": "Què hi ha a Alemanya",
+        "title": "Extres i colors més habituals.",
+        "text": "Sobre {n} anuncis alemanys de {name} matriculats des de {year}. El percentatge és la part de cotxes que porta cada extra.",
+        "colorsTitle": "Colors més freqüents"
+      },
+      "extras": {
+        "crucero_adaptativo": "Control de creuer adaptatiu",
+        "faros_matrix": "Fars LED matricials",
+        "camara": "Càmera d'aparcament",
+        "techo_panoramico": "Sostre panoràmic",
+        "head_up": "Head-Up Display",
+        "linea_deportiva": "Línia esportiva (M Sport, AMG Line, S line…)",
+        "enganche": "Ganxo de remolc",
+        "suspension_adaptativa": "Suspensió adaptativa o pneumàtica",
+        "sonido_premium": "So prèmium"
+      },
+      "colors": {
+        "black": "Negre",
+        "grey": "Gris",
+        "white": "Blanc",
+        "blue": "Blau",
+        "silver": "Plata"
+      },
+      "check": {
+        "eyebrow": "Abans de comprar-lo",
+        "title": "Què revisem en un {name}."
+      },
+      "included": {
+        "eyebrow": "Com treballem",
+        "title": "Igual a cada encàrrec."
+      },
+      "form": {
+        "eyebrow": "L'encàrrec",
+        "title": "Digue'ns com el vols.",
+        "text": "Versió, any, quilòmetres i els extres que no hi poden faltar. Et responem amb unitats concretes i el seu preu tancat.",
+        "model": "Model i versió",
+        "year": "Any mínim",
+        "km": "Quilòmetres màxims",
+        "budget": "Pressupost posat a Tàrrega",
+        "messagePlaceholder": "Color, extres imprescindibles, termini…"
+      },
+      "others": {
+        "eyebrow": "La carta",
+        "title": "Altres models que portem.",
+        "all": "Com funciona la importació"
+      },
+      "items": {
+        "bmw-serie-3": {
+          "intro": "La berlina esportiva que més es demana d'importació. A Alemanya hi ha moltes més unitats amb paquet M Sport, Head-Up Display i tracció xDrive, també amb carrosseria Touring.",
+          "check": "Llibre de revisions complet i fetes a temps, equipament de fàbrica contrastat per número de bastidor i lectura de quilòmetres a cada visita al taller. En els dièsel mirem el sistema AdBlue i el filtre de partícules; en el 330e, l'estat de la bateria."
+        },
+        "bmw-serie-1": {
+          "intro": "Compacte prèmium amb molta oferta alemanya, des dels 118i i 118d d'ús diari fins a l'M135i xDrive de 306 CV.",
+          "check": "Revisions al dia i sense salts de quilòmetres, equipament confirmat per bastidor i estat real de pneumàtics i frens. En l'M135i comprovem també el manteniment de la tracció xDrive i del canvi automàtic."
+        },
+        "bmw-serie-5": {
+          "intro": "Berlina gran amb l'equipament que a Espanya costa de trobar: seients confort, Head-Up Display, assistents de conducció i ganxo. Molt habitual com a cotxe d'empresa alemany, amb manteniment documentat.",
+          "check": "Com que molts venen de flota, mirem amb cura quilòmetres i historial de revisions. En els híbrids 530e i 545e demanem l'estat de la bateria; en els dièsel, AdBlue i filtre de partícules."
+        },
+        "bmw-x1": {
+          "intro": "El SUV d'entrada de BMW. A Alemanya abunden les versions ben equipades i els híbrids endollables xDrive25e, amb etiqueta Zero en matricular-los a Espanya.",
+          "check": "Historial de revisions, equipament per bastidor i, en l'xDrive25e, estat de la bateria i cable de càrrega. Confirmem l'etiqueta ambiental que li correspondrà abans de comprar-lo."
+        },
+        "bmw-x3": {
+          "intro": "SUV mitjà molt demanat, de l'xDrive20d d'ús familiar als M40i i M40d de sis cilindres, que a Alemanya tenen molta més oferta que aquí.",
+          "check": "Revisions completes, manteniment de la tracció xDrive i del canvi, i equipament contrastat per bastidor. En els M40i i M40d mirem també pneumàtics, frens i que no hi hagi modificacions."
+        },
+        "bmw-x5": {
+          "intro": "SUV gran de BMW. La versió estrella d'importació és l'híbrid endollable xDrive45e, amb sis cilindres i etiqueta Zero; també els dièsel xDrive40d.",
+          "check": "Estat de la suspensió pneumàtica, historial complet i, en l'xDrive45e, salut de la bateria. Són cotxes amb moltes opcions: verifiquem una a una les que anuncia el venedor."
+        },
+        "audi-a3": {
+          "intro": "Un dels cotxes amb més oferta a Alemanya: des dels 35 TFSI i 35 TDI fins als S3 i RS 3, amb moltes unitats S line i fars Matrix LED.",
+          "check": "Manteniment del canvi S tronic, revisions segellades i equipament per bastidor. En els híbrids TFSI e demanem l'estat de la bateria; en S3 i RS 3, que el cotxe estigui de sèrie i amb l'historial complet."
+        },
+        "audi-a4": {
+          "intro": "Berlina i Avant molt habituals en flotes alemanyes, cosa que deixa unitats amb manteniment documentat, ganxo i assistents de conducció a bon preu.",
+          "check": "Quilòmetres i historial, que en cotxes de flota cal mirar amb lupa. Manteniment del canvi S tronic, AdBlue i filtre de partícules en els TDI, i equipament confirmat per bastidor."
+        },
+        "mercedes-benz-clase-a": {
+          "intro": "El compacte de Mercedes. A Alemanya gairebé tots porten AMG Line i pantalla MBUX gran; és a més el mercat amb més AMG A 35 i A 45 a la venda.",
+          "check": "Revisions a la xarxa oficial, equipament per bastidor i estat de la bateria en l'A 250 e. En els AMG comprovem manteniment de la tracció 4MATIC, frens, pneumàtics i absència de reprogramacions."
+        },
+        "mercedes-benz-clase-c": {
+          "intro": "Berlina i Estate amb molta oferta de C 200 i C 220 d ben equipats, i la selecció més gran d'AMG C 43 i C 63 d'Europa.",
+          "check": "Historial de revisions complet, equipament contrastat i funcionament de l'electrònica i del sistema MBUX. En els dièsel, AdBlue i filtre de partícules; en els AMG, frens, pneumàtics i que estiguin de sèrie."
+        },
+        "mercedes-benz-cla": {
+          "intro": "Coupé de quatre portes i Shooting Brake. L'oferta alemanya concentra les unitats amb AMG Line, sostre panoràmic i fars Multibeam, a més dels AMG CLA 35 i CLA 45.",
+          "check": "Revisions a temps, equipament per bastidor i estat de la bateria en el CLA 250 e. En els AMG, manteniment de la tracció 4MATIC i del canvi, i que no hi hagi modificacions."
+        },
+        "mercedes-benz-gla": {
+          "intro": "SUV compacte de Mercedes, molt demanat en híbrid endollable GLA 250 e per l'etiqueta Zero, i en versions 4MATIC que aquí escassegen.",
+          "check": "Historial complet, equipament confirmat i, en el GLA 250 e, salut de la bateria. Verifiquem l'etiqueta ambiental que tindrà a Espanya abans de tancar la compra."
+        },
+        "mercedes-benz-glc": {
+          "intro": "El SUV més venut de Mercedes, també en carrosseria Coupé. A Alemanya la majoria porta tracció 4MATIC, AMG Line i ganxo, i hi ha molts híbrids endollables.",
+          "check": "Revisions a la xarxa oficial, estat de la suspensió pneumàtica si en porta i equipament per bastidor. En els híbrids 300 e i 300 de, estat de la bateria; en els AMG, frens i pneumàtics."
+        },
+        "mercedes-benz-gle": {
+          "intro": "SUV gran de Mercedes. El més buscat d'importació són els híbrids endollables dièsel GLE 350 de, amb gairebé 100 km elèctrics i etiqueta Zero, i els GLE Coupé.",
+          "check": "Suspensió pneumàtica, historial de revisions i salut de la bateria en els endollables. Amb tantes opcions possibles, comprovem per bastidor cada extra que anuncia el venedor."
+        },
+        "volkswagen-golf": {
+          "intro": "El cotxe amb més oferta d'Alemanya. D'importació es demanen sobretot els esportius GTI, GTD, GTE i R, molt més fàcils de trobar allà i més ben equipats.",
+          "check": "Manteniment del canvi DSG, revisions segellades i equipament per bastidor. En GTI i R confirmem que el cotxe estigui de sèrie, sense reprogramacions, i revisem embragatge, frens i pneumàtics."
+        },
+        "volkswagen-t-roc": {
+          "intro": "SUV compacte de Volkswagen. A Alemanya és fàcil trobar-lo amb tracció 4MOTION, canvi DSG i assistents, i és el mercat natural del T-Roc R de 300 CV.",
+          "check": "Manteniment del canvi DSG i de la tracció 4MOTION, historial complet i equipament confirmat. En el T-Roc R, que estigui de sèrie i amb frens i pneumàtics en bon estat."
+        },
+        "porsche-macan": {
+          "intro": "El Porsche més demanat d'importació. A Alemanya hi ha més del doble d'unitats que a Espanya, i amb les opcions que importen: sostre panoràmic, suspensió pneumàtica, escapament esportiu i paquet Sport Chrono.",
+          "check": "Historial complet en Centre Porsche, manteniment del canvi PDK i lectura de sobrerègims quan pertoca. Contrastem la llista d'opcions de fàbrica i busquem unitats amb garantia Porsche Approved."
+        },
+        "porsche-cayenne": {
+          "intro": "SUV gran de Porsche, amb molta oferta alemanya d'E-Hybrid amb etiqueta Zero i de versions molt equipades amb suspensió pneumàtica i ganxo.",
+          "check": "Suspensió pneumàtica, historial en Centre Porsche i estat de la bateria en els E-Hybrid. Verifiquem les opcions de fàbrica una a una i donem prioritat a unitats amb garantia Porsche Approved."
+        }
+      }
     }
   },
   "footer": {

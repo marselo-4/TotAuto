@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { localizedUrl } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
+import { CARTA, CARTA_UPDATED, cartaPath } from "@/lib/carta";
 
 const STATIC: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -24,6 +25,10 @@ function entry(path: string, extra: Partial<MetadataRoute.Sitemap[number]>): Met
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = STATIC.flatMap((s) => entry(s.path, { priority: s.priority, changeFrequency: s.changeFrequency }));
+
+  for (const m of CARTA) {
+    out.push(...entry(cartaPath(m), { priority: 0.7, changeFrequency: "monthly", lastModified: CARTA_UPDATED }));
+  }
 
   try {
     const supabase = await createClient();

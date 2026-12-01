@@ -7,6 +7,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { site, whatsappLink } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
 import { LeadForm } from "@/components/vehicle/lead-form";
+import { Link } from "@/i18n/navigation";
+import { formatPrice } from "@/lib/vehicle-format";
+import { CARTA, cartaFrom, cartaKey, cartaName, cartaPath } from "@/lib/carta";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -110,6 +113,25 @@ export default async function ImportPage({ params }: Props) {
             </Reveal>
           </div>
         </div>
+      </section>
+
+      {/* Los modelos más pedidos: índice de las fichas por modelo */}
+      <section className="container-x pt-24 md:pt-32">
+        <Reveal className="mb-10 max-w-3xl md:mb-14">
+          <p className="eyebrow mb-4">{t("carta.eyebrow")}</p>
+          <h2 className="display text-4xl md:text-6xl">{t("carta.title")}</h2>
+          <p className="mt-6 max-w-2xl text-fg-muted">{t("carta.text")}</p>
+        </Reveal>
+        <Reveal as="ul" stagger={0.03} className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {CARTA.map((m) => (
+            <li key={cartaKey(m)} className="border-b border-line">
+              <Link href={cartaPath(m)} className="group flex items-baseline justify-between gap-4 py-4">
+                <span className="font-display text-lg group-hover:text-accent">{cartaName(m)}</span>
+                <span className="tnum text-sm text-fg-muted">{t("carta.from", { price: formatPrice(cartaFrom(m), locale) })}</span>
+              </Link>
+            </li>
+          ))}
+        </Reveal>
       </section>
 
       {/* Por qué a la carta: los seis puntos fuertes */}

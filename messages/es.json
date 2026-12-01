@@ -428,7 +428,13 @@
         "messagePlaceholder": "Equipamiento imprescindible, versión, color, cambio…",
         "or": "O si prefieres,"
       },
-      "serviceName": "Importación de coches a la carta"
+      "serviceName": "Importación de coches a la carta",
+      "carta": {
+        "eyebrow": "Modelos",
+        "title": "Los que más nos piden.",
+        "text": "Precio cerrado orientativo de cada modelo, entregado y matriculado en Tàrrega. Si el tuyo no está en la lista, pídelo igual: buscamos cualquier marca y versión.",
+        "from": "desde {price}"
+      }
     },
     "sell": {
       "eyebrow": "Compramos tu coche",
@@ -607,6 +613,154 @@
     },
     "cookies": {
       "title": "Política de cookies"
+    },
+    "models": {
+      "eyebrow": "Coches a la carta · {make}",
+      "back": "Coches a la carta",
+      "metaTitle": "Importar {name} de Alemania: precio cerrado desde {price}",
+      "metaDescription": "{name} de importación a precio cerrado desde {price}, entregado y matriculado en Tàrrega (Lleida). Versiones, extras habituales y qué revisamos antes de comprarlo.",
+      "title": "{name} de importación",
+      "serviceName": "Importación de {name} a la carta",
+      "cta": "Pedir un {name} a la carta",
+      "ctaWhatsapp": "Hablarlo por WhatsApp",
+      "whatsappMessage": "Hola, me interesa un {name} de importación. Busco: ",
+      "price": {
+        "label": "Precio cerrado desde",
+        "note": "El precio «desde» corresponde a las unidades más asequibles: de {yearFrom} a {yearTo}, con equipamiento básico y más kilómetros (hasta {kmTo} km), siempre sin accidentes y con el historial revisado. Con menos kilómetros o más extras, el precio sube. Incluye coche, transporte, impuestos, ITV y matriculación, entregado en Tàrrega.",
+        "disclaimer": "Precio orientativo a {date}. El definitivo se cierra por escrito sobre la unidad concreta, antes de reservar."
+      },
+      "versions": {
+        "eyebrow": "Versiones",
+        "title": "El precio, según la versión.",
+        "colVersion": "Versión",
+        "colPower": "Potencia",
+        "colFrom": "Precio cerrado",
+        "from": "desde {price}",
+        "upTo": "hasta {max} CV",
+        "between": "{min}–{max} CV",
+        "over": "más de {min} CV"
+      },
+      "market": {
+        "eyebrow": "Qué hay en Alemania",
+        "title": "Extras y colores más habituales.",
+        "text": "Sobre {n} anuncios alemanes de {name} matriculados desde {year}. El porcentaje es la parte de coches que lleva cada extra.",
+        "colorsTitle": "Colores más frecuentes"
+      },
+      "extras": {
+        "crucero_adaptativo": "Control de crucero adaptativo",
+        "faros_matrix": "Faros LED matriciales",
+        "camara": "Cámara de aparcamiento",
+        "techo_panoramico": "Techo panorámico",
+        "head_up": "Head-Up Display",
+        "linea_deportiva": "Línea deportiva (M Sport, AMG Line, S line…)",
+        "enganche": "Enganche de remolque",
+        "suspension_adaptativa": "Suspensión adaptativa o neumática",
+        "sonido_premium": "Sonido premium"
+      },
+      "colors": {
+        "black": "Negro",
+        "grey": "Gris",
+        "white": "Blanco",
+        "blue": "Azul",
+        "silver": "Plata"
+      },
+      "check": {
+        "eyebrow": "Antes de comprarlo",
+        "title": "Qué revisamos en un {name}."
+      },
+      "included": {
+        "eyebrow": "Cómo trabajamos",
+        "title": "Igual en cada encargo."
+      },
+      "form": {
+        "eyebrow": "El encargo",
+        "title": "Dinos cómo lo quieres.",
+        "text": "Versión, año, kilómetros y los extras que no pueden faltar. Te respondemos con unidades concretas y su precio cerrado.",
+        "model": "Modelo y versión",
+        "year": "Año mínimo",
+        "km": "Kilómetros máximos",
+        "budget": "Presupuesto puesto en Tàrrega",
+        "messagePlaceholder": "Color, extras imprescindibles, plazo…"
+      },
+      "others": {
+        "eyebrow": "La carta",
+        "title": "Otros modelos que traemos.",
+        "all": "Cómo funciona la importación"
+      },
+      "items": {
+        "bmw-serie-3": {
+          "intro": "La berlina deportiva que más se pide de importación. En Alemania hay muchas más unidades con paquete M Sport, Head-Up Display y tracción xDrive, también con carrocería Touring.",
+          "check": "Libro de revisiones completo y hechas a tiempo, equipamiento de fábrica contrastado por número de bastidor y lectura de kilómetros en cada visita al taller. En los diésel miramos el sistema AdBlue y el filtro de partículas; en el 330e, el estado de la batería."
+        },
+        "bmw-serie-1": {
+          "intro": "Compacto premium con mucha oferta alemana, desde los 118i y 118d de uso diario hasta el M135i xDrive de 306 CV.",
+          "check": "Revisiones al día y sin saltos de kilómetros, equipamiento confirmado por bastidor y estado real de neumáticos y frenos. En el M135i comprobamos además el mantenimiento de la tracción xDrive y del cambio automático."
+        },
+        "bmw-serie-5": {
+          "intro": "Berlina grande con el equipamiento que en España cuesta encontrar: asientos confort, Head-Up Display, asistentes de conducción y enganche. Muy habitual como coche de empresa alemán, con mantenimiento documentado.",
+          "check": "Al venir muchos de flota, miramos con cuidado kilómetros e historial de revisiones. En los híbridos 530e y 545e pedimos el estado de la batería; en los diésel, AdBlue y filtro de partículas."
+        },
+        "bmw-x1": {
+          "intro": "El SUV de entrada de BMW. En Alemania abundan las versiones bien equipadas y los híbridos enchufables xDrive25e, con etiqueta Cero al matricularlos en España.",
+          "check": "Historial de revisiones, equipamiento por bastidor y, en el xDrive25e, estado de la batería y cable de carga. Confirmamos la etiqueta ambiental que le corresponderá antes de comprarlo."
+        },
+        "bmw-x3": {
+          "intro": "SUV medio muy pedido, del xDrive20d de uso familiar a los M40i y M40d de seis cilindros, que en Alemania tienen mucha más oferta que aquí.",
+          "check": "Revisiones completas, mantenimiento de la tracción xDrive y del cambio, y equipamiento contrastado por bastidor. En los M40i y M40d miramos también neumáticos, frenos y que no haya modificaciones."
+        },
+        "bmw-x5": {
+          "intro": "SUV grande de BMW. La versión estrella de importación es el híbrido enchufable xDrive45e, con seis cilindros y etiqueta Cero; también los diésel xDrive40d.",
+          "check": "Estado de la suspensión neumática, historial completo y, en el xDrive45e, salud de la batería. Son coches con muchas opciones: verificamos una a una las que anuncia el vendedor."
+        },
+        "audi-a3": {
+          "intro": "Uno de los coches con más oferta en Alemania: desde los 35 TFSI y 35 TDI hasta los S3 y RS 3, con muchas unidades S line y faros Matrix LED.",
+          "check": "Mantenimiento del cambio S tronic, revisiones selladas y equipamiento por bastidor. En los híbridos TFSI e pedimos el estado de la batería; en S3 y RS 3, que el coche esté de serie y con el historial completo."
+        },
+        "audi-a4": {
+          "intro": "Berlina y Avant muy habituales en flotas alemanas, lo que deja unidades con mantenimiento documentado, enganche y asistentes de conducción a buen precio.",
+          "check": "Kilómetros e historial, que en coches de flota hay que mirar con lupa. Mantenimiento del cambio S tronic, AdBlue y filtro de partículas en los TDI, y equipamiento confirmado por bastidor."
+        },
+        "mercedes-benz-clase-a": {
+          "intro": "El compacto de Mercedes. En Alemania casi todos llevan AMG Line y pantalla MBUX grande; es además el mercado con más AMG A 35 y A 45 a la venta.",
+          "check": "Revisiones en red oficial, equipamiento por bastidor y estado de la batería en el A 250 e. En los AMG comprobamos mantenimiento de la tracción 4MATIC, frenos, neumáticos y ausencia de reprogramaciones."
+        },
+        "mercedes-benz-clase-c": {
+          "intro": "Berlina y Estate con mucha oferta de C 200 y C 220 d bien equipados, y la mayor selección de AMG C 43 y C 63 de Europa.",
+          "check": "Historial de revisiones completo, equipamiento contrastado y funcionamiento de la electrónica y del sistema MBUX. En los diésel, AdBlue y filtro de partículas; en los AMG, frenos, neumáticos y que estén de serie."
+        },
+        "mercedes-benz-cla": {
+          "intro": "Coupé de cuatro puertas y Shooting Brake. La oferta alemana concentra las unidades con AMG Line, techo panorámico y faros Multibeam, además de los AMG CLA 35 y CLA 45.",
+          "check": "Revisiones a tiempo, equipamiento por bastidor y estado de la batería en el CLA 250 e. En los AMG, mantenimiento de la tracción 4MATIC y del cambio, y que no haya modificaciones."
+        },
+        "mercedes-benz-gla": {
+          "intro": "SUV compacto de Mercedes, muy pedido en híbrido enchufable GLA 250 e por la etiqueta Cero, y en versiones 4MATIC que aquí escasean.",
+          "check": "Historial completo, equipamiento confirmado y, en el GLA 250 e, salud de la batería. Verificamos la etiqueta ambiental que tendrá en España antes de cerrar la compra."
+        },
+        "mercedes-benz-glc": {
+          "intro": "El SUV más vendido de Mercedes, también en carrocería Coupé. En Alemania la mayoría lleva tracción 4MATIC, AMG Line y enganche, y hay muchos híbridos enchufables.",
+          "check": "Revisiones en red oficial, estado de la suspensión neumática si la lleva y equipamiento por bastidor. En los híbridos 300 e y 300 de, estado de la batería; en los AMG, frenos y neumáticos."
+        },
+        "mercedes-benz-gle": {
+          "intro": "SUV grande de Mercedes. Lo más buscado de importación son los híbridos enchufables diésel GLE 350 de, con casi 100 km eléctricos y etiqueta Cero, y los GLE Coupé.",
+          "check": "Suspensión neumática, historial de revisiones y salud de la batería en los enchufables. Con tantas opciones posibles, comprobamos por bastidor cada extra que anuncia el vendedor."
+        },
+        "volkswagen-golf": {
+          "intro": "El coche con más oferta de Alemania. De importación se piden sobre todo los deportivos GTI, GTD, GTE y R, mucho más fáciles de encontrar allí y mejor equipados.",
+          "check": "Mantenimiento del cambio DSG, revisiones selladas y equipamiento por bastidor. En GTI y R confirmamos que el coche esté de serie, sin reprogramaciones, y revisamos embrague, frenos y neumáticos."
+        },
+        "volkswagen-t-roc": {
+          "intro": "SUV compacto de Volkswagen. En Alemania es fácil encontrarlo con tracción 4MOTION, cambio DSG y asistentes, y es el mercado natural del T-Roc R de 300 CV.",
+          "check": "Mantenimiento del cambio DSG y de la tracción 4MOTION, historial completo y equipamiento confirmado. En el T-Roc R, que esté de serie y con frenos y neumáticos en buen estado."
+        },
+        "porsche-macan": {
+          "intro": "El Porsche más pedido de importación. En Alemania hay más del doble de unidades que en España, y con las opciones que importan: techo panorámico, suspensión neumática, escape deportivo y paquete Sport Chrono.",
+          "check": "Historial completo en Centro Porsche, mantenimiento del cambio PDK y lectura de sobrerregímenes cuando procede. Contrastamos la lista de opciones de fábrica y buscamos unidades con garantía Porsche Approved."
+        },
+        "porsche-cayenne": {
+          "intro": "SUV grande de Porsche, con mucha oferta alemana de E-Hybrid con etiqueta Cero y de versiones muy equipadas con suspensión neumática y enganche.",
+          "check": "Suspensión neumática, historial en Centro Porsche y estado de la batería en los E-Hybrid. Verificamos las opciones de fábrica una a una y damos prioridad a unidades con garantía Porsche Approved."
+        }
+      }
     }
   },
   "footer": {

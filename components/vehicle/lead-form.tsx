@@ -9,6 +9,8 @@ export type ExtraField = {
   name: string;
   label: string;
   placeholder?: string;
+  /** Valor con el que arranca el campo (p. ej. el modelo de la ficha) */
+  defaultValue?: string;
   type?: "text" | "number" | "tel" | "date";
   /** Si hay opciones, el campo es un desplegable */
   options?: string[];
@@ -127,6 +129,7 @@ export function LeadForm({
                 type={f.type ?? "text"}
                 required={f.required}
                 placeholder={f.placeholder ?? f.label}
+                defaultValue={f.defaultValue}
                 aria-label={f.label}
                 className={`${field} ${f.full ? "sm:col-span-2" : ""}`}
               />
