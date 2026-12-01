@@ -7,6 +7,7 @@ import { VehicleCard } from "@/components/vehicle/vehicle-card";
 import { LeadForm } from "@/components/vehicle/lead-form";
 import { Reveal } from "@/components/ui/reveal";
 import {
+  countryName,
   formatKm,
   formatPrice,
   getVehicleBySlug,
@@ -72,7 +73,7 @@ export default async function VehiclePage({ params }: Props) {
     [t("specs.gearbox"), stock(`gearbox.${v.gearbox}`)],
     [t("specs.power"), v.power_cv ? `${v.power_cv} CV` : null],
     [t("specs.color"), v.color],
-    [t("specs.origin"), v.imported ? t("specs.importedFrom", { country: v.origin_country ?? "—" }) : t("specs.national")],
+    [t("specs.origin"), v.imported ? t("specs.importedFrom", { country: countryName(v.origin_country, locale) ?? "—" }) : t("specs.national")],
     [t("specs.registration"), v.registered_es ? t("specs.registeredYes") : t("specs.registeredNo")],
     [t("specs.warranty"), v.warranty],
     [t("specs.vat"), v.vat_deductible ? t("specs.vatYes") : t("specs.vatNo")],

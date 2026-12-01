@@ -25,6 +25,17 @@ export function coverOf(v: VehicleWithImages): VehicleImage | undefined {
   return sortedImages(v)[0];
 }
 
+/** «DE» → «Alemania» / «Alemanya». Si no es un código ISO de dos letras, se devuelve tal cual. */
+export function countryName(code: string | null, locale: string): string | null {
+  if (!code) return null;
+  if (!/^[A-Za-z]{2}$/.test(code)) return code;
+  try {
+    return new Intl.DisplayNames([locale], { type: "region" }).of(code.toUpperCase()) ?? code;
+  } catch {
+    return code;
+  }
+}
+
 export function vehicleTitle(v: Vehicle) {
   return `${v.make} ${v.model}${v.version ? ` ${v.version}` : ""}`;
 }

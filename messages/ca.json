@@ -689,7 +689,7 @@
       "power": "Potència",
       "color": "Color",
       "origin": "Origen",
-      "importedFrom": "Importat de {country}",
+      "importedFrom": "Importat · {country}",
       "national": "Nacional",
       "registration": "Matriculació",
       "registeredYes": "Matriculat a Espanya",
