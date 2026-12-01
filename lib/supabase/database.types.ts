@@ -122,6 +122,38 @@ export type Database = {
           },
         ];
       };
+      vehicle_sources: {
+        Row: {
+          market_price_eur: number | null;
+          source_price_eur: number | null;
+          source_url: string | null;
+          updated_at: string;
+          vehicle_id: string;
+        };
+        Insert: {
+          market_price_eur?: number | null;
+          source_price_eur?: number | null;
+          source_url?: string | null;
+          updated_at?: string;
+          vehicle_id: string;
+        };
+        Update: {
+          market_price_eur?: number | null;
+          source_price_eur?: number | null;
+          source_url?: string | null;
+          updated_at?: string;
+          vehicle_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_sources_vehicle_id_fkey";
+            columns: ["vehicle_id"];
+            isOneToOne: true;
+            referencedRelation: "vehicles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       vehicles: {
         Row: {
           availability: Database["public"]["Enums"]["vehicle_availability"];
@@ -136,7 +168,6 @@ export type Database = {
           imported: boolean;
           km: number;
           make: string;
-          market_price_eur: number | null;
           model: string;
           origin_country: string | null;
           owner_id: string;
@@ -147,10 +178,8 @@ export type Database = {
           slug: string;
           sold_at: string | null;
           source: string;
-          source_price_eur: number | null;
           source_ref: string | null;
           source_synced_at: string | null;
-          source_url: string | null;
           status: Database["public"]["Enums"]["vehicle_status"];
           updated_at: string;
           vat_deductible: boolean;
@@ -171,7 +200,6 @@ export type Database = {
           imported?: boolean;
           km?: number;
           make: string;
-          market_price_eur?: number | null;
           model: string;
           origin_country?: string | null;
           owner_id: string;
@@ -182,10 +210,8 @@ export type Database = {
           slug: string;
           sold_at?: string | null;
           source?: string;
-          source_price_eur?: number | null;
           source_ref?: string | null;
           source_synced_at?: string | null;
-          source_url?: string | null;
           status?: Database["public"]["Enums"]["vehicle_status"];
           updated_at?: string;
           vat_deductible?: boolean;
@@ -206,7 +232,6 @@ export type Database = {
           imported?: boolean;
           km?: number;
           make?: string;
-          market_price_eur?: number | null;
           model?: string;
           origin_country?: string | null;
           owner_id?: string;
@@ -217,10 +242,8 @@ export type Database = {
           slug?: string;
           sold_at?: string | null;
           source?: string;
-          source_price_eur?: number | null;
           source_ref?: string | null;
           source_synced_at?: string | null;
-          source_url?: string | null;
           status?: Database["public"]["Enums"]["vehicle_status"];
           updated_at?: string;
           vat_deductible?: boolean;

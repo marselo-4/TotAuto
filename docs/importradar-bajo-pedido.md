@@ -11,8 +11,9 @@ precio de mercado español puesto en Tàrrega._
 2. Cada oportunidad se convierte en una fila de `vehicles` (`mapOpportunity`): combustible y cambio
    normalizados, kW → CV, versión limpiada del título alemán (`cleanVariant`; Carlos la corrige en el
    panel), descripción por plantilla en ES y CA, `availability = on_demand`, `source = importradar`,
-   `source_ref` = id de la oportunidad, `source_url` = anuncio de origen, `source_price_eur` = precio en
-   Alemania (no se muestra en la web) y `market_price_eur` = venta estimada en España.
+   `source_ref` = id de la oportunidad. El anuncio de origen (`source_url`), el precio en Alemania
+   (`source_price_eur`) y la venta estimada en España (`market_price_eur`) van aparte, en `vehicle_sources`
+   (`mapSource`): esa tabla no tiene lectura pública, porque con esos datos se deduce el honorario.
 3. **Precio público** (`suggestedPrice`): venta estimada en España redondeada a la centena inferior, nunca
    por debajo de `landedCost + IMPORTRADAR_MIN_MARGIN_EUR` (3.000 € por defecto).
 4. **Sincronización** (`syncFromImportRadar`): las nuevas entran como **borrador**; las existentes
@@ -44,3 +45,7 @@ escribe con `SUPABASE_SECRET_KEY`.
 `supabase/migrations/0004_import_on_demand.sql`: enum `vehicle_availability`, columnas `availability`,
 `source`, `source_ref`, `source_url`, `source_price_eur`, `market_price_eur`, `source_synced_at` e índice
 único `(source, source_ref)`. Aplicada en el proyecto remoto el 23/10/2026.
+
+`supabase/migrations/0005_vehicle_sources.sql` (01/12/2026): `source_url`, `source_price_eur` y
+`market_price_eur` salen de `vehicles` (cuya lectura pública alcanza a todas las columnas) y pasan a
+`vehicle_sources`, que solo leen el dueño del coche y el administrador. Las páginas públicas nunca la consultan.

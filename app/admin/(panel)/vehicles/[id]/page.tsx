@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { vehicleTitle, type VehicleWithImages } from "@/lib/vehicle-format";
+import { vehicleTitle, type AdminVehicle } from "@/lib/vehicle-format";
 import { VehicleForm } from "@/components/admin/vehicle-form";
 import { PhotoManager } from "@/components/admin/photo-manager";
 import { DeleteVehicleButton } from "@/components/admin/delete-vehicle";
@@ -16,10 +16,10 @@ export default async function EditVehiclePage({
 }) {
   const [{ id }, { nuevo }] = await Promise.all([params, searchParams]);
   const supabase = await createClient();
-  const { data, error } = await supabase.from("vehicles").select("*, vehicle_images(*)").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("vehicles").select("*, vehicle_images(*), vehicle_sources(*)").eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) notFound();
-  const v = data as VehicleWithImages;
+  const v = data as AdminVehicle;
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -48,7 +48,7 @@ export default async function EditVehiclePage({
 
       <section>
         <h2 className="mb-3 text-xs uppercase tracking-widest text-fg-faint">Datos</h2>
-        <VehicleForm vehicle={v} />
+        <VehicleForm vehicle={v} source={v.vehicle_sources} />
       </section>
 
       <section className="mt-12 flex items-center justify-between border-t border-line pt-6">

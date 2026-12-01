@@ -2,12 +2,12 @@
 
 import { useActionState } from "react";
 import { createVehicle, updateVehicle, type ActionState } from "@/app/admin/actions";
-import type { Vehicle } from "@/lib/vehicle-format";
+import type { Vehicle, VehicleSource } from "@/lib/vehicle-format";
 
 const field = "w-full rounded-md border border-line bg-bg px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-fg-faint focus:border-accent";
 const labelCls = "mb-1 block text-xs uppercase tracking-wider text-fg-faint";
 
-export function VehicleForm({ vehicle }: { vehicle?: Vehicle }) {
+export function VehicleForm({ vehicle, source }: { vehicle?: Vehicle; source?: VehicleSource | null }) {
   const action = vehicle ? updateVehicle.bind(null, vehicle.id) : createVehicle;
   const [state, formAction, pending] = useActionState<ActionState, FormData>(action, undefined);
   const v = vehicle;
@@ -76,13 +76,13 @@ export function VehicleForm({ vehicle }: { vehicle?: Vehicle }) {
             <div className="rounded-md border border-line bg-bg p-3 text-xs text-fg-muted sm:col-span-2">
               <p className="mb-1 uppercase tracking-wider text-fg-faint">Origen · ImportRadar</p>
               <p>
-                Anunciado en origen a <span className="text-fg">{v.source_price_eur?.toLocaleString("es-ES") ?? "—"} €</span>
-                {" · "}venta estimada en España <span className="text-fg">{v.market_price_eur?.toLocaleString("es-ES") ?? "—"} €</span>
+                Anunciado en origen a <span className="text-fg">{source?.source_price_eur?.toLocaleString("es-ES") ?? "—"} €</span>
+                {" · "}venta estimada en España <span className="text-fg">{source?.market_price_eur?.toLocaleString("es-ES") ?? "—"} €</span>
                 {v.source_synced_at && <> · sincronizado el {new Date(v.source_synced_at).toLocaleString("es-ES")}</>}
               </p>
               <p className="mt-1">
-                {v.source_url && (
-                  <a href={v.source_url} target="_blank" rel="noopener" className="text-accent hover:underline">Ver el anuncio de origen ↗</a>
+                {source?.source_url && (
+                  <a href={source.source_url} target="_blank" rel="noopener" className="text-accent hover:underline">Ver el anuncio de origen ↗</a>
                 )}
                 {" · "}Los kilómetros y la estimación se actualizan solos; el precio público solo mientras esté en borrador.
               </p>

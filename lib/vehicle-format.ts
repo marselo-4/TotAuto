@@ -5,6 +5,9 @@ import type { Database } from "@/lib/supabase/database.types";
 export type Vehicle = Database["public"]["Tables"]["vehicles"]["Row"];
 export type VehicleImage = Database["public"]["Tables"]["vehicle_images"]["Row"];
 export type VehicleWithImages = Vehicle & { vehicle_images: VehicleImage[] };
+/** Datos de origen de un coche bajo pedido. Solo los lee el panel: nunca se piden desde páginas públicas. */
+export type VehicleSource = Database["public"]["Tables"]["vehicle_sources"]["Row"];
+export type AdminVehicle = VehicleWithImages & { vehicle_sources: VehicleSource | null };
 export type Fuel = Database["public"]["Enums"]["fuel_type"];
 export type Gearbox = Database["public"]["Enums"]["gearbox_type"];
 export type Availability = Database["public"]["Enums"]["vehicle_availability"];

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { coverOf, formatKm, formatPrice, imageUrl, type VehicleWithImages } from "@/lib/vehicle-format";
+import { coverOf, formatKm, formatPrice, imageUrl, type AdminVehicle } from "@/lib/vehicle-format";
 import { StatusSelect } from "@/components/admin/status-select";
 import { SyncImportRadarButton } from "@/components/admin/sync-importradar";
 import { importRadarConfigured } from "@/lib/importradar";
@@ -13,13 +13,13 @@ export default async function AdminVehiclesPage({ searchParams }: { searchParams
   const { estado } = await searchParams;
   const filter = estado && estado in STATUS_LABEL ? (estado as Status) : undefined;
   const supabase = await createClient();
-  let q = supabase.from("vehicles").select("*, vehicle_images(*)").order("updated_at", { ascending: false });
+  let q = supabase.from("vehicles").select("*, vehicle_images(*), vehicle_sources(*)").order("updated_at", { ascending: false });
   if (filter) q = q.eq("status", filter);
   const [{ data, error }, { data: all }, { data: { user } }] = await Promise.all([q, supabase.from("vehicles").select("status"), supabase.auth.getUser()]);
   const { data: profile } = user ? await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle() : { data: null };
   const isAdmin = profile?.role === "admin";
   if (error) throw new Error(error.message);
-  const vehicles = (data ?? []) as VehicleWithImages[];
+  const vehicles = (data ?? []) as AdminVehicle[];
   const counts = (all ?? []).reduce<Record<string, number>>((acc, v) => ((acc[v.status] = (acc[v.status] ?? 0) + 1), acc), {});
 
   return (
@@ -71,8 +71,8 @@ export default async function AdminVehiclesPage({ searchParams }: { searchParams
                         Bajo pedido · {v.origin_country ?? "DE"}
                       </span>
                     )}
-                    {v.source_url && (
-                      <a href={v.source_url} target="_blank" rel="noopener" className="ml-2 text-xs text-fg-faint hover:text-fg">anuncio ↗</a>
+                    {v.vehicle_sources?.source_url && (
+                      <a href={v.vehicle_sources.source_url} target="_blank" rel="noopener" className="ml-2 text-xs text-fg-faint hover:text-fg">anuncio ↗</a>
                     )}
                     <span className="ml-2 text-fg-faint">{v.vehicle_images.length} fotos</span>
                   </p>

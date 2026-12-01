@@ -9,6 +9,7 @@ type Db = SupabaseClient<Database>;
  * Coches "bajo pedido": las oportunidades que Carlos tiene en seguimiento en ImportRadar
  * (SaaS propio) se publican en la web como stock listo para traer de Alemania, con el
  * precio de mercado español puesto en Tàrrega. Solo servidor (clave de API y cliente admin).
+ * El anuncio y el precio de origen se guardan aparte, en `vehicle_sources` (sin lectura pública).
  */
 
 const API_URL = (process.env.IMPORTRADAR_API_URL ?? "https://importradar.es").replace(/\/$/, "");
@@ -153,6 +154,8 @@ export function descriptionCa(o: ImportRadarOpportunity, fuel: Fuel, gearbox: Ge
 }
 
 type VehicleRow = Omit<TablesInsert<"vehicles">, "owner_id" | "slug" | "status">;
+/** Datos de origen: van a `vehicle_sources`, que el público no puede leer (dejarían deducir el honorario). */
+type SourceRow = Omit<TablesInsert<"vehicle_sources">, "vehicle_id">;
 
 /** Campos de la ficha a partir de la oportunidad. */
 export function mapOpportunity(o: ImportRadarOpportunity): VehicleRow {
@@ -182,10 +185,17 @@ export function mapOpportunity(o: ImportRadarOpportunity): VehicleRow {
     availability: "on_demand",
     source: "importradar",
     source_ref: o.id,
-    source_url: l.url,
-    source_price_eur: l.price,
-    market_price_eur: o.estimatedSalePrice,
     source_synced_at: new Date().toISOString(),
+  };
+}
+
+/** Anuncio de origen, precio en Alemania y venta estimada en España: solo para el panel. */
+export function mapSource(o: ImportRadarOpportunity): SourceRow {
+  return {
+    source_url: o.listing.url,
+    source_price_eur: o.listing.price,
+    market_price_eur: o.estimatedSalePrice,
+    updated_at: new Date().toISOString(),
   };
 }
 
@@ -223,21 +233,21 @@ export async function syncFromImportRadar(supabase: Db = createAdminClient()): P
     const row = mapOpportunity(o);
     const prev = existing.get(o.id);
     if (prev) {
-      const patch: Partial<VehicleRow> = {
-        km: row.km,
-        source_price_eur: row.source_price_eur,
-        market_price_eur: row.market_price_eur,
-        source_url: row.source_url,
-        source_synced_at: row.source_synced_at,
-      };
+      const patch: Partial<VehicleRow> = { km: row.km, source_synced_at: row.source_synced_at };
       if (prev.status === "draft") patch.price_eur = row.price_eur;
       const { error: e } = await supabase.from("vehicles").update(patch).eq("id", prev.id);
       if (e) throw new Error(`update ${prev.id}: ${e.message}`);
+      await saveSource(supabase, prev.id, o);
       updated++;
     } else {
       const slug = await uniqueSlug(supabase, slugify(`${row.make} ${row.model} ${row.year}`));
-      const { error: e } = await supabase.from("vehicles").insert({ ...row, slug, owner_id: ownerId, status: "draft" });
+      const { data: inserted, error: e } = await supabase
+        .from("vehicles")
+        .insert({ ...row, slug, owner_id: ownerId, status: "draft" })
+        .select("id")
+        .single();
       if (e) throw new Error(`insert ${o.id}: ${e.message}`);
+      await saveSource(supabase, inserted.id, o);
       created++;
     }
   }
@@ -255,6 +265,11 @@ export async function syncFromImportRadar(supabase: Db = createAdminClient()): P
   }
 
   return { fetched: opportunities.length, created, updated, unpublished, stale };
+}
+
+async function saveSource(supabase: Db, vehicleId: string, o: ImportRadarOpportunity) {
+  const { error } = await supabase.from("vehicle_sources").upsert({ vehicle_id: vehicleId, ...mapSource(o) });
+  if (error) throw new Error(`source ${vehicleId}: ${error.message}`);
 }
 
 /** Dueño de las fichas importadas: IMPORTRADAR_OWNER_ID o el primer administrador. */
