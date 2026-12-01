@@ -90,22 +90,6 @@ export default async function ImportPage({ params }: Props) {
         </Reveal>
       </section>
 
-      {/* Oportunidad: eléctricos e híbridos enchufables tributan al 0 % en el impuesto de matriculación */}
-      <section className="container-x pb-16 md:pb-24">
-        <Reveal className="grid gap-8 rounded-card border border-accent/40 bg-accent/5 p-7 md:grid-cols-12 md:items-center md:gap-12 md:p-12">
-          <div className="md:col-span-6">
-            <p className="eyebrow mb-4 text-accent">{t("ev.eyebrow")}</p>
-            <h2 className="display text-3xl md:text-5xl">{t("ev.title")}</h2>
-          </div>
-          <div className="md:col-span-6">
-            <p className="text-fg-muted">{t("ev.text")}</p>
-            <a href="#encargo" className="mt-6 inline-block rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
-              {t("ev.cta")}
-            </a>
-          </div>
-        </Reveal>
-      </section>
-
       {/* La carta: lo que elige el cliente */}
       <section className="border-y border-line bg-bg-elev">
         <div className="container-x grid gap-12 py-24 md:grid-cols-12 md:items-center md:gap-16 md:py-32">
@@ -255,6 +239,22 @@ export default async function ImportPage({ params }: Props) {
             </table>
           </Reveal>
         </div>
+      </section>
+
+      {/* Oportunidad: eléctricos e híbridos enchufables tributan al 0 % en el impuesto de matriculación */}
+      <section className="container-x pt-24 md:pt-32">
+        <Reveal className="grid gap-8 rounded-card border border-accent/40 bg-accent/5 p-7 md:grid-cols-12 md:items-center md:gap-12 md:p-12">
+          <div className="md:col-span-6">
+            <p className="eyebrow mb-4 text-accent">{t("ev.eyebrow")}</p>
+            <h2 className="display text-3xl md:text-5xl">{t("ev.title")}</h2>
+          </div>
+          <div className="md:col-span-6">
+            <p className="text-fg-muted">{t("ev.text")}</p>
+            <a href="#encargo" className="mt-6 inline-block rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+              {t("ev.cta")}
+            </a>
+          </div>
+        </Reveal>
       </section>
 
       {/* FAQ */}
