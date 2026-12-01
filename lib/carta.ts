@@ -155,6 +155,20 @@ export const CARTA: CartaModel[] = [
     colors: ["black", "grey"],
   },
   {
+    ...AUDI,
+    model: "Q3",
+    slug: "q3",
+    // Los anuncios alemanes guardados son todos RS Q3: extras y colores salen de ellos, y el «desde» del
+    // 35 TFSI/TDI es una estimación a partir de los anuncios españoles (sin muestra alemana).
+    sample: 292,
+    versions: [
+      { label: "35 TFSI · 35 TDI", cv: { max: 163 }, fromEur: 29500 },
+      { label: "RS Q3", cv: { min: 306 }, fromEur: 52000 },
+    ],
+    extras: [["crucero_adaptativo", 75], ["techo_panoramico", 64], ["enganche", 56], ["faros_matrix", 53], ["camara", 50]],
+    colors: ["grey", "black", "white"],
+  },
+  {
     ...MB,
     model: "Clase A",
     slug: "clase-a",
@@ -211,7 +225,7 @@ export const CARTA: CartaModel[] = [
     versions: [
       { label: "GLC 200 · GLC 220 d", cv: { min: 163, max: 224 }, fromEur: 38500 },
       { label: "GLC 300 · GLC 300 d · GLC 300 de", cv: { min: 224, max: 306 }, fromEur: 44000 },
-      { label: "AMG GLC 43 · AMG GLC 63", cv: { min: 306 }, fromEur: 40000 },
+      { label: "AMG GLC 43 · AMG GLC 63", cv: { min: 306 }, fromEur: 44000 },
     ],
     extras: [["linea_deportiva", 74], ["camara", 71], ["enganche", 69], ["techo_panoramico", 58], ["crucero_adaptativo", 58]],
     colors: ["black", "grey"],

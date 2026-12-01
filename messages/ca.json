@@ -720,6 +720,10 @@
           "intro": "Berlina i Avant molt habituals en flotes alemanyes, cosa que deixa unitats amb manteniment documentat, ganxo i assistents de conducció a bon preu.",
           "check": "Quilòmetres i historial, que en cotxes de flota cal mirar amb lupa. Manteniment del canvi S tronic, AdBlue i filtre de partícules en els TDI, i equipament confirmat per bastidor."
         },
+        "audi-q3": {
+          "intro": "El SUV compacte d'Audi, també en carrosseria Sportback: dels 35 TFSI i 35 TDI de 150 CV al RS Q3 de cinc cilindres i 400 CV, que a Alemanya té molta més oferta que aquí.",
+          "check": "Manteniment del canvi S tronic, revisions segellades i equipament per bastidor. En el RS Q3, que el cotxe estigui de sèrie, amb l'historial complet i sense ús en circuit; en els quattro, el manteniment de la tracció total."
+        },
         "mercedes-benz-clase-a": {
           "intro": "El compacte de Mercedes. A Alemanya gairebé tots porten AMG Line i pantalla MBUX gran; és a més el mercat amb més AMG A 35 i A 45 a la venda.",
           "check": "Revisions a la xarxa oficial, equipament per bastidor i estat de la bateria en l'A 250 e. En els AMG comprovem manteniment de la tracció 4MATIC, frens, pneumàtics i absència de reprogramacions."
