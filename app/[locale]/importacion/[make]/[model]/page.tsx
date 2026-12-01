@@ -11,7 +11,6 @@ import { site, whatsappLink } from "@/lib/site";
 import { formatKm, formatPrice } from "@/lib/vehicle-format";
 import {
   CARTA,
-  CARTA_KM,
   CARTA_UPDATED,
   CARTA_YEARS,
   cartaFrom,
@@ -113,7 +112,6 @@ export default async function CartaModelPage({ params }: Props) {
               {t("price.note", {
                 yearFrom: CARTA_YEARS.from,
                 yearTo: CARTA_YEARS.to,
-                kmTo: formatKm(CARTA_KM.to, locale).replace(/\s*km$/i, ""),
               })}
             </p>
             <p className="mt-3 max-w-xl text-sm text-fg-faint">{t("price.disclaimer", { date: updated })}</p>

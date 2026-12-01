@@ -434,6 +434,12 @@
         "title": "Los que más nos piden.",
         "text": "Precio cerrado orientativo de cada modelo, entregado y matriculado en Tàrrega. Si el tuyo no está en la lista, pídelo igual: buscamos cualquier marca y versión.",
         "from": "desde {price}"
+      },
+      "ev": {
+        "eyebrow": "Oportunidad",
+        "title": "Eléctricos e híbridos enchufables: 0 % de impuesto de matriculación.",
+        "text": "En España el impuesto de matriculación depende de las emisiones de CO₂: por debajo de 120 g/km el tipo es del 0 %. Ahí entran los eléctricos y prácticamente todos los híbridos enchufables, y eso se nota, y mucho, en el precio cerrado.",
+        "cta": "Pedir un eléctrico o híbrido"
       }
     },
     "sell": {
@@ -626,7 +632,7 @@
       "whatsappMessage": "Hola, me interesa un {name} de importación. Busco: ",
       "price": {
         "label": "Precio cerrado desde",
-        "note": "El precio «desde» corresponde a las unidades más asequibles: de {yearFrom} a {yearTo}, con equipamiento básico y más kilómetros (hasta {kmTo} km), siempre sin accidentes y con el historial revisado. Con menos kilómetros o más extras, el precio sube. Incluye coche, transporte, impuestos, ITV y matriculación, entregado en Tàrrega.",
+        "note": "El precio «desde» corresponde a las unidades más asequibles: de {yearFrom} a {yearTo}, con equipamiento básico y más kilómetros, siempre sin accidentes y con el historial revisado. Con menos kilómetros o más extras, el precio sube. Incluye coche, transporte, impuestos, ITV y matriculación, entregado en Tàrrega.",
         "disclaimer": "Precio orientativo a {date}. El definitivo se cierra por escrito sobre la unidad concreta, antes de reservar."
       },
       "versions": {

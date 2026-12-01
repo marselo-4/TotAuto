@@ -434,6 +434,12 @@
         "title": "Els que més ens demanen.",
         "text": "Preu tancat orientatiu de cada model, lliurat i matriculat a Tàrrega. Si el teu no és a la llista, demana'l igualment: busquem qualsevol marca i versió.",
         "from": "des de {price}"
+      },
+      "ev": {
+        "eyebrow": "Oportunitat",
+        "title": "Elèctrics i híbrids endollables: 0 % d'impost de matriculació.",
+        "text": "A Espanya l'impost de matriculació depèn de les emissions de CO₂: per sota de 120 g/km el tipus és del 0 %. Hi entren els elèctrics i pràcticament tots els híbrids endollables, i això es nota, i molt, en el preu tancat.",
+        "cta": "Demanar un elèctric o híbrid"
       }
     },
     "sell": {
@@ -626,7 +632,7 @@
       "whatsappMessage": "Hola, m'interessa un {name} d'importació. Busco: ",
       "price": {
         "label": "Preu tancat des de",
-        "note": "El preu «des de» correspon a les unitats més assequibles: de {yearFrom} a {yearTo}, amb equipament bàsic i més quilòmetres (fins a {kmTo} km), sempre sense accidents i amb l'historial revisat. Amb menys quilòmetres o més extres, el preu puja. Inclou cotxe, transport, impostos, ITV i matriculació, lliurat a Tàrrega.",
+        "note": "El preu «des de» correspon a les unitats més assequibles: de {yearFrom} a {yearTo}, amb equipament bàsic i més quilòmetres, sempre sense accidents i amb l'historial revisat. Amb menys quilòmetres o més extres, el preu puja. Inclou cotxe, transport, impostos, ITV i matriculació, lliurat a Tàrrega.",
         "disclaimer": "Preu orientatiu a {date}. El definitiu es tanca per escrit sobre la unitat concreta, abans de reservar."
       },
       "versions": {

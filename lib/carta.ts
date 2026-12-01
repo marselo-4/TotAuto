@@ -13,7 +13,6 @@
 
 export const CARTA_UPDATED = "2026-12-01";
 export const CARTA_YEARS = { from: 2020, to: 2023 } as const;
-export const CARTA_KM = { to: 150000 } as const;
 
 export type CartaExtra =
   | "crucero_adaptativo"
