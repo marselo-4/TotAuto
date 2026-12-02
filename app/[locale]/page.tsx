@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { listMakes } from "@/lib/vehicles";
 import { ShowroomHero, type HeroCopy } from "@/components/hero/showroom-hero";
 import { FeaturedStock } from "@/components/home/featured-stock";
+import { InaugurationBanner } from "@/components/home/inauguration-banner";
 import { ImportSection } from "@/components/home/import-section";
 import { StatsStrip } from "@/components/home/stats-strip";
 import { ShowroomSection } from "@/components/home/showroom-section";
@@ -45,6 +46,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <JsonLd data={[dealerJsonLd(locale, meta("defaultDescription")), websiteJsonLd(locale)]} />
       <ShowroomHero copy={copy} makes={makes} />
+      <InaugurationBanner />
       <FeaturedStock />
       <ImportSection />
       <StatsStrip />

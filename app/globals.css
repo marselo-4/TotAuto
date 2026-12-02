@@ -195,6 +195,15 @@ html.lenis body {
   animation: nudge 1.6s ease-in-out infinite;
 }
 
+/* Destello que cruza una tarjeta de lado a lado, con pausa entre pasadas */
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  45%, 100% { transform: translateX(420%) skewX(-18deg); }
+}
+@utility animate-sheen {
+  animation: sheen 5.5s var(--ease-out) infinite;
+}
+
 /* Respeta "reducir movimiento" */
 @media (prefers-reduced-motion: reduce) {
   *,

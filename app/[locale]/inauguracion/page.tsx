@@ -9,7 +9,7 @@ import { HeroBackdrop, Marquee } from "@/components/inauguracion/motion-bits";
 import { Lineup, type LineupCar } from "@/components/inauguracion/lineup";
 import { LiveBadge, SignupCounter, SignupsProvider } from "@/components/inauguracion/signups";
 import { SignupForm } from "@/components/inauguracion/signup-form";
-import { createClient } from "@/lib/supabase/server";
+import { tableSignups } from "@/lib/inauguracion-data";
 import { coverOf, imageUrl, isOnDemand, listAvailableVehicles, vehicleTitle } from "@/lib/vehicles";
 import { inauguration } from "@/lib/inauguracion";
 import { site, whatsappLink } from "@/lib/site";
@@ -23,19 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.address.lat},${site.address.lng}`;
-
-/** Altas en la tabla `waitlist` (solo el número). Si la base de datos no responde, cuenta la base. */
-async function tableSignups(): Promise<number> {
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase.rpc("waitlist_count");
-    if (error) throw error;
-    return data ?? 0;
-  } catch (err) {
-    console.error("[inauguracion] waitlist_count", err);
-    return 0;
-  }
-}
 
 /** Lineup: los coches que están físicamente en el showroom (nunca los «bajo pedido»). */
 async function lineupCars(): Promise<LineupCar[]> {
@@ -167,9 +154,9 @@ export default async function InauguracionPage({ params }: Props) {
             <SplitReveal as="h2" className="display text-5xl md:text-7xl">{t("lineup.title")}</SplitReveal>
             <p className="mt-5 max-w-xl text-fg-muted md:text-lg">{t("lineup.lead")}</p>
           </div>
-          <p className="tag rounded-sm border border-line-strong px-3 py-2 text-fg-muted">{t("lineup.count", { count: cars.length })}</p>
+          <p className="tag rounded-sm border border-line-strong px-3 py-2 text-fg-muted">{t("lineup.count", { count: cars.length + inauguration.guestCars.length })}</p>
         </div>
-        <Lineup cars={cars} />
+        <Lineup cars={cars} guests={inauguration.guestCars} pending={inauguration.guestCarsPending} />
       </section>
 
       {/* Alta */}

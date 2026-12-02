@@ -9,7 +9,7 @@ import { useSignups } from "./signups";
 
 const initial: SignupState = { status: "idle" };
 
-/** Formulario de alta: nombre, email y, opcionales, teléfono y coche con el que viene. */
+/** Formulario de alta: nombre, email y, opcional, teléfono. */
 export function SignupForm() {
   const t = useTranslations("pages.inauguration.signup");
   const { setTableCount } = useSignups();
@@ -68,16 +68,10 @@ export function SignupForm() {
             <span className={labelText}>{t("email")} <span aria-hidden="true">*</span></span>
             <input name="email" type="email" required maxLength={200} autoComplete="email" className={field} />
           </label>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className={labelBox}>
-              <span className={labelText}>{t("phone")}{optional}</span>
-              <input name="phone" type="tel" inputMode="tel" maxLength={40} autoComplete="tel" className={field} />
-            </label>
-            <label className={labelBox}>
-              <span className={labelText}>{t("car")}{optional}</span>
-              <input name="car" maxLength={120} placeholder={t("carPlaceholder")} className={field} />
-            </label>
-          </div>
+          <label className={labelBox}>
+            <span className={labelText}>{t("phone")}{optional}</span>
+            <input name="phone" type="tel" inputMode="tel" maxLength={40} autoComplete="tel" className={field} />
+          </label>
           <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           <label className="flex items-start gap-3 py-1 text-xs text-fg-muted">
             <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 accent-accent" />

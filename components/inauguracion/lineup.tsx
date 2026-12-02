@@ -24,7 +24,24 @@ export type LineupCar = {
  * activa y las demás se atenúan; en táctil y pantallas pequeñas cada fila lleva su foto.
  * Todo el contenido (marca, modelo, datos) está en el HTML; la foto flotante es un añadido.
  */
-export function Lineup({ cars }: { cars: LineupCar[] }) {
+export type GuestCar = { make: string; model: string };
+
+const ROW = "grid gap-x-6 gap-y-3 py-6 md:py-8 lg:grid-cols-[4rem_1fr_auto] lg:items-center";
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+function GroupHeading({ eyebrow, title, count }: { eyebrow: string; title: string; count: string }) {
+  return (
+    <Reveal className="mb-5 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p className="eyebrow text-accent">{eyebrow}</p>
+        <h3 className="mt-2 font-display text-2xl md:text-3xl">{title}</h3>
+      </div>
+      <p className="tag text-fg-muted">{count}</p>
+    </Reveal>
+  );
+}
+
+export function Lineup({ cars, guests, pending }: { cars: LineupCar[]; guests: readonly GuestCar[]; pending: number }) {
   const t = useTranslations("pages.inauguration.lineup");
   const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
@@ -43,6 +60,10 @@ export function Lineup({ cars }: { cars: LineupCar[] }) {
   }
 
   return (
+    <>
+    {cars.length > 0 && (
+    <>
+    <GroupHeading eyebrow={t("inside.eyebrow")} title={t("inside.title")} count={t("count", { count: cars.length })} />
     <div ref={box} className="relative" onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
       <Reveal as="ol" stagger={0.1} className="border-t border-line-strong">
         {cars.map((car, i) => (
@@ -61,10 +82,10 @@ export function Lineup({ cars }: { cars: LineupCar[] }) {
                   <Image src={car.image} alt={car.alt} fill sizes="100vw" className="object-cover" />
                 </span>
               )}
-              <span className="tnum font-display text-sm text-accent lg:text-base">{String(i + 1).padStart(2, "0")}</span>
+              <span className="tnum font-display text-sm text-accent lg:text-base">{num(i)}</span>
               <span className="min-w-0">
                 <span className="eyebrow block">{car.make}</span>
-                <span className="display mt-1 block text-4xl transition-transform duration-500 ease-out md:text-6xl lg:text-7xl lg:group-hover:translate-x-3 lg:group-focus-visible:translate-x-3">
+                <span className="display mt-1 block hyphens-none text-4xl transition-transform duration-500 ease-out md:text-6xl lg:text-7xl lg:group-hover:translate-x-3 lg:group-focus-visible:translate-x-3">
                   {car.model}
                 </span>
               </span>
@@ -81,20 +102,6 @@ export function Lineup({ cars }: { cars: LineupCar[] }) {
             </Link>
           </li>
         ))}
-        <li className="border-b border-dashed border-line-strong">
-          <div className="grid gap-x-6 gap-y-3 py-6 md:py-8 lg:grid-cols-[4rem_1fr_auto] lg:items-center">
-            <span className="tnum font-display text-sm text-fg-faint lg:text-base">{String(cars.length + 1).padStart(2, "0")}</span>
-            <span>
-              <span className="display block text-4xl text-transparent [-webkit-text-stroke:1px_var(--color-fg-faint)] md:text-6xl lg:text-7xl">
-                {t("moreTitle")}
-              </span>
-              <span className="mt-3 block max-w-xl text-fg-muted">{t("moreText")}</span>
-            </span>
-            <a href="#apuntate" className="btn btn-secondary justify-self-start lg:justify-self-end">
-              {t("moreCta")}
-            </a>
-          </div>
-        </li>
       </Reveal>
 
       {/* Foto flotante (solo ratón y escritorio): sigue al cursor con un muelle */}
@@ -126,5 +133,42 @@ export function Lineup({ cars }: { cars: LineupCar[] }) {
         </motion.div>
       </motion.div>
     </div>
+    </>
+    )}
+
+    {/* Invitados: en el exterior, sin ficha ni datos; solo marca y modelo */}
+    <div className={cars.length > 0 ? "mt-16 md:mt-24" : ""}>
+      <GroupHeading
+        eyebrow={t("outside.eyebrow")}
+        title={t("outside.title")}
+        count={pending > 0 ? t("outside.count", { count: guests.length, pending }) : t("count", { count: guests.length })}
+      />
+      <Reveal as="ol" stagger={0.1} className="border-t border-line-strong">
+        {guests.map((g, i) => (
+          <li key={`${g.make}-${g.model}`} className={`group border-b border-line ${ROW}`}>
+            <span className="tnum font-display text-sm text-accent lg:text-base">{num(i)}</span>
+            <span className="min-w-0">
+              <span className="eyebrow block">{g.make}</span>
+              <span className="display mt-1 block hyphens-none text-4xl transition-transform duration-500 ease-out md:text-6xl lg:text-7xl lg:group-hover:translate-x-3">
+                {g.model}
+              </span>
+            </span>
+            <span className="tag justify-self-start rounded-sm border border-line-strong px-2.5 py-1 text-fg-muted lg:justify-self-end">
+              {t("outside.tag")}
+            </span>
+          </li>
+        ))}
+        {Array.from({ length: pending }, (_, k) => (
+          <li key={`pending-${k}`} className={`border-b border-dashed border-line-strong ${ROW}`}>
+            <span className="tnum font-display text-sm text-fg-faint lg:text-base">{num(guests.length + k)}</span>
+            <span className="display block hyphens-none text-4xl text-transparent [-webkit-text-stroke:1px_var(--color-fg-faint)] md:text-6xl lg:text-7xl">
+              {t("outside.pending")}
+            </span>
+            <span className="tag justify-self-start text-fg-faint lg:justify-self-end">{t("outside.pendingTag")}</span>
+          </li>
+        ))}
+      </Reveal>
+    </div>
+    </>
   );
 }

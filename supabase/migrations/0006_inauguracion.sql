@@ -1,6 +1,7 @@
--- Página /inauguracion: coche con el que viene el asistente y recuento público de apuntados.
+-- Página /inauguracion: recuento público de apuntados.
 
--- Opcional: «¿con qué coche vienes?», para preparar el lineup (lo revisa Tot Auto, no se publica solo).
+-- Columna opcional para el coche del asistente. La web ya no la pide (no hay sitio para coches
+-- de asistentes); se queda en la tabla, vacía, por si se recupera.
 alter table public.waitlist
   add column car text check (car is null or char_length(car) <= 120);
 

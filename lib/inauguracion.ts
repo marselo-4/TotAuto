@@ -6,6 +6,20 @@ export const inauguration = {
   date: null as string | null,
   /** Apuntados que no están en la tabla `waitlist` (invitados de palabra): se suman al recuento. */
   baseSignups: 20,
+  /** Banner temporal en la home que lleva a /inauguracion. Poner a false para retirarlo. */
+  homeBanner: true,
+  /**
+   * Coches invitados (exterior del showroom). No tienen ficha ni datos: solo marca y modelo.
+   * Lista cerrada por Tot Auto: no hay sitio para que los asistentes traigan el suyo.
+   * Los del interior salen solos del stock publicado.
+   */
+  guestCars: [
+    { make: "Lamborghini", model: "Huracán STO" },
+    { make: "Ferrari", model: "F8" },
+    { make: "BMW", model: "M3 Competition" },
+  ],
+  /** Invitados aún por confirmar: salen como huecos «Por confirmar». */
+  guestCarsPending: 2,
 } as const;
 
 /**

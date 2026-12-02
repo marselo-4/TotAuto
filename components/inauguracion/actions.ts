@@ -9,7 +9,6 @@ const Schema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.email().trim().max(200),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
-  car: z.string().trim().max(120).optional().or(z.literal("")),
   consent: z.literal("on"),
 });
 
@@ -35,13 +34,12 @@ export async function joinInauguration(_prev: SignupState, formData: FormData): 
   if (!parsed.success) return { status: "error", message: t("errorInvalid") };
 
   const supabase = await createClient();
-  const { name, phone, car } = parsed.data;
+  const { name, phone } = parsed.data;
   const email = parsed.data.email.toLowerCase();
   const { error } = await supabase.from("waitlist").insert({
     name,
     email,
     phone: phone || null,
-    car: car || null,
     locale: locale === "ca" ? "ca" : "es",
     source: "inauguracion",
   });
@@ -52,7 +50,7 @@ export async function joinInauguration(_prev: SignupState, formData: FormData): 
     return { status: "error", message: t("errorServer") };
   }
 
-  await notifyNewSignup({ name, email, phone: phone || null, car: car || null, locale });
+  await notifyNewSignup({ name, email, phone: phone || null, locale });
   const { data: count } = await supabase.rpc("waitlist_count");
   return { status: "ok", count: count ?? undefined };
 }
@@ -61,7 +59,7 @@ export async function joinInauguration(_prev: SignupState, formData: FormData): 
  * Aviso interno por email de cada alta (Resend). Opcional: sin RESEND_API_KEY no hace nada.
  * Si falla, el alta ya está guardada y el usuario ve éxito igualmente.
  */
-async function notifyNewSignup(s: { name: string; email: string; phone: string | null; car: string | null; locale: string }) {
+async function notifyNewSignup(s: { name: string; email: string; phone: string | null; locale: string }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
   try {
@@ -78,7 +76,6 @@ async function notifyNewSignup(s: { name: string; email: string; phone: string |
         `Nombre: ${s.name}`,
         `Email: ${s.email}`,
         `Teléfono: ${s.phone ?? "(no lo ha dejado)"}`,
-        `Coche: ${s.car ?? "(no ha dicho)"}`,
         `Idioma: ${s.locale === "ca" ? "catalán" : "castellano"}`,
       ].join("\n"),
     });

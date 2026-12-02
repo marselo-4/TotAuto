@@ -114,7 +114,13 @@
       "cta": "Pedir cita"
     },
     "ctaImport": "Coches a la carta",
-    "findByMake": "Buscar por marca"
+    "findByMake": "Buscar por marca",
+    "inaugurationBanner": {
+      "badge": "Inauguración",
+      "title": "Abrimos puertas. ¿Te apuntas?",
+      "text": "El showroom de Tàrrega se estrena con los coches dentro. Mira el lineup y pide tu invitación.",
+      "cta": "Apuntarme"
+    }
   },
   "pages": {
     "stock": {
@@ -780,7 +786,7 @@
           },
           "two": {
             "title": "Los coches, sin cristal de por medio",
-            "text": "El lineup estará dentro: abres puertas, te sientas y miras cada detalle."
+            "text": "Nuestro stock estará dentro: abres puertas, te sientas y miras cada detalle. Fuera, los coches invitados."
           },
           "three": {
             "title": "El equipo, en persona",
@@ -791,13 +797,22 @@
       "lineup": {
         "eyebrow": "Lineup",
         "title": "Coches confirmados.",
-        "lead": "Los coches que estarán en el showroom el día de la inauguración. La lista crece según se acerca la fecha.",
+        "lead": "Dentro del showroom, nuestro stock. Fuera, los coches invitados. La lista crece según se acerca la fecha.",
         "count": "{count, plural, =0 {Lineup por anunciar} one {# coche confirmado} other {# coches confirmados}}",
         "view": "Ver ficha",
         "power": "{cv} CV",
-        "moreTitle": "Más por anunciar",
-        "moreText": "Iremos sumando coches al lineup. ¿Vienes con el tuyo? Dínoslo al apuntarte.",
-        "moreCta": "Apuntar mi coche"
+        "inside": {
+          "eyebrow": "Dentro · Showroom",
+          "title": "Nuestro stock"
+        },
+        "outside": {
+          "eyebrow": "Fuera · Invitados",
+          "title": "Coches invitados",
+          "tag": "Invitado",
+          "pending": "Por confirmar",
+          "pendingTag": "Pendiente",
+          "count": "{count} confirmados · {pending} por confirmar"
+        }
       },
       "signup": {
         "eyebrow": "Lista de invitados",
@@ -806,8 +821,6 @@
         "name": "Nombre",
         "email": "Email",
         "phone": "Teléfono",
-        "car": "¿Vienes con tu coche?",
-        "carPlaceholder": "Marca y modelo",
         "optional": "opcional",
         "consent": "Acepto que Tot Auto guarde mis datos para avisarme de la inauguración, según la <privacy>política de privacidad</privacy>.",
         "submit": "Apuntarme",
