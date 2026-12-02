@@ -115,8 +115,8 @@ export default async function AboutPage({ params }: Props) {
         <Reveal className="flex flex-wrap items-center justify-between gap-6 rounded-card border border-line bg-bg-elev p-7 md:p-10">
           <p className="font-display text-2xl md:text-3xl">{t("cta.title")}</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/stock" className="whitespace-nowrap rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">{t("cta.stock")}</Link>
-            <Link href="/contacto" className="whitespace-nowrap rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg">{t("cta.contact")}</Link>
+            <Link href="/stock" className="whitespace-nowrap btn btn-primary">{t("cta.stock")}</Link>
+            <Link href="/contacto" className="whitespace-nowrap btn btn-secondary">{t("cta.contact")}</Link>
           </div>
         </Reveal>
       </section>

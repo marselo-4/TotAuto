@@ -50,6 +50,8 @@ export default async function StockPage({ params, searchParams }: Props) {
     },
   ];
 
+  const hasFilters = Boolean(filters.make || filters.fuel || filters.gearbox || filters.priceMax || filters.availability);
+
   return (
     <>
       <JsonLd data={jsonLd} />
@@ -58,17 +60,33 @@ export default async function StockPage({ params, searchParams }: Props) {
         <Suspense>
           <StockFiltersBar makes={makes} filters={filters} count={vehicles.length} />
         </Suspense>
-        {vehicles.length === 0 ? (
+        {vehicles.length === 0 && hasFilters ? (
+          // Filtros sin resultados: no es que no haya stock, es que no encaja
+          <div className="mt-8 grid gap-6 rounded-card border border-line bg-bg-elev p-7 md:grid-cols-2 md:items-center md:p-10">
+            <div>
+              <p className="font-display text-2xl md:text-3xl">{t("emptyFilteredTitle")}</p>
+              <p className="mt-3 max-w-md text-fg-muted">{t("emptyFilteredText")}</p>
+            </div>
+            <div className="flex flex-wrap gap-3 md:justify-end">
+              <Link href="/stock" scroll={false} className="btn btn-secondary">
+                {t("filters.clear")}
+              </Link>
+              <Link href="/importacion" className="btn btn-primary">
+                {t("importCard.cta")}
+              </Link>
+            </div>
+          </div>
+        ) : vehicles.length === 0 ? (
           <div className="mt-8 grid gap-6 rounded-card border border-line bg-bg-elev p-7 md:grid-cols-2 md:items-center md:p-10">
             <div>
               <p className="font-display text-2xl md:text-3xl">{t("emptyTitle")}</p>
               <p className="mt-3 max-w-md text-fg-muted">{t("emptyText")}</p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">
-              <Link href="/importacion" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+              <Link href="/importacion" className="btn btn-primary">
                 {t("importCard.cta")}
               </Link>
-              <a href={whatsappLink(common("whatsappMessage"))} target="_blank" rel="noopener" className="rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg">
+              <a href={whatsappLink(common("whatsappMessage"))} target="_blank" rel="noopener" className="btn btn-secondary">
                 {common("whatsapp")}
               </a>
             </div>
@@ -110,7 +128,7 @@ export default async function StockPage({ params, searchParams }: Props) {
               <p className="mt-4 max-w-md text-fg-muted">{imp("lead")}</p>
             </div>
             <div className="mt-8">
-              <Link href="/importacion" className="inline-block rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+              <Link href="/importacion" className="btn btn-primary">
                 {t("importCard.cta")}
               </Link>
             </div>
@@ -122,7 +140,7 @@ export default async function StockPage({ params, searchParams }: Props) {
               <p className="mt-4 max-w-md text-fg-muted">{t("sellCard.text")}</p>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link href="/vende-tu-coche" className="inline-block rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg">
+              <Link href="/vende-tu-coche" className="btn btn-secondary">
                 {t("sellCard.cta")}
               </Link>
               <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-sm text-fg-muted hover:text-fg">

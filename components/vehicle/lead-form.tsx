@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { whatsappLink } from "@/lib/site";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
@@ -49,7 +51,12 @@ export function LeadForm({
   const t = useTranslations("leadForm");
   const locale = useLocale();
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string | null>(null);
+  const okRef = useRef<HTMLDivElement>(null);
+  // Al enviar, el formulario desaparece: llevamos el foco al mensaje de confirmación
+  useEffect(() => {
+    if (status === "ok") okRef.current?.focus();
+  }, [status]);
+  const [errorCode, setErrorCode] = useState<"invalid" | "server" | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,7 +70,7 @@ export function LeadForm({
       delete data[f.name];
     }
     setStatus("sending");
-    setError(null);
+    setErrorCode(null);
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
@@ -71,27 +78,31 @@ export function LeadForm({
         body: JSON.stringify({ ...data, type, vehicleId, locale, extra }),
       });
       if (!res.ok) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(body?.error ?? `HTTP ${res.status}`);
+        // El detalle técnico se queda en el servidor; al usuario solo le decimos qué hacer
+        setStatus("error");
+        setErrorCode(res.status === 400 ? "invalid" : "server");
+        return;
       }
       setStatus("ok");
       form.reset();
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setError(err instanceof Error ? err.message : String(err));
+      setErrorCode("server");
     }
   }
 
   if (status === "ok") {
     return (
-      <div className="rounded-card border border-accent/40 bg-bg-elev p-6">
+      <div ref={okRef} tabIndex={-1} role="status" className="rounded-card border border-accent/40 bg-bg-elev p-6 outline-none">
         <p className="font-display text-2xl">{okTitle ?? t("okTitle")}</p>
         <p className="mt-2 text-sm text-fg-muted">{okText ?? t("okText")}</p>
       </div>
     );
   }
 
-  const field = "w-full rounded-md border border-line bg-bg px-4 py-3 text-sm outline-none transition-colors placeholder:text-fg-faint focus:border-accent";
+  const field = "w-full rounded-sm border border-line-input bg-bg px-4 py-3 text-sm outline-none transition-colors placeholder:text-fg-faint focus:border-accent";
+  const labelBox = "grid gap-1.5";
+  const labelText = "text-xs text-fg-muted";
   const cols = compact ? "" : "sm:grid-cols-2";
   // Fecha local de hoy (AAAA-MM-DD) para no dejar pedir cita en el pasado
   const now = new Date();
@@ -100,17 +111,26 @@ export function LeadForm({
   return (
     <form onSubmit={onSubmit} className="grid gap-3">
       <div className={`grid gap-3 ${cols}`}>
-        <input name="name" required autoComplete="name" placeholder={t("name")} aria-label={t("name")} className={field} />
-        <input name="phone" required type="tel" autoComplete="tel" placeholder={t("phone")} aria-label={t("phone")} className={field} />
+        <label className={labelBox}>
+          <span className={labelText}>{t("name")} <span aria-hidden="true">*</span></span>
+          <input name="name" required minLength={2} autoComplete="name" className={field} />
+        </label>
+        <label className={labelBox}>
+          <span className={labelText}>{t("phone")} <span aria-hidden="true">*</span></span>
+          <input name="phone" required minLength={6} type="tel" inputMode="tel" pattern="[0-9+ ()\-]{6,}" autoComplete="tel" className={field} />
+        </label>
       </div>
-      <input name="email" type="email" autoComplete="email" placeholder={t("email")} aria-label={t("email")} className={field} />
+      <label className={labelBox}>
+        <span className={labelText}>{t("email")}</span>
+        <input name="email" type="email" autoComplete="email" className={field} />
+      </label>
       {extraFields.length > 0 && (
         <div className={`grid items-end gap-3 ${cols}`}>
           {extraFields.map((f) =>
             f.options || f.type === "date" ? (
               // Desplegables y fechas no enseñan placeholder: llevan la etiqueta visible encima
-              <label key={f.name} className={`grid gap-1.5 ${f.full ? "sm:col-span-2" : ""}`}>
-                <span className="text-xs text-fg-muted">{f.label}</span>
+              <label key={f.name} className={`${labelBox} ${f.full ? "sm:col-span-2" : ""}`}>
+                <span className={labelText}>{f.label}</span>
                 {f.options ? (
                   <select name={f.name} required={f.required} defaultValue="" className={`${field} [color-scheme:dark]`}>
                     <option value="">{t("choose")}</option>
@@ -123,45 +143,61 @@ export function LeadForm({
                 )}
               </label>
             ) : (
-              <input
-                key={f.name}
-                name={f.name}
-                type={f.type ?? "text"}
-                required={f.required}
-                placeholder={f.placeholder ?? f.label}
-                defaultValue={f.defaultValue}
-                aria-label={f.label}
-                className={`${field} ${f.full ? "sm:col-span-2" : ""}`}
-              />
+              <label key={f.name} className={`${labelBox} ${f.full ? "sm:col-span-2" : ""}`}>
+                <span className={labelText}>{f.label}</span>
+                <input
+                  name={f.name}
+                  type={f.type ?? "text"}
+                  required={f.required}
+                  placeholder={f.placeholder}
+                  defaultValue={f.defaultValue}
+                  className={field}
+                />
+              </label>
             ),
           )}
         </div>
       )}
-      <textarea
-        name="message"
-        rows={compact ? 3 : 4}
-        defaultValue={defaultMessage}
-        placeholder={messagePlaceholder ?? t("message")}
-        aria-label={t("message")}
-        className={field}
-      />
-      <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-      <label className="flex items-start gap-2 text-xs text-fg-muted">
-        <input type="checkbox" name="consent" required className="mt-0.5 accent-accent" />
-        <span>{t("consent")}</span>
+      <label className={labelBox}>
+        <span className={labelText}>{t("message")}</span>
+        <textarea
+          name="message"
+          rows={compact ? 3 : 4}
+          defaultValue={defaultMessage}
+          placeholder={messagePlaceholder}
+          className={field}
+        />
+      </label>
+      <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <label className="flex items-start gap-3 py-1 text-xs text-fg-muted">
+        <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 accent-accent" />
+        <span>
+          {t.rich("consent", {
+            link: (chunks) => (
+              <Link href="/legal/privacidad" target="_blank" className="underline underline-offset-2 hover:text-fg">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </span>
       </label>
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="btn btn-primary disabled:opacity-60"
       >
         {status === "sending" ? t("sending") : (submitLabel ?? t("send"))}
       </button>
-      {status === "error" && (
-        <p role="alert" className="text-sm text-red-300">
-          {t("errorText")} {error && <span className="text-fg-faint">({error})</span>}
-        </p>
-      )}
+      <p role="alert" aria-live="assertive" className="text-sm text-red-300 empty:hidden">
+        {status === "error" && (
+          <>
+            {errorCode === "invalid" ? t("errorInvalid") : t("errorText")}{" "}
+            <a href={whatsappLink(t("errorWhatsapp"))} target="_blank" rel="noopener" className="underline underline-offset-2">
+              WhatsApp
+            </a>
+          </>
+        )}
+      </p>
     </form>
   );
 }

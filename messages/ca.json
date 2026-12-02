@@ -16,14 +16,16 @@
     "close": "Tancar",
     "language": "Idioma",
     "whatsapp": "WhatsApp",
-    "ctaStock": "Veure l'estoc"
+    "ctaStock": "Veure l'estoc",
+    "home": "Tot Auto · Inici",
+    "mainNav": "Principal"
   },
   "home": {
     "eyebrow": "Esportius i alta gamma · Tàrrega",
     "title": "Pocs cotxes. Tots triats.",
     "lead": "Esportius i alta gamma seleccionats un a un, verificats i a punt per conduir. Si no el tenim, el trobem.",
     "ctaStock": "Veure l'estoc",
-    "ctaVisit": "Visitar el showroom",
+    "ctaVisit": "Demanar cita",
     "scroll": "Llisca",
     "captions": {
       "0": {
@@ -51,7 +53,7 @@
     },
     "featured": {
       "eyebrow": "Estoc",
-      "title": "Ara al showroom.",
+      "title": "Disponibles ara.",
       "all": "Veure tot l'estoc",
       "count": "{count, plural, =0 {Sense unitats publicades} one {# cotxe disponible} other {# cotxes disponibles}}",
       "importLead": "No hi és el que busques?",
@@ -389,7 +391,8 @@
         "km": "Quilòmetres màxims",
         "budget": "Pressupost aproximat (€)",
         "messagePlaceholder": "Equipament imprescindible, versió, color, canvi…",
-        "or": "O si ho prefereixes,"
+        "or": "O si ho prefereixes,",
+        "submit": "Demanar propostes"
       },
       "serviceName": "Importació de cotxes a la carta",
       "carta": {
@@ -462,7 +465,8 @@
         "km": "Quilòmetres",
         "messagePlaceholder": "Versió, color, extres, estat… i si té finançament pendent.",
         "or": "O si ho prefereixes,",
-        "whatsappMessage": "Hola, vull una taxació per vendre el meu cotxe."
+        "whatsappMessage": "Hola, vull una taxació per vendre el meu cotxe.",
+        "submit": "Demanar taxació"
       },
       "metaTitle": "Ven el teu esportiu: taxació en 24 hores",
       "metaDescription": "Comprem esportius i cotxes d'alta gamma a Lleida i Catalunya. Taxació en 24 hores, pagament immediat per transferència i papers resolts."
@@ -788,7 +792,7 @@
       "clear": "Treure filtres",
       "availability": "Disponibilitat",
       "anyAvailability": "Tots",
-      "inStock": "Al showroom",
+      "inStock": "En estoc (Tàrrega)",
       "onDemand": "Sota comanda"
     },
     "sort": {
@@ -800,7 +804,9 @@
     },
     "onDemand": "Sota comanda · Alemanya",
     "onDemandPrice": "Posat a Tàrrega · 4–6 setmanes",
-    "stockPhoto": "Imatge orientativa"
+    "stockPhoto": "Imatge orientativa",
+    "emptyFilteredTitle": "Cap cotxe amb aquests filtres.",
+    "emptyFilteredText": "Prova de treure'n algun, o demana'ns aquest cotxe a la carta."
   },
   "vehicle": {
     "backToStock": "Tornar a l'estoc",
@@ -824,7 +830,7 @@
       "warranty": "Garantia",
       "vat": "IVA",
       "vatYes": "Deduïble",
-      "vatNo": "Règim general",
+      "vatNo": "No deduïble",
       "history": "Historial"
     },
     "askEyebrow": "T'interessa?",
@@ -837,7 +843,8 @@
       "close": "Tancar",
       "prev": "Anterior",
       "next": "Següent",
-      "photo": "Foto"
+      "photo": "Foto",
+      "viewer": "Fotos a pantalla completa"
     },
     "importHint": "Una altra versió, color o quilometratge?",
     "importHintCta": "Te'l portem a la carta",
@@ -856,20 +863,24 @@
     },
     "metaTitle": "{title} en venda",
     "metaTitleOnDemand": "{title} d'importació, sota comanda",
-    "metaDescriptionOnDemand": "{title}, {km}, per {price} posat a Tàrrega i matriculat. Unitat verificada a l'origen que Tot Auto importa sota comanda en 4 a 6 setmanes."
+    "metaDescriptionOnDemand": "{title}, {km}, per {price} posat a Tàrrega i matriculat. Unitat verificada a l'origen que Tot Auto importa sota comanda en 4 a 6 setmanes.",
+    "askSubmit": "Preguntar per aquest cotxe",
+    "ctaVisit": "Demanar cita per veure'l"
   },
   "leadForm": {
     "name": "Nom",
     "phone": "Telèfon",
     "email": "Email (opcional)",
     "message": "Missatge",
-    "consent": "Accepto que Tot Auto tracti les meves dades per respondre la consulta, segons la política de privacitat.",
+    "consent": "Accepto que Tot Auto tracti les meves dades per respondre la consulta, segons la <link>política de privacitat</link>.",
     "send": "Enviar",
     "sending": "Enviant…",
     "okTitle": "Rebut.",
     "okText": "Et contactem aviat per telèfon o email.",
-    "errorText": "No s'ha pogut enviar. Prova per WhatsApp o torna-ho a intentar.",
-    "choose": "Tria…"
+    "errorText": "No s'ha pogut enviar. Torna-ho a intentar o escriu-nos per",
+    "choose": "Tria…",
+    "errorInvalid": "Revisa el nom i el telèfon (mínim 6 xifres) i torna-ho a intentar. O escriu-nos per",
+    "errorWhatsapp": "Hola, he intentat enviar el formulari del web i no ha funcionat."
   },
   "legal": {
     "eyebrow": "Legal",

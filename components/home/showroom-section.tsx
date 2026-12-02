@@ -18,7 +18,7 @@ export function ShowroomSection() {
       <div className="grid overflow-hidden rounded-card border border-line bg-bg-elev md:grid-cols-12">
         <Reveal className="relative aspect-[16/10] md:col-span-7 md:aspect-auto md:min-h-[28rem]">
           <Image src="/img/stock/showroom-obras.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
-          <span className="absolute left-4 top-4 rounded-sm bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-ink">
+          <span className="absolute left-4 top-4 rounded-sm bg-accent px-2.5 py-1 tag text-accent-ink">
             {t("badge")}
           </span>
         </Reveal>
@@ -30,10 +30,10 @@ export function ShowroomSection() {
             {site.address.street} · {site.address.postalCode} {site.address.city}
           </p>
           <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-            <Link href="/stock" className="rounded-sm bg-accent px-5 py-3 text-center btn-label text-accent-ink hover:opacity-90">
+            <Link href="/stock" className="btn btn-primary">
               {t("ctaStock")}
             </Link>
-            <Link href="/contacto" className="rounded-sm border border-line-strong px-5 py-3 text-center btn-label hover:border-fg">
+            <Link href="/contacto" className="btn btn-secondary">
               {t("ctaContact")}
             </Link>
           </div>

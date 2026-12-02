@@ -54,8 +54,8 @@ const subscribe = () => () => {};
 const getMode = () => (cachedMode ??= HERO_3D_ENABLED ? detectMode() : "poster");
 const getServerMode = (): Mode => "pending";
 
-const btnPrimary = "rounded-sm bg-accent text-center px-6 py-3.5 btn-label text-accent-ink transition-opacity hover:opacity-90";
-const btnSecondary = "rounded-sm text-center border border-line-strong px-6 py-3.5 btn-label transition-colors hover:border-fg";
+const btnPrimary = "btn btn-primary";
+const btnSecondary = "btn btn-secondary";
 
 export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: string[] }) {
   const section = useRef<HTMLElement>(null);
@@ -158,7 +158,7 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
                 {last ? (
                   <div className={`${clickable} mt-7 grid gap-3 sm:mt-8 sm:flex sm:flex-wrap`}>
                     <Link href="/stock" className={btnPrimary}>{copy.ctaStock}</Link>
-                    <Link href="/showroom" className={btnSecondary}>{copy.ctaVisit}</Link>
+                    <Link href="/contacto#cita" className={btnSecondary}>{copy.ctaVisit}</Link>
                   </div>
                 ) : (
                   c.cta && (
@@ -202,7 +202,7 @@ function HeroIntro({ copy, makes }: { copy: HeroCopy; makes: string[] }) {
             <Link
               key={m}
               href={`/stock?marca=${encodeURIComponent(m)}`}
-              className="shrink-0 rounded-full border border-line bg-bg/40 px-3.5 py-1.5 text-sm text-fg-muted backdrop-blur transition-colors hover:border-fg hover:text-fg"
+              className="shrink-0 rounded-sm border border-line bg-bg/40 px-3.5 py-1.5 text-sm text-fg-muted backdrop-blur transition-colors hover:border-fg hover:text-fg"
             >
               {m}
             </Link>

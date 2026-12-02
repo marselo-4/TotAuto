@@ -21,7 +21,7 @@ export async function FeaturedStock() {
           </div>
           <div>
             <p className="max-w-md text-lg text-fg-muted">{t("emptyText")}</p>
-            <Link href="/importacion" className="mt-8 inline-block rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+            <Link href="/importacion" className="mt-8 btn btn-primary">
               {t("emptyCta")}
             </Link>
           </div>
@@ -38,7 +38,7 @@ export async function FeaturedStock() {
           <SplitReveal as="h2" className="display text-4xl md:text-6xl">{t("title")}</SplitReveal>
           <p className="mt-4 text-fg-muted">{t("count", { count: all.length })}</p>
         </div>
-        <Link href="/stock" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink transition-opacity hover:opacity-90">
+        <Link href="/stock" className="btn btn-primary">
           {t("all")}
         </Link>
       </Reveal>

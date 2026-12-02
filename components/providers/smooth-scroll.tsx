@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 import { ReactLenis, useLenis } from "lenis/react";
 import gsap from "gsap";
@@ -34,12 +35,15 @@ function LenisGsapBridge() {
 }
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
+  const reduce = useReducedMotion();
   return (
     <ReactLenis
       root
       options={{
         autoRaf: false,
-        lerp: 0.1,
+        // Con «reducir movimiento» el scroll va sin inercia
+        lerp: reduce ? 1 : 0.1,
+        smoothWheel: !reduce,
         wheelMultiplier: 1,
         touchMultiplier: 1.2,
         // En móvil dejamos el scroll nativo: mejor rendimiento y gestos del sistema

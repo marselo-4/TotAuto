@@ -12,7 +12,7 @@ export function StatsStrip() {
   ];
 
   return (
-    <section className="border-y border-line">
+    <section className="border-b border-line">
       <Reveal as="ul" stagger={0.1} className="container-x grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4 md:py-20">
         {items.map((it) => (
           <li key={it.label}>

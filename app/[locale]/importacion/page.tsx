@@ -68,14 +68,14 @@ export default async function ImportPage({ params }: Props) {
       {/* Llamadas a la acción + las cuatro condiciones que definen la oferta */}
       <section className="container-x pb-16 md:pb-24">
         <Reveal y={16} delay={0.45} className="flex flex-wrap gap-3">
-          <a href="#encargo" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+          <a href="#encargo" className="btn btn-primary">
             {t("cta")}
           </a>
           <a
             href={whatsappLink(t("whatsappMessage"))}
             target="_blank"
             rel="noopener"
-            className="rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg"
+            className="btn btn-secondary"
           >
             {t("ctaWhatsapp")}
           </a>
@@ -250,7 +250,7 @@ export default async function ImportPage({ params }: Props) {
           </div>
           <div className="md:col-span-6">
             <p className="text-fg-muted">{t("ev.text")}</p>
-            <a href="#encargo" className="mt-6 inline-block rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+            <a href="#encargo" className="mt-6 btn btn-primary">
               {t("ev.cta")}
             </a>
           </div>
@@ -297,6 +297,7 @@ export default async function ImportPage({ params }: Props) {
           <div>
             <LeadForm
               type="import"
+              submitLabel={t("form.submit")}
               messagePlaceholder={t("form.messagePlaceholder")}
               extraFields={[
                 { name: "model", label: t("form.model"), required: true, full: true },

@@ -11,6 +11,7 @@
   --color-bg-elev-2: #1c1c1f;
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.16);
+  --color-line-input: #73726e;  /* borde de campos: ≥ 3:1 sobre los fondos (WCAG 1.4.11) */
 
   /* Texto */
   --color-fg: #f3f1ec;          /* blanco roto */
@@ -40,6 +41,9 @@
 html {
   color-scheme: dark;
   scroll-behavior: auto; /* Lenis se encarga del scroll suave */
+  /* Que la cabecera fija y la barra/FAB inferiores no tapen anclas ni el foco (WCAG 2.4.11) */
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 6rem;
 }
 
 body {
@@ -114,6 +118,8 @@ html.lenis body {
   line-height: 0.94;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /* Subtitulares, cifras y títulos de tarjeta: ancho medio, sin forzar mayúsculas.
@@ -132,6 +138,46 @@ html.lenis body {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Botones: una sola definición para todo el sitio (antes copiada a mano en cada CTA) */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius-sm);
+  padding: 0.875rem 1.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
+}
+@utility btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  &:hover {
+    opacity: 0.9;
+  }
+}
+@utility btn-secondary {
+  border: 1px solid var(--color-line-strong);
+  &:hover {
+    border-color: var(--color-fg);
+  }
+}
+
+/* Insignias y etiquetas pequeñas (estado del coche, avisos de precio) */
+@utility tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-stretch: 88%;
+  font-variation-settings: "wdth" 88;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 

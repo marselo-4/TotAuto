@@ -71,6 +71,7 @@ export default async function SellPage({ params }: Props) {
             <div className="mt-6">
               <LeadForm
                 type="sell"
+                submitLabel={t("form.submit")}
                 compact
                 messagePlaceholder={t("form.messagePlaceholder")}
                 extraFields={[

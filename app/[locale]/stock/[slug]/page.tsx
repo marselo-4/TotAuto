@@ -148,24 +148,29 @@ export default async function VehiclePage({ params }: Props) {
 
             <div className="mt-8 flex flex-wrap items-end gap-3">
               <p className="font-display tnum text-4xl sm:text-5xl">{formatPrice(v.price_eur, locale)}</p>
-              {v.status === "reserved" && <span className="mb-2 rounded-sm bg-bg-elev-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider">{stock("reserved")}</span>}
-              {v.status === "sold" && <span className="mb-2 rounded-sm bg-bg-elev-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider">{stock("sold")}</span>}
-              {onDemand && v.status === "available" && <span className="mb-2 rounded-sm border border-line-strong px-3 py-1 text-xs font-semibold uppercase tracking-wider">{t("onDemand.badge")}</span>}
+              {v.status === "reserved" && <span className="mb-2 rounded-sm bg-bg-elev-2 px-2.5 py-1 tag">{stock("reserved")}</span>}
+              {v.status === "sold" && <span className="mb-2 rounded-sm bg-bg-elev-2 px-2.5 py-1 tag">{stock("sold")}</span>}
+              {onDemand && v.status === "available" && <span className="mb-2 rounded-sm border border-line-strong px-2.5 py-1 tag">{t("onDemand.badge")}</span>}
             </div>
             {onDemand ? (
               <p className="mt-2 text-sm text-fg-muted">{t("onDemand.price")}</p>
             ) : (
-              v.vat_deductible && <p className="mt-1 text-xs uppercase tracking-wider text-fg-faint">{stock("vatDeductible")}</p>
+              v.vat_deductible && <p className="mt-2 tag text-fg-faint">{stock("vatDeductible")}</p>
             )}
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <a href={wa} target="_blank" rel="noopener" className="rounded-sm bg-accent px-6 py-3.5 text-center btn-label text-accent-ink hover:opacity-90">
+              <a href={wa} target="_blank" rel="noopener" className="btn btn-primary">
                 {t("ctaWhatsapp")}
               </a>
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="rounded-sm border border-line-strong px-6 py-3.5 text-center btn-label hover:border-fg">
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="btn btn-secondary">
                 {t("ctaCall")} · {site.phone}
               </a>
             </div>
+            <p className="mt-4 text-sm">
+              <Link href="/contacto#cita" className="text-fg underline underline-offset-4 hover:text-accent">
+                {t("ctaVisit")} →
+              </Link>
+            </p>
 
             <p className="mt-4 text-sm text-fg-muted">
               {t("importHint")}{" "}
@@ -215,11 +220,11 @@ export default async function VehiclePage({ params }: Props) {
         {/* Formulario */}
         <Reveal className="mt-20 grid gap-10 rounded-card border border-line bg-bg-elev p-7 md:grid-cols-2 md:p-12">
           <div>
-            <p className="eyebrow mb-3">{t("askEyebrow")}</p>
+            <p className="eyebrow mb-4">{t("askEyebrow")}</p>
             <h2 className="display text-4xl md:text-5xl">{t("askTitle")}</h2>
             <p className="mt-4 max-w-md text-fg-muted">{t("askText")}</p>
           </div>
-          <LeadForm type="vehicle" vehicleId={v.id} defaultMessage={t("askDefault", { title, year: v.year })} />
+          <LeadForm type="vehicle" vehicleId={v.id} defaultMessage={t("askDefault", { title, year: v.year })} submitLabel={t("askSubmit")} />
         </Reveal>
 
         {related.length > 0 && (
@@ -241,10 +246,10 @@ export default async function VehiclePage({ params }: Props) {
 
       {/* Barra fija en móvil */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-line bg-bg/90 p-3 backdrop-blur md:hidden">
-        <a href={wa} target="_blank" rel="noopener" className="flex-1 rounded-sm bg-accent px-4 py-3.5 text-center btn-label text-accent-ink">
+        <a href={wa} target="_blank" rel="noopener" className="flex-1 btn btn-primary">
           WhatsApp
         </a>
-        <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex-1 rounded-sm border border-line-strong px-4 py-3.5 text-center btn-label">
+        <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex-1 btn btn-secondary">
           {t("ctaCall")}
         </a>
       </div>

@@ -11,8 +11,8 @@ export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: Vehicle
   const title = `${vehicle.make} ${vehicle.model}`;
 
   return (
-    <article className="group relative overflow-hidden rounded-card border border-line bg-bg-elev transition-colors hover:border-line-strong">
-      <Link href={`/stock/${vehicle.slug}`} className="block">
+    <article className="group relative h-full overflow-hidden rounded-card border border-line bg-bg-elev transition-colors hover:border-line-strong">
+      <Link href={`/stock/${vehicle.slug}`} className="flex h-full flex-col">
         <div className="relative aspect-[4/3] overflow-hidden bg-bg-elev-2">
           {cover ? (
             <Image
@@ -33,7 +33,7 @@ export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: Vehicle
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute bottom-3 right-3 rounded-sm bg-bg/70 px-2 py-0.5 text-[10px] uppercase tracking-wider text-fg-muted backdrop-blur">
+              <span className="absolute bottom-3 right-3 rounded-sm bg-bg/70 px-2 py-0.5 tag text-fg-muted backdrop-blur">
                 {t("stockPhoto")}
               </span>
             </>
@@ -45,25 +45,25 @@ export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: Vehicle
             {isOnDemand(vehicle) && vehicle.status !== "sold" && <Badge>{t("onDemand")}</Badge>}
           </div>
         </div>
-        <div className="p-5">
+        <div className="flex flex-1 flex-col p-5">
           <p className="eyebrow">{vehicle.make}</p>
-          <Heading className="mt-1 font-display text-2xl">
+          <Heading className="mt-1 line-clamp-2 font-display text-2xl">
             {vehicle.model}
             {vehicle.version && <span className="text-fg-muted"> · {vehicle.version}</span>}
           </Heading>
-          <dl className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-muted">
-            <div><dd>{vehicle.year}</dd></div>
-            <div><dd>{formatKm(vehicle.km, locale)}</dd></div>
-            {vehicle.power_cv && <div><dd>{vehicle.power_cv} CV</dd></div>}
-            <div><dd>{t(`gearbox.${vehicle.gearbox}`)}</dd></div>
-          </dl>
-          <div className="mt-5 flex items-end justify-between gap-3">
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-muted">
+            <li>{vehicle.year}</li>
+            <li>{formatKm(vehicle.km, locale)}</li>
+            {vehicle.power_cv && <li>{vehicle.power_cv} CV</li>}
+            <li>{t(`gearbox.${vehicle.gearbox}`)}</li>
+          </ul>
+          <div className="mt-auto flex items-end justify-between gap-3 pt-5">
             <div>
-              <p className="text-xl">{formatPrice(vehicle.price_eur, locale)}</p>
+              <p className="font-display tnum text-2xl">{formatPrice(vehicle.price_eur, locale)}</p>
               {isOnDemand(vehicle) ? (
-                <p className="mt-0.5 text-[11px] uppercase tracking-wider text-fg-faint">{t("onDemandPrice")}</p>
+                <p className="mt-1 tag text-fg-faint">{t("onDemandPrice")}</p>
               ) : (
-                vehicle.vat_deductible && <p className="mt-0.5 text-[11px] uppercase tracking-wider text-fg-faint">{t("vatDeductible")}</p>
+                vehicle.vat_deductible && <p className="mt-1 tag text-fg-faint">{t("vatDeductible")}</p>
               )}
             </div>
             <span className="shrink-0 text-sm text-accent">{t("viewCar")} →</span>
@@ -77,7 +77,7 @@ export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: Vehicle
 function Badge({ children, accent = false }: { children: React.ReactNode; accent?: boolean }) {
   return (
     <span
-      className={`rounded-sm px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur ${
+      className={`rounded-sm px-2.5 py-1 tag backdrop-blur ${
         accent ? "bg-accent text-accent-ink" : "bg-bg/70 text-fg"
       }`}
     >

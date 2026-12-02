@@ -94,7 +94,7 @@ function Select({
 }) {
   return (
     <label
-      className={`relative flex min-w-0 flex-col rounded-md border border-line bg-bg-elev px-3 py-2 text-sm transition-colors focus-within:border-line-strong hover:border-line-strong sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:px-4 ${className}`}
+      className={`relative flex min-w-0 flex-col rounded-sm border border-line-input bg-bg-elev px-3 py-2 text-sm transition-colors focus-within:border-line-strong hover:border-line-strong sm:flex-row sm:items-center sm:gap-2 sm:px-4 ${className}`}
     >
       <span className="text-xs text-fg-faint sm:text-sm">{label}</span>
       <select

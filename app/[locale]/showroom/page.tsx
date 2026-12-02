@@ -32,7 +32,7 @@ export default async function ShowroomPage({ params }: Props) {
       <section className="container-x pb-24">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card sm:aspect-[16/10] md:aspect-[21/9]">
           <Image src="/img/stock/showroom-obras.jpg" alt={t("imageAlt")} fill priority sizes="100vw" className="object-cover" />
-          <span className="absolute left-4 top-4 rounded-sm bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-ink">
+          <span className="absolute left-4 top-4 rounded-sm bg-accent px-2.5 py-1 tag text-accent-ink">
             {t("badge")}
           </span>
         </Reveal>
@@ -59,8 +59,8 @@ export default async function ShowroomPage({ params }: Props) {
             </div>
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contacto#cita" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">{t("visit.cta")}</Link>
-            <a href={mapsUrl} target="_blank" rel="noopener" className="rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg">{t("visit.directions")}</a>
+            <Link href="/contacto#cita" className="btn btn-primary">{t("visit.cta")}</Link>
+            <a href={mapsUrl} target="_blank" rel="noopener" className="btn btn-secondary">{t("visit.directions")}</a>
           </div>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col justify-center rounded-card border border-line bg-bg-elev p-7 md:p-10">
@@ -68,8 +68,8 @@ export default async function ShowroomPage({ params }: Props) {
           <h2 className="display text-3xl md:text-4xl">{t("meanwhile.title")}</h2>
           <p className="mt-5 text-fg-muted">{t("meanwhile.text")}</p>
           <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-            <Link href="/stock" className="rounded-sm bg-accent px-6 py-3.5 text-center btn-label text-accent-ink hover:opacity-90">{t("meanwhile.ctaStock")}</Link>
-            <Link href="/importacion" className="rounded-sm border border-line-strong px-6 py-3.5 text-center btn-label hover:border-fg">{t("meanwhile.ctaImport")}</Link>
+            <Link href="/stock" className="btn btn-primary">{t("meanwhile.ctaStock")}</Link>
+            <Link href="/importacion" className="btn btn-secondary">{t("meanwhile.ctaImport")}</Link>
           </div>
         </Reveal>
       </section>

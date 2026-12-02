@@ -116,10 +116,10 @@ export default async function CartaModelPage({ params }: Props) {
             </p>
             <p className="mt-3 max-w-xl text-sm text-fg-faint">{t("price.disclaimer", { date: updated })}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#encargo" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+              <a href="#encargo" className="btn btn-primary">
                 {t("cta", { name })}
               </a>
-              <a href={wa} target="_blank" rel="noopener" className="rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg">
+              <a href={wa} target="_blank" rel="noopener" className="btn btn-secondary">
                 {t("ctaWhatsapp")}
               </a>
             </div>
@@ -222,6 +222,7 @@ export default async function CartaModelPage({ params }: Props) {
           <div>
             <LeadForm
               type="import"
+              submitLabel={imp("form.submit")}
               messagePlaceholder={t("form.messagePlaceholder")}
               extraFields={[
                 { name: "model", label: t("form.model"), required: true, full: true, defaultValue: name },

@@ -35,7 +35,8 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
     const el = track.current;
     if (!el) return;
     const next = (i + images.length) % images.length;
-    el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: next * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
     setIndex(next);
   }
 
@@ -87,7 +88,7 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
               type="button"
               onClick={openViewer}
               className="relative h-full w-full flex-none snap-center"
-              aria-label={t("open")}
+              aria-label={`${t("open")}: ${img.alt} (${i + 1}/${images.length})`}
             >
               <Image src={img.src} alt={img.alt} fill priority={i === 0} sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
             </button>
@@ -97,7 +98,7 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
           <>
             <button type="button" onClick={() => go(index - 1)} className={navBtn + " left-3"} aria-label={t("prev")}>←</button>
             <button type="button" onClick={() => go(index + 1)} className={navBtn + " right-3"} aria-label={t("next")}>→</button>
-            <span className="absolute bottom-3 right-3 rounded-full bg-bg/70 px-3 py-1 text-xs backdrop-blur">
+            <span aria-live="polite" aria-atomic="true" className="absolute bottom-3 right-3 rounded-full bg-bg/70 px-3 py-1 text-xs backdrop-blur">
               {index + 1} / {images.length}
             </span>
           </>
@@ -113,7 +114,7 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
                 onClick={() => go(i)}
                 className={`relative h-16 w-24 overflow-hidden rounded-md border transition-colors ${i === index ? "border-accent" : "border-transparent opacity-70 hover:opacity-100"}`}
                 aria-label={`${t("photo")} ${i + 1}`}
-                aria-current={i === index}
+                aria-current={i === index ? "true" : undefined}
               >
                 <Image src={img.src} alt="" fill sizes="96px" className="object-cover" />
               </button>
@@ -124,13 +125,14 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
 
       <dialog
         ref={dialog}
+        aria-label={t("viewer")}
         onClose={() => setOpen(false)}
         className="h-full max-h-none w-full max-w-none bg-bg/95 p-0 text-fg backdrop:bg-bg/90 open:flex open:items-center open:justify-center"
       >
         {open && (
           <div className="relative h-full w-full">
             <Image src={images[index].src} alt={images[index].alt} fill sizes="100vw" className="object-contain" />
-            <button type="button" onClick={closeViewer} className="absolute right-4 top-4 rounded-full border border-line bg-bg/70 px-4 py-2 text-sm backdrop-blur" aria-label={t("close")}>
+            <button type="button" onClick={closeViewer} className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-line bg-bg/70 text-sm backdrop-blur" aria-label={t("close")}>
               ✕
             </button>
             {images.length > 1 && (
@@ -150,4 +152,4 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
 }
 
 const navBtn =
-  "absolute top-1/2 -translate-y-1/2 rounded-full border border-line bg-bg/70 px-3 py-2 text-sm opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 focus:opacity-100";
+  "absolute top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg/70 text-sm backdrop-blur transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";

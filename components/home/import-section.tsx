@@ -47,7 +47,7 @@ export function ImportSection() {
             ))}
           </Reveal>
           <Reveal delay={0.3} className="mt-10">
-            <Link href="/importacion" className="rounded-sm bg-accent px-6 py-3.5 btn-label text-accent-ink hover:opacity-90">
+            <Link href="/importacion" className="btn btn-primary">
               {t("cta")}
             </Link>
           </Reveal>

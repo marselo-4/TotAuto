@@ -16,14 +16,16 @@
     "close": "Cerrar",
     "language": "Idioma",
     "whatsapp": "WhatsApp",
-    "ctaStock": "Ver el stock"
+    "ctaStock": "Ver el stock",
+    "home": "Tot Auto · Inicio",
+    "mainNav": "Principal"
   },
   "home": {
     "eyebrow": "Deportivos y alta gama · Tàrrega",
     "title": "Pocos coches. Todos elegidos.",
     "lead": "Deportivos y alta gama seleccionados uno a uno, verificados y listos para conducir. Si no lo tenemos, lo encontramos.",
     "ctaStock": "Ver el stock",
-    "ctaVisit": "Visitar el showroom",
+    "ctaVisit": "Pedir cita",
     "scroll": "Desliza",
     "captions": {
       "0": {
@@ -51,7 +53,7 @@
     },
     "featured": {
       "eyebrow": "Stock",
-      "title": "Ahora en el showroom.",
+      "title": "Disponibles ahora.",
       "all": "Ver todo el stock",
       "count": "{count, plural, =0 {Sin unidades publicadas} one {# coche disponible} other {# coches disponibles}}",
       "importLead": "¿No está el que buscas?",
@@ -389,7 +391,8 @@
         "km": "Kilómetros máximos",
         "budget": "Presupuesto aproximado (€)",
         "messagePlaceholder": "Equipamiento imprescindible, versión, color, cambio…",
-        "or": "O si prefieres,"
+        "or": "O si prefieres,",
+        "submit": "Pedir propuestas"
       },
       "serviceName": "Importación de coches a la carta",
       "carta": {
@@ -462,7 +465,8 @@
         "km": "Kilómetros",
         "messagePlaceholder": "Versión, color, extras, estado… y si tiene financiación pendiente.",
         "or": "O si prefieres,",
-        "whatsappMessage": "Hola, quiero una tasación para vender mi coche."
+        "whatsappMessage": "Hola, quiero una tasación para vender mi coche.",
+        "submit": "Pedir tasación"
       },
       "metaTitle": "Vende tu deportivo: tasación en 24 horas",
       "metaDescription": "Compramos deportivos y coches de alta gama en Lleida y Cataluña. Tasación en 24 horas, pago inmediato por transferencia y papeles resueltos."
@@ -788,7 +792,7 @@
       "clear": "Quitar filtros",
       "availability": "Disponibilidad",
       "anyAvailability": "Todos",
-      "inStock": "En el showroom",
+      "inStock": "En stock (Tàrrega)",
       "onDemand": "Bajo pedido"
     },
     "sort": {
@@ -800,7 +804,9 @@
     },
     "onDemand": "Bajo pedido · Alemania",
     "onDemandPrice": "Puesto en Tàrrega · 4–6 semanas",
-    "stockPhoto": "Imagen orientativa"
+    "stockPhoto": "Imagen orientativa",
+    "emptyFilteredTitle": "Ningún coche con estos filtros.",
+    "emptyFilteredText": "Prueba a quitar alguno, o pídenos ese coche a la carta."
   },
   "vehicle": {
     "backToStock": "Volver al stock",
@@ -824,7 +830,7 @@
       "warranty": "Garantía",
       "vat": "IVA",
       "vatYes": "Deducible",
-      "vatNo": "Régimen general",
+      "vatNo": "No deducible",
       "history": "Historial"
     },
     "askEyebrow": "¿Te interesa?",
@@ -837,7 +843,8 @@
       "close": "Cerrar",
       "prev": "Anterior",
       "next": "Siguiente",
-      "photo": "Foto"
+      "photo": "Foto",
+      "viewer": "Fotos a pantalla completa"
     },
     "importHint": "¿Otra versión, color o kilometraje?",
     "importHintCta": "Te lo traemos a la carta",
@@ -856,20 +863,24 @@
     },
     "metaTitle": "{title} en venta",
     "metaTitleOnDemand": "{title} de importación, bajo pedido",
-    "metaDescriptionOnDemand": "{title}, {km}, por {price} puesto en Tàrrega y matriculado. Unidad verificada en origen que Tot Auto importa bajo pedido en 4 a 6 semanas."
+    "metaDescriptionOnDemand": "{title}, {km}, por {price} puesto en Tàrrega y matriculado. Unidad verificada en origen que Tot Auto importa bajo pedido en 4 a 6 semanas.",
+    "askSubmit": "Preguntar por este coche",
+    "ctaVisit": "Pedir cita para verlo"
   },
   "leadForm": {
     "name": "Nombre",
     "phone": "Teléfono",
     "email": "Email (opcional)",
     "message": "Mensaje",
-    "consent": "Acepto que Tot Auto trate mis datos para responder a mi consulta, según la política de privacidad.",
+    "consent": "Acepto que Tot Auto trate mis datos para responder a mi consulta, según la <link>política de privacidad</link>.",
     "send": "Enviar",
     "sending": "Enviando…",
     "okTitle": "Recibido.",
     "okText": "Te contactamos en breve por teléfono o email.",
-    "errorText": "No se ha podido enviar. Prueba por WhatsApp o inténtalo de nuevo.",
-    "choose": "Elegir…"
+    "errorText": "No se ha podido enviar. Inténtalo de nuevo o escríbenos por",
+    "choose": "Elegir…",
+    "errorInvalid": "Revisa el nombre y el teléfono (mínimo 6 cifras) e inténtalo de nuevo. O escríbenos por",
+    "errorWhatsapp": "Hola, he intentado enviar el formulario de la web y no ha funcionado."
   },
   "legal": {
     "eyebrow": "Legal",

@@ -19,6 +19,8 @@ export function CountUp({ value, suffix = "", className = "" }: { value: number;
         el.textContent = String(value);
         return;
       }
+      // El HTML del servidor ya trae el valor final (sin JS, buscadores, lectores); aquí se reinicia para animarlo
+      el.textContent = "0";
       const obj = { n: 0 };
       gsap.to(obj, {
         n: value,
@@ -35,8 +37,11 @@ export function CountUp({ value, suffix = "", className = "" }: { value: number;
 
   return (
     <span className={className}>
-      <span ref={ref}>0</span>
-      {suffix}
+      <span className="sr-only">{`${value}${suffix}`}</span>
+      <span aria-hidden="true">
+        <span ref={ref}>{value}</span>
+        {suffix}
+      </span>
     </span>
   );
 }
