@@ -116,18 +116,27 @@ j.src='https://www.googletagmanager.com/gtm.js?id='+id;f.parentNode.insertBefore
           // No es modal (la página sigue usable): región con nombre, no diálogo
           role="region"
           aria-labelledby="cookie-title"
-          className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-card border border-line bg-bg-elev/95 p-5 shadow-2xl backdrop-blur md:inset-x-auto md:left-6 md:bottom-6"
+          className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-md flex-col gap-3 rounded-card border border-line bg-bg-elev/95 px-4 py-3 shadow-xl backdrop-blur sm:flex-row sm:items-center sm:gap-4 md:inset-x-auto md:left-6 md:bottom-6 md:max-w-lg"
         >
-          <p id="cookie-title" className="eyebrow mb-2">{t("title")}</p>
-          <p className="text-sm text-fg-muted">
+          <p id="cookie-title" className="sr-only">{t("title")}</p>
+          <p className="text-xs leading-snug text-fg-muted">
             {t("text")}{" "}
             <Link href="/legal/cookies" className="text-fg underline underline-offset-4">{t("more")}</Link>
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button ref={firstBtn} type="button" onClick={() => decide("granted")} className="btn btn-primary">
+          <div className="flex shrink-0 gap-2">
+            <button
+              ref={firstBtn}
+              type="button"
+              onClick={() => decide("granted")}
+              className="btn btn-primary min-h-9! px-3.5! py-2! text-xs!"
+            >
               {t("accept")}
             </button>
-            <button type="button" onClick={() => decide("denied")} className="btn btn-secondary">
+            <button
+              type="button"
+              onClick={() => decide("denied")}
+              className="btn btn-secondary min-h-9! px-3.5! py-2! text-xs!"
+            >
               {t("reject")}
             </button>
           </div>
