@@ -1,7 +1,7 @@
 /** Datos fijos del negocio. Lo que falte se rellena cuando Carlos lo pase. */
 export const site = {
   name: "Tot Auto",
-  legalEntity: "GUIXASGILS SL", // CIF y dirección fiscal pendientes
+  legalEntity: "GUIXASGILS SL", // CIF B25697186, domicilio en Av. Raval del Carme 79 (Tàrrega)
   phone: "+34 746 084 202",
   // Número de WhatsApp del showroom (formato internacional sin "+")
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "34746084202",
