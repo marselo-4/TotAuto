@@ -96,7 +96,7 @@
       "eyebrow": "El showroom",
       "badge": "Próximamente",
       "title": "Acabando los últimos detalles.",
-      "lead": "Estamos terminando la reforma del local de Av. Raval del Carme 79, en Tàrrega. Mientras tanto, el stock y la importación siguen en marcha: escríbenos y te enseñamos cualquier coche.",
+      "lead": "Estamos dando los últimos retoques al nuevo aspecto del local de Av. Raval del Carme 79, en Tàrrega. Mientras tanto, el stock y la importación siguen en marcha: escríbenos y te enseñamos cualquier coche.",
       "imageAlt": "Coche cubierto con una funda en un local a oscuras",
       "ctaStock": "Ver el stock",
       "ctaContact": "Hablar con nosotros"
@@ -136,7 +136,7 @@
     },
     "showroom": {
       "title": "Acabando los últimos detalles",
-      "lead": "Estamos terminando la reforma del showroom de Av. Raval del Carme 79, en Tàrrega. Muy pronto podrás venir a ver los coches en persona; mientras tanto, seguimos vendiendo e importando como siempre.",
+      "lead": "Estamos dando un lavado de cara al showroom de Av. Raval del Carme 79, en Tàrrega. Muy pronto podrás venir a ver los coches en persona; mientras tanto, seguimos vendiendo e importando como siempre.",
       "badge": "Próximamente",
       "imageAlt": "Coche cubierto con una funda en un local a oscuras",
       "meanwhile": {
@@ -494,7 +494,7 @@
           "1": {
             "year": "2000",
             "title": "El local de Raval del Carme",
-            "text": "Reforma del local en esquina de dos plantas que hoy es el showroom."
+            "text": "Abrimos el local en esquina de dos plantas que hoy es el showroom."
           },
           "2": {
             "year": "2010s",
@@ -504,7 +504,7 @@
           "3": {
             "year": "2026",
             "title": "Showroom de deportivos",
-            "text": "El local se reforma como galería y abre con los primeros cinco coches."
+            "text": "El local estrena imagen como galería y abre con los primeros cinco coches."
           }
         }
       },

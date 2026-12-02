@@ -96,7 +96,7 @@
       "eyebrow": "El showroom",
       "badge": "Properament",
       "title": "Acabant els últims detalls.",
-      "lead": "Estem acabant la reforma del local de l'Av. Raval del Carme 79, a Tàrrega. Mentrestant, l'estoc i la importació segueixen en marxa: escriu-nos i t'ensenyem qualsevol cotxe.",
+      "lead": "Estem donant els últims retocs al nou aspecte del local de l'Av. Raval del Carme 79, a Tàrrega. Mentrestant, l'estoc i la importació segueixen en marxa: escriu-nos i t'ensenyem qualsevol cotxe.",
       "imageAlt": "Cotxe cobert amb una funda en un local a les fosques",
       "ctaStock": "Veure l'estoc",
       "ctaContact": "Parlar amb nosaltres"
@@ -136,7 +136,7 @@
     },
     "showroom": {
       "title": "Acabant els últims detalls",
-      "lead": "Estem acabant la reforma del showroom de l'Av. Raval del Carme 79, a Tàrrega. Molt aviat podràs venir a veure els cotxes en persona; mentrestant, seguim venent i important com sempre.",
+      "lead": "Estem donant una rentada de cara al showroom de l'Av. Raval del Carme 79, a Tàrrega. Molt aviat podràs venir a veure els cotxes en persona; mentrestant, seguim venent i important com sempre.",
       "badge": "Properament",
       "imageAlt": "Cotxe cobert amb una funda en un local a les fosques",
       "meanwhile": {
@@ -494,7 +494,7 @@
           "1": {
             "year": "2000",
             "title": "El local de Raval del Carme",
-            "text": "Reforma del local a la cantonada de dues plantes que avui és el showroom."
+            "text": "Obrim el local a la cantonada de dues plantes que avui és el showroom."
           },
           "2": {
             "year": "2010s",
@@ -504,7 +504,7 @@
           "3": {
             "year": "2026",
             "title": "Showroom d'esportius",
-            "text": "El local es reforma com a galeria i obre amb els primers cinc cotxes."
+            "text": "El local estrena imatge com a galeria i obre amb els primers cinc cotxes."
           }
         }
       },

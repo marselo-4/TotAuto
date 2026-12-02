@@ -6,7 +6,7 @@ import { SplitReveal } from "@/components/ui/split-reveal";
 import { site } from "@/lib/site";
 
 /**
- * Showroom en obras: mientras se acaba la reforma no se enseñan renders del local, solo un aviso
+ * Showroom en obras: mientras terminamos el lavado de cara no se enseñan renders del local, solo un aviso
  * de «acabando los últimos detalles» que devuelve al stock y al contacto. Cuando abra, se recupera
  * la versión con fotos del local (historial de git).
  */
