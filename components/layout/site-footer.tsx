@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import NextLink from "next/link";
 import { site } from "@/lib/site";
 import { Logo } from "@/components/layout/logo";
 import { CookieSettingsLink } from "@/components/providers/cookie-consent";
@@ -34,7 +33,6 @@ export function SiteFooter() {
       </div>
       <div className="container-x flex flex-wrap items-center justify-between gap-3 border-t border-line pb-24 pt-5 text-xs text-fg-faint md:pb-5">
         <span>© {new Date().getFullYear()} {t("rights")}</span>
-        <NextLink href="/admin" className="hover:text-fg">{t("panel")}</NextLink>
       </div>
     </footer>
   );
