@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -34,10 +34,13 @@ function gtag(...args: unknown[]) {
 // Estado compartido para que el enlace "Cookies" del pie pueda reabrir el banner.
 const listeners = new Set<() => void>();
 let openRequested = false;
+// Elemento que tenía el foco al reabrir el banner (el botón del pie), para devolvérselo al decidir
+let returnFocusTo: HTMLElement | null = null;
 const subscribe = (cb: () => void) => (listeners.add(cb), () => listeners.delete(cb));
 const getOpen = () => openRequested;
 const getServerOpen = () => false;
 export function openCookieSettings() {
+  returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   openRequested = true;
   listeners.forEach((cb) => cb());
 }
@@ -51,6 +54,12 @@ export function CookieConsent() {
   const t = useTranslations("cookies");
   const [consent, setConsent] = useState<Consent | "unknown">("unknown");
   const requested = useSyncExternalStore(subscribe, getOpen, getServerOpen);
+  const firstBtn = useRef<HTMLButtonElement>(null);
+
+  // Reabierto desde el pie: el foco va al banner para no obligar a recorrer toda la página
+  useEffect(() => {
+    if (requested) firstBtn.current?.focus();
+  }, [requested]);
 
   useEffect(() => {
     // Lectura de cookie en el cliente, tras la hidratación
@@ -65,8 +74,11 @@ export function CookieConsent() {
   function decide(v: "granted" | "denied") {
     writeConsent(v);
     setConsent(v);
+    const wasRequested = openRequested;
     openRequested = false;
     listeners.forEach((cb) => cb());
+    if (wasRequested) returnFocusTo?.focus();
+    returnFocusTo = null;
   }
 
   const show = consent === null || requested;
@@ -86,7 +98,8 @@ gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
 
       {show && (
         <div
-          role="dialog"
+          // No es modal (la página sigue usable): región con nombre, no diálogo
+          role="region"
           aria-labelledby="cookie-title"
           className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-card border border-line bg-bg-elev/95 p-5 shadow-2xl backdrop-blur md:inset-x-auto md:left-6 md:bottom-6"
         >
@@ -96,7 +109,7 @@ gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
             <Link href="/legal/cookies" className="text-fg underline underline-offset-4">{t("more")}</Link>
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => decide("granted")} className="btn btn-primary">
+            <button ref={firstBtn} type="button" onClick={() => decide("granted")} className="btn btn-primary">
               {t("accept")}
             </button>
             <button type="button" onClick={() => decide("denied")} className="btn btn-secondary">

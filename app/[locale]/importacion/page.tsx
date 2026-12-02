@@ -222,12 +222,15 @@ export default async function ImportPage({ params }: Props) {
                   <tr key={i} className="border-b border-line max-md:grid max-md:gap-2 max-md:py-5">
                     <th scope="row" className="eyebrow md:py-5 md:pr-6 md:align-top">{t(`compare.rows.${i}.topic`)}</th>
                     <td className="md:py-5 md:pr-6 md:align-top">
+                      {/* En móvil la cabecera de columnas solo existe para lectores: etiqueta visible aquí */}
+                      <span aria-hidden="true" className="mb-1 block tag text-accent md:hidden">{t("compare.ours")}</span>
                       <span className="flex gap-3">
                         <span aria-hidden className="text-accent">✓</span>
                         <span>{t(`compare.rows.${i}.ours`)}</span>
                       </span>
                     </td>
                     <td className="text-fg-muted md:py-5 md:align-top">
+                      <span aria-hidden="true" className="mb-1 block tag text-fg-faint md:hidden">{t("compare.theirs")}</span>
                       <span className="flex gap-3">
                         <span aria-hidden className="text-fg-faint">✕</span>
                         <span>{t(`compare.rows.${i}.theirs`)}</span>
@@ -267,9 +270,9 @@ export default async function ImportPage({ params }: Props) {
           <Reveal as="div" stagger={0.08} className="md:col-span-8">
             {FAQS.map((i) => (
               <details key={i} className="group border-b border-line py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg [&::-webkit-details-marker]:hidden">
                   {t(`faq.items.${i}.q`)}
-                  <span className="text-fg-faint transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="text-fg-faint transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 max-w-2xl text-fg-muted">{t(`faq.items.${i}.a`)}</p>
               </details>

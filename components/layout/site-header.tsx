@@ -119,9 +119,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {open && (
-        <nav
+      {/* Siempre en el DOM (oculto) para que aria-controls del botón apunte a algo que existe */}
+      <nav
           id="mobile-nav"
+          hidden={!open}
           data-lenis-prevent
           className="container-x h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain border-t border-line bg-bg pb-8 pt-4 lg:hidden"
           aria-label={t("mainNav")}
@@ -160,7 +161,6 @@ export function SiteHeader() {
             ))}
           </div>
         </nav>
-      )}
     </header>
   );
 }

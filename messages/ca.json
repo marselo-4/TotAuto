@@ -18,7 +18,8 @@
     "whatsapp": "WhatsApp",
     "ctaStock": "Veure l'estoc",
     "home": "Tot Auto · Inici",
-    "mainNav": "Principal"
+    "mainNav": "Principal",
+    "inauguration": "Inauguració"
   },
   "home": {
     "eyebrow": "Esportius i alta gamma · Tàrrega",
@@ -737,6 +738,91 @@
           "intro": "SUV gran de Porsche, amb molta oferta alemanya d'E-Hybrid amb etiqueta Zero i de versions molt equipades amb suspensió pneumàtica i ganxo.",
           "check": "Suspensió pneumàtica, historial en Centre Porsche i estat de la bateria en els E-Hybrid. Verifiquem les opcions de fàbrica una a una i donem prioritat a unitats amb garantia Porsche Approved."
         }
+      }
+    },
+    "inauguration": {
+      "metaTitle": "Inauguració del showroom a Tàrrega",
+      "metaDescription": "Tot Auto inaugura el seu showroom d'esportius a l'Av. Raval del Carme 79, Tàrrega. Apunta-t'hi per rebre la data i la teva invitació, i mira el lineup de cotxes.",
+      "hero": {
+        "eyebrow": "Inauguració · Showroom Tàrrega",
+        "title": "Obrim portes.",
+        "lead": "El showroom de l'Av. Raval del Carme 79 s'estrena amb els cotxes a dins. Apunta-t'hi i t'enviem la data i la teva invitació.",
+        "cta": "Apuntar-m'hi",
+        "ctaLineup": "Veure el lineup",
+        "imageAlt": "Cotxe cobert amb una funda en un local a les fosques"
+      },
+      "counter": {
+        "label": "persones apuntades",
+        "live": "Llista oberta",
+        "sr": "Més de {count} persones apuntades"
+      },
+      "facts": {
+        "date": "Data",
+        "dateTbc": "Per anunciar",
+        "place": "Lloc",
+        "access": "Accés",
+        "accessText": "Amb invitació"
+      },
+      "marquee": [
+        "Inauguració",
+        "Tot Auto",
+        "Tàrrega",
+        "Lineup",
+        "Showroom"
+      ],
+      "program": {
+        "eyebrow": "El dia",
+        "title": "Un dia per veure els cotxes de prop.",
+        "items": {
+          "one": {
+            "title": "El local, per primera vegada",
+            "text": "Ensenyem el showroom acabat: dues sales pensades per veure cada cotxe amb calma."
+          },
+          "two": {
+            "title": "Els cotxes, sense vidre pel mig",
+            "text": "El lineup serà a dins: obres portes, t'hi asseus i mires cada detall."
+          },
+          "three": {
+            "title": "L'equip, en persona",
+            "text": "Qui tria, importa i entrega els cotxes hi serà per a tot el que vulguis preguntar."
+          }
+        }
+      },
+      "lineup": {
+        "eyebrow": "Lineup",
+        "title": "Cotxes confirmats.",
+        "lead": "Els cotxes que seran al showroom el dia de la inauguració. La llista creix a mesura que s'acosta la data.",
+        "count": "{count, plural, =0 {Lineup per anunciar} one {# cotxe confirmat} other {# cotxes confirmats}}",
+        "view": "Veure fitxa",
+        "power": "{cv} CV",
+        "moreTitle": "Més per anunciar",
+        "moreText": "Anirem sumant cotxes al lineup. Vens amb el teu? Digues-nos-ho en apuntar-t'hi.",
+        "moreCta": "Apuntar el meu cotxe"
+      },
+      "signup": {
+        "eyebrow": "Llista de convidats",
+        "title": "Guarda el teu lloc.",
+        "text": "Deixa'ns el teu contacte i t'enviem la data i la teva invitació tan bon punt estigui tancada.",
+        "name": "Nom",
+        "email": "Email",
+        "phone": "Telèfon",
+        "car": "Vens amb el teu cotxe?",
+        "carPlaceholder": "Marca i model",
+        "optional": "opcional",
+        "consent": "Accepto que Tot Auto guardi les meves dades per avisar-me de la inauguració, segons la <privacy>política de privacitat</privacy>.",
+        "submit": "Apuntar-m'hi",
+        "sending": "Enviant…",
+        "okTitle": "Ja ets a la llista.",
+        "okText": "T'escrivim tan bon punt hi hagi data, amb la teva invitació.",
+        "already": "Aquest email ja era a la llista. T'avisem igualment.",
+        "errorInvalid": "Revisa les dades: nom, email i la casella de consentiment.",
+        "errorServer": "No s'ha pogut desar. Torna-ho a provar o escriu-nos per WhatsApp."
+      },
+      "place": {
+        "eyebrow": "On",
+        "directions": "Com arribar-hi",
+        "whatsapp": "Preguntar per WhatsApp",
+        "whatsappMessage": "Hola, tinc un dubte sobre la inauguració del showroom."
       }
     }
   },

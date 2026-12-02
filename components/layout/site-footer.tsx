@@ -20,6 +20,7 @@ export function SiteFooter() {
           <li><Link href="/importacion" className="hover:text-fg">{nav("import")}</Link></li>
           <li><Link href="/vende-tu-coche" className="hover:text-fg">{nav("sell")}</Link></li>
           <li><Link href="/showroom" className="hover:text-fg">{nav("showroom")}</Link></li>
+          <li><Link href="/inauguracion" className="hover:text-fg">{nav("inauguration")}</Link></li>
           <li><Link href="/nosotros" className="hover:text-fg">{nav("about")}</Link></li>
           <li><Link href="/contacto" className="hover:text-fg">{nav("contact")}</Link></li>
         </ul>

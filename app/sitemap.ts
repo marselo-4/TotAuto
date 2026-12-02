@@ -8,6 +8,7 @@ const STATIC: Array<{ path: string; priority: number; changeFrequency: MetadataR
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/stock", priority: 0.9, changeFrequency: "daily" },
   { path: "/showroom", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/inauguracion", priority: 0.7, changeFrequency: "weekly" },
   { path: "/importacion", priority: 0.8, changeFrequency: "monthly" },
   { path: "/vende-tu-coche", priority: 0.8, changeFrequency: "monthly" },
   { path: "/nosotros", priority: 0.5, changeFrequency: "monthly" },

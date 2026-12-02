@@ -18,7 +18,8 @@
     "whatsapp": "WhatsApp",
     "ctaStock": "Ver el stock",
     "home": "Tot Auto · Inicio",
-    "mainNav": "Principal"
+    "mainNav": "Principal",
+    "inauguration": "Inauguración"
   },
   "home": {
     "eyebrow": "Deportivos y alta gama · Tàrrega",
@@ -737,6 +738,91 @@
           "intro": "SUV grande de Porsche, con mucha oferta alemana de E-Hybrid con etiqueta Cero y de versiones muy equipadas con suspensión neumática y enganche.",
           "check": "Suspensión neumática, historial en Centro Porsche y estado de la batería en los E-Hybrid. Verificamos las opciones de fábrica una a una y damos prioridad a unidades con garantía Porsche Approved."
         }
+      }
+    },
+    "inauguration": {
+      "metaTitle": "Inauguración del showroom en Tàrrega",
+      "metaDescription": "Tot Auto inaugura su showroom de deportivos en Av. Raval del Carme 79, Tàrrega. Apúntate para recibir la fecha y tu invitación, y mira el lineup de coches.",
+      "hero": {
+        "eyebrow": "Inauguración · Showroom Tàrrega",
+        "title": "Abrimos puertas.",
+        "lead": "El showroom de Av. Raval del Carme 79 se estrena con los coches dentro. Apúntate y te enviamos la fecha y tu invitación.",
+        "cta": "Apuntarme",
+        "ctaLineup": "Ver el lineup",
+        "imageAlt": "Coche cubierto con una funda en un local a oscuras"
+      },
+      "counter": {
+        "label": "personas apuntadas",
+        "live": "Lista abierta",
+        "sr": "Más de {count} personas apuntadas"
+      },
+      "facts": {
+        "date": "Fecha",
+        "dateTbc": "Por anunciar",
+        "place": "Lugar",
+        "access": "Acceso",
+        "accessText": "Con invitación"
+      },
+      "marquee": [
+        "Inauguración",
+        "Tot Auto",
+        "Tàrrega",
+        "Lineup",
+        "Showroom"
+      ],
+      "program": {
+        "eyebrow": "El día",
+        "title": "Un día para ver los coches de cerca.",
+        "items": {
+          "one": {
+            "title": "El local, por primera vez",
+            "text": "Enseñamos el showroom terminado: dos salas pensadas para ver cada coche con calma."
+          },
+          "two": {
+            "title": "Los coches, sin cristal de por medio",
+            "text": "El lineup estará dentro: abres puertas, te sientas y miras cada detalle."
+          },
+          "three": {
+            "title": "El equipo, en persona",
+            "text": "Quien elige, importa y entrega los coches estará allí para lo que quieras preguntar."
+          }
+        }
+      },
+      "lineup": {
+        "eyebrow": "Lineup",
+        "title": "Coches confirmados.",
+        "lead": "Los coches que estarán en el showroom el día de la inauguración. La lista crece según se acerca la fecha.",
+        "count": "{count, plural, =0 {Lineup por anunciar} one {# coche confirmado} other {# coches confirmados}}",
+        "view": "Ver ficha",
+        "power": "{cv} CV",
+        "moreTitle": "Más por anunciar",
+        "moreText": "Iremos sumando coches al lineup. ¿Vienes con el tuyo? Dínoslo al apuntarte.",
+        "moreCta": "Apuntar mi coche"
+      },
+      "signup": {
+        "eyebrow": "Lista de invitados",
+        "title": "Guarda tu sitio.",
+        "text": "Déjanos tu contacto y te enviamos la fecha y tu invitación en cuanto esté cerrada.",
+        "name": "Nombre",
+        "email": "Email",
+        "phone": "Teléfono",
+        "car": "¿Vienes con tu coche?",
+        "carPlaceholder": "Marca y modelo",
+        "optional": "opcional",
+        "consent": "Acepto que Tot Auto guarde mis datos para avisarme de la inauguración, según la <privacy>política de privacidad</privacy>.",
+        "submit": "Apuntarme",
+        "sending": "Enviando…",
+        "okTitle": "Estás en la lista.",
+        "okText": "Te escribimos en cuanto haya fecha, con tu invitación.",
+        "already": "Este email ya estaba en la lista. Te avisamos igualmente.",
+        "errorInvalid": "Revisa los datos: nombre, email y la casilla de consentimiento.",
+        "errorServer": "No se ha podido guardar. Inténtalo de nuevo o escríbenos por WhatsApp."
+      },
+      "place": {
+        "eyebrow": "Dónde",
+        "directions": "Cómo llegar",
+        "whatsapp": "Preguntar por WhatsApp",
+        "whatsappMessage": "Hola, tengo una duda sobre la inauguración del showroom."
       }
     }
   },

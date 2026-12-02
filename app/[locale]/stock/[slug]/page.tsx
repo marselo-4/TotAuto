@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { VehicleGallery } from "@/components/vehicle/vehicle-gallery";
 import { VehicleCard } from "@/components/vehicle/vehicle-card";
 import { LeadForm } from "@/components/vehicle/lead-form";
+import { BodyPortal } from "@/components/ui/body-portal";
 import { Reveal } from "@/components/ui/reveal";
 import {
   countryName,
@@ -134,15 +135,15 @@ export default async function VehiclePage({ params }: Props) {
             </h1>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-fg-muted">
               <span>{v.year}</span>
-              <span>·</span>
+              <span aria-hidden="true">·</span>
               <span>{formatKm(v.km, locale)}</span>
               {v.power_cv && (
                 <>
-                  <span>·</span>
+                  <span aria-hidden="true">·</span>
                   <span>{v.power_cv} CV</span>
                 </>
               )}
-              <span>·</span>
+              <span aria-hidden="true">·</span>
               <span>{stock(`gearbox.${v.gearbox}`)}</span>
             </div>
 
@@ -187,7 +188,7 @@ export default async function VehiclePage({ params }: Props) {
                 <ul className="mt-4 grid gap-2 text-sm">
                   {[0, 1, 2].map((i) => (
                     <li key={i} className="flex gap-3">
-                      <span className="text-accent">✓</span>
+                      <span aria-hidden="true" className="text-accent">✓</span>
                       <span>{t(`onDemand.items.${i}`)}</span>
                     </li>
                   ))}
@@ -244,7 +245,8 @@ export default async function VehiclePage({ params }: Props) {
         )}
       </article>
 
-      {/* Barra fija en móvil */}
+      {/* Barra fija en móvil (en <body>, fuera del template animado) */}
+      <BodyPortal>
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-line bg-bg/90 p-3 backdrop-blur md:hidden">
         <a href={wa} target="_blank" rel="noopener" className="flex-1 btn btn-primary">
           WhatsApp
@@ -253,6 +255,7 @@ export default async function VehiclePage({ params }: Props) {
           {t("ctaCall")}
         </a>
       </div>
+      </BodyPortal>
     </>
   );
 }

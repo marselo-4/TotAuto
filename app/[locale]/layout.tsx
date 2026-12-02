@@ -63,13 +63,14 @@ export default async function LocaleLayout({
           {a11y("skip")}
         </a>
         <NextIntlClientProvider>
+          {/* Pronto en el DOM: con teclado o lector se llega al banner antes que al resto de la página */}
+          <CookieConsent />
           <SmoothScroll>
             <SiteHeader />
             <main id="contenido" className="flex-1">{children}</main>
             <SiteFooter />
           </SmoothScroll>
           <WhatsappFab />
-          <CookieConsent />
         </NextIntlClientProvider>
       </body>
     </html>

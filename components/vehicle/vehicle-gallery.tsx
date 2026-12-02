@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useLenis } from "lenis/react";
 import { STOCK_PHOTO } from "@/lib/vehicle-format";
 
 export type GalleryImage = { src: string; alt: string };
@@ -14,6 +15,8 @@ export type GalleryImage = { src: string; alt: string };
 export function VehicleGallery({ images, make }: { images: GalleryImage[]; make: string }) {
   const t = useTranslations("vehicle.gallery");
   const tStock = useTranslations("stock");
+  // Con el visor abierto, la rueda no debe mover la página de detrás
+  const lenis = useLenis();
   const track = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
@@ -41,6 +44,7 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
   }
 
   function openViewer() {
+    lenis?.stop();
     setOpen(true);
     dialog.current?.showModal();
   }
@@ -126,7 +130,10 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
       <dialog
         ref={dialog}
         aria-label={t("viewer")}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          lenis?.start();
+        }}
         className="h-full max-h-none w-full max-w-none bg-bg/95 p-0 text-fg backdrop:bg-bg/90 open:flex open:items-center open:justify-center"
       >
         {open && (

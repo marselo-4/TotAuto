@@ -134,7 +134,8 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-bg/30" />
 
         {/* Intro (etapa 0) */}
-        <div className={`absolute inset-0 flex items-end transition-opacity duration-700 ${stage === 0 ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+        {/* inert: las etapas ocultas no se alcanzan con teclado ni las leen los lectores de pantalla */}
+        <div inert={stage !== 0} className={`absolute inset-0 flex items-end transition-opacity duration-700 ${stage === 0 ? "opacity-100" : "pointer-events-none opacity-0"}`}>
           <HeroIntro copy={copy} makes={makes} />
         </div>
 
@@ -147,6 +148,7 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
           return (
             <div
               key={i}
+              inert={stage !== i + 1}
               className={`pointer-events-none absolute inset-x-0 bottom-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 stage === i + 1 ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               }`}
@@ -195,7 +197,7 @@ function HeroIntro({ copy, makes }: { copy: HeroCopy; makes: string[] }) {
       {makes.length > 0 && (
         <nav
           aria-label={copy.findByMake}
-          className="-mx-[var(--gutter)] mt-6 flex items-center gap-2 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 md:mt-8 [&::-webkit-scrollbar]:hidden"
+          className="-mx-[var(--gutter)] mt-6 flex items-center gap-2 overflow-x-auto ps-[var(--gutter)] pe-24 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 md:mt-8 [&::-webkit-scrollbar]:hidden"
         >
           <span className="eyebrow me-2 shrink-0">{copy.findByMake}</span>
           {makes.map((m) => (

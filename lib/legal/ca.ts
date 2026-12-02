@@ -55,6 +55,7 @@ export const privacidad: LegalDoc = {
       paragraphs: [],
       list: [
         `Atendre la teva consulta o sol·licitud (informació sobre un vehicle, encàrrec d'importació, taxació, cita) — base: mesures precontractuals a petició teva (art. 6.1.b RGPD).`,
+        `Avisar-te de la data d'inauguració del showroom i enviar-te la invitació si t'apuntes a la llista (nom, email i, si els dones, telèfon i cotxe amb què vens) — base: el teu consentiment (art. 6.1.a RGPD), que pots retirar quan vulguis escrivint a info@totauto.net.`,
         `Gestionar la relació comercial i, si escau, el contracte de compravenda — base: execució del contracte (art. 6.1.b) i obligacions legals (art. 6.1.c).`,
         `Mantenir el contacte comercial sobre vehicles o serveis similars als que et van interessar — base: interès legítim (art. 6.1.f); t'hi pots oposar en qualsevol moment.`,
         `Analítica d'ús del web mitjançant galetes, només si les acceptes — base: el teu consentiment (art. 6.1.a).`,

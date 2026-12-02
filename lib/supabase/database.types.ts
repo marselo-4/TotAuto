@@ -261,10 +261,47 @@ export type Database = {
           },
         ];
       };
+      waitlist: {
+        Row: {
+          car: string | null;
+          consent_at: string;
+          created_at: string;
+          email: string;
+          id: string;
+          locale: string;
+          name: string;
+          phone: string | null;
+          source: string;
+        };
+        Insert: {
+          car?: string | null;
+          consent_at?: string;
+          created_at?: string;
+          email: string;
+          id?: string;
+          locale?: string;
+          name: string;
+          phone?: string | null;
+          source?: string;
+        };
+        Update: {
+          car?: string | null;
+          consent_at?: string;
+          created_at?: string;
+          email?: string;
+          id?: string;
+          locale?: string;
+          name?: string;
+          phone?: string | null;
+          source?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {
       is_admin: { Args: never; Returns: boolean };
+      waitlist_count: { Args: never; Returns: number };
     };
     Enums: {
       fuel_type: "gasolina" | "diesel" | "hibrido" | "hibrido_enchufable" | "electrico";
