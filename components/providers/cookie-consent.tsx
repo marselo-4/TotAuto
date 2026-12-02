@@ -7,7 +7,8 @@ import { Link } from "@/i18n/navigation";
 
 const COOKIE = "ta_consent";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+// Uno o varios contenedores de GTM separados por comas
+const GTM_IDS = (process.env.NEXT_PUBLIC_GTM_ID ?? "").split(",").map((x) => x.trim()).filter(Boolean);
 
 type Consent = "granted" | "denied" | null;
 
@@ -86,18 +87,18 @@ export function CookieConsent() {
 
   return (
     <>
-      {(GTM_ID || GA_ID) && (
+      {(GTM_IDS.length > 0 || GA_ID) && (
         <Script id="ga-consent-default" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});`}
         </Script>
       )}
-      {GTM_ID ? (
+      {GTM_IDS.length > 0 ? (
         // Con GTM, GA4 y el resto de etiquetas se gestionan dentro del contenedor (que hereda el consentimiento)
         <Script id="gtm" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-var f=document.getElementsByTagName('script')[0],j=document.createElement('script');j.async=true;
-j.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';f.parentNode.insertBefore(j,f);`}
+${JSON.stringify(GTM_IDS)}.forEach(function(id){var f=document.getElementsByTagName('script')[0],j=document.createElement('script');j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+id;f.parentNode.insertBefore(j,f);});`}
         </Script>
       ) : (
         GA_ID && (
