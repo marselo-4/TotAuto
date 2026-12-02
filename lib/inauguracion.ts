@@ -17,9 +17,10 @@ export const inauguration = {
     { make: "Lamborghini", model: "Huracán STO" },
     { make: "Ferrari", model: "F8" },
     { make: "BMW", model: "M3 Competition" },
+    { make: "Ferrari", model: "458 Italia" },
   ],
   /** Invitados aún por confirmar: salen como huecos «Por confirmar». */
-  guestCarsPending: 2,
+  guestCarsPending: 1,
 } as const;
 
 /**
