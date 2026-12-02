@@ -22,6 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: "/stock", title: t("metaTitle"), description: t("metaDescription") });
 }
 
+// Filas de cierre (importación y compra), como el cartel de la inauguración
+const ROW =
+  "group grid grid-cols-[3rem_1fr] gap-x-4 gap-y-6 border-t border-line py-9 first:border-line-strong md:py-12 lg:grid-cols-[5rem_1fr_auto] lg:items-end lg:gap-x-10";
+const NUM = "tnum font-display text-sm text-accent lg:self-start lg:pt-1";
+const TITLE = "display text-3xl transition-transform duration-500 ease-out md:text-5xl lg:group-hover:translate-x-3";
+
 export default async function StockPage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -56,7 +62,7 @@ export default async function StockPage({ params, searchParams }: Props) {
     <>
       <JsonLd data={jsonLd} />
       <PageIntro eyebrow="Tot Auto" title={t("title")} lead={t("lead")} />
-      <section className="container-x pb-20">
+      <section className="container-x pb-20 md:pb-28">
         <Suspense>
           <StockFiltersBar makes={makes} filters={filters} count={vehicles.length} />
         </Suspense>
@@ -104,7 +110,7 @@ export default async function StockPage({ params, searchParams }: Props) {
                 href="/importacion"
                 className="group flex h-full min-h-72 flex-col justify-between rounded-card border border-dashed border-line-strong p-6 transition-colors hover:border-accent"
               >
-                <p className="eyebrow">{t("importCard.eyebrow")}</p>
+                <p className="eyebrow text-accent">{t("importCard.eyebrow")}</p>
                 <div>
                   <p className="font-display text-2xl md:text-3xl">{t("importCard.title")}</p>
                   <p className="mt-3 text-sm text-fg-muted">{t("importCard.text")}</p>
@@ -119,31 +125,33 @@ export default async function StockPage({ params, searchParams }: Props) {
       </section>
 
       {/* Lo que vende el negocio además del stock: importación a medida y compra de coches */}
-      <section className="container-x pb-32">
-        <Reveal stagger={0.1} className="grid gap-5 md:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-card border border-line bg-bg-elev p-7 md:p-10">
-            <div>
-              <p className="eyebrow mb-4">{imp("eyebrow")}</p>
-              <h2 className="display text-3xl md:text-4xl">{imp("title")}</h2>
-              <p className="mt-4 max-w-md text-fg-muted">{imp("lead")}</p>
+      <section className="container-x pb-24 md:pb-32">
+        <Reveal stagger={0.1} className="border-b border-line">
+          <div className={ROW}>
+            <span aria-hidden="true" className={NUM}>01</span>
+            <div className="min-w-0">
+              <p className="eyebrow mb-3 text-accent">{imp("eyebrow")}</p>
+              <h2 className={TITLE}>{imp("title")}</h2>
+              <p className="mt-4 max-w-xl text-fg-muted">{imp("lead")}</p>
             </div>
-            <div className="mt-8">
+            <div className="col-start-2 lg:col-start-3">
               <Link href="/importacion" className="btn btn-primary">
                 {t("importCard.cta")}
               </Link>
             </div>
           </div>
-          <div className="flex flex-col justify-between rounded-card border border-line bg-bg-elev p-7 md:p-10">
-            <div>
-              <p className="eyebrow mb-4">{t("sellCard.eyebrow")}</p>
-              <h2 className="display text-3xl md:text-4xl">{t("sellCard.title")}</h2>
-              <p className="mt-4 max-w-md text-fg-muted">{t("sellCard.text")}</p>
+          <div className={ROW}>
+            <span aria-hidden="true" className={NUM}>02</span>
+            <div className="min-w-0">
+              <p className="eyebrow mb-3">{t("sellCard.eyebrow")}</p>
+              <h2 className={TITLE}>{t("sellCard.title")}</h2>
+              <p className="mt-4 max-w-xl text-fg-muted">{t("sellCard.text")}</p>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="col-start-2 flex flex-wrap items-center gap-4 lg:col-start-3 lg:justify-end">
               <Link href="/vende-tu-coche" className="btn btn-secondary">
                 {t("sellCard.cta")}
               </Link>
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-sm text-fg-muted hover:text-fg">
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="tnum text-sm text-fg-muted hover:text-fg">
                 {site.phone}
               </a>
             </div>

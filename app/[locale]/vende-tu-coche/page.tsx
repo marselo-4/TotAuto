@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
+import { SplitReveal } from "@/components/ui/split-reveal";
 import { LeadForm } from "@/components/vehicle/lead-form";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -27,45 +28,53 @@ export default async function SellPage({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/vende-tu-coche" }])} />
       <PageIntro eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
-      <section className="container-x grid gap-12 pb-24 lg:grid-cols-12 lg:gap-16">
+      <section className="container-x grid gap-16 pb-24 md:pb-32 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
-          <Reveal className="mb-10">
-            <p className="eyebrow mb-4">{t("how.eyebrow")}</p>
-            <h2 className="display text-4xl md:text-5xl">{t("how.title")}</h2>
-          </Reveal>
-          <Reveal as="ol" stagger={0.1} className="grid gap-6">
+          <div className="mb-10">
+            <Reveal y={12}>
+              <p className="eyebrow mb-4">{t("how.eyebrow")}</p>
+            </Reveal>
+            <SplitReveal as="h2" className="display text-4xl md:text-5xl">{t("how.title")}</SplitReveal>
+          </div>
+          {/* Pasos como filas numeradas: al pasar el ratón, el titular de la fila se desplaza */}
+          <Reveal as="ol" stagger={0.12}>
             {steps.map((i) => (
-              <li key={i} className="flex gap-6 border-t border-line pt-5">
-                <span className="font-display text-3xl text-accent">0{i + 1}</span>
+              <li key={i} className="group grid grid-cols-[3rem_1fr] gap-x-4 border-t border-line py-7 first:border-line-strong md:grid-cols-[5rem_1fr] md:py-9">
+                <span className="tnum font-display text-sm text-accent">0{i + 1}</span>
                 <div>
-                  <p className="font-medium">{t(`how.steps.${i}.title`)}</p>
-                  <p className="mt-1 text-sm text-fg-muted">{t(`how.steps.${i}.text`)}</p>
+                  <p className="font-display text-2xl transition-transform duration-500 ease-out md:text-3xl lg:group-hover:translate-x-3">
+                    {t(`how.steps.${i}.title`)}
+                  </p>
+                  <p className="mt-3 max-w-xl text-fg-muted">{t(`how.steps.${i}.text`)}</p>
                 </div>
               </li>
             ))}
           </Reveal>
 
-          <Reveal className="mt-16">
-            <p className="eyebrow mb-4">{t("why.eyebrow")}</p>
-            <h2 className="display text-4xl md:text-5xl">{t("why.title")}</h2>
-          </Reveal>
-          <Reveal as="ul" stagger={0.08} className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-20 md:mt-28">
+            <Reveal y={12}>
+              <p className="eyebrow mb-4">{t("why.eyebrow")}</p>
+            </Reveal>
+            <SplitReveal as="h2" className="display text-4xl md:text-5xl">{t("why.title")}</SplitReveal>
+          </div>
+          <Reveal as="ul" stagger={0.08} className="mt-10 grid gap-x-10 sm:grid-cols-2">
             {reasons.map((i) => (
-              <li key={i} className="rounded-card border border-line bg-bg-elev p-5">
-                <p className="font-medium">{t(`why.items.${i}.title`)}</p>
-                <p className="mt-1 text-sm text-fg-muted">{t(`why.items.${i}.text`)}</p>
+              <li key={i} className="border-t border-line py-6 sm:[&:nth-child(-n+2)]:border-line-strong max-sm:first:border-line-strong">
+                <p className="font-display text-xl">{t(`why.items.${i}.title`)}</p>
+                <p className="mt-2 text-sm text-fg-muted">{t(`why.items.${i}.text`)}</p>
               </li>
             ))}
           </Reveal>
 
-          <Reveal className="mt-12 text-sm text-fg-muted">
-            {t("wanted.lead")} <span className="text-fg">{t("wanted.list")}</span>
+          <Reveal className="mt-12 border-l-2 border-accent pl-5">
+            <p className="eyebrow">{t("wanted.lead")}</p>
+            <p className="mt-2 max-w-xl font-display text-xl leading-snug md:text-2xl">{t("wanted.list")}</p>
           </Reveal>
         </div>
 
         <aside className="lg:col-span-5">
-          <Reveal delay={0.1} className="rounded-card lg:sticky lg:top-24 border border-line bg-bg-elev p-7 md:p-9">
-            <p className="eyebrow mb-3">{t("form.eyebrow")}</p>
+          <Reveal delay={0.1} className="rounded-card border border-line bg-bg-elev p-7 md:p-9 lg:sticky lg:top-24">
+            <p className="eyebrow mb-3 text-accent">{t("form.eyebrow")}</p>
             <h2 className="display text-3xl md:text-4xl">{t("form.title")}</h2>
             <p className="mt-3 text-sm text-fg-muted">{t("form.text")}</p>
             <div className="mt-6">

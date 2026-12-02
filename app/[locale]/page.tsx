@@ -10,6 +10,7 @@ import { ImportSection } from "@/components/home/import-section";
 import { StatsStrip } from "@/components/home/stats-strip";
 import { ShowroomSection } from "@/components/home/showroom-section";
 import { ContactBand } from "@/components/home/contact-band";
+import { Marquee } from "@/components/ui/motion-bits";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -46,6 +47,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <JsonLd data={[dealerJsonLd(locale, meta("defaultDescription")), websiteJsonLd(locale)]} />
       <ShowroomHero copy={copy} makes={makes} />
+      {/* La única cinta de la home: el gesto de la casa, justo bajo el hero */}
+      <Marquee words={t.raw("marquee") as string[]} />
       <InaugurationBanner />
       <FeaturedStock />
       <ImportSection />

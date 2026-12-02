@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Reveal } from "@/components/ui/reveal";
+import { SplitReveal } from "@/components/ui/split-reveal";
+import { ModelList } from "@/components/importacion/model-list";
 import { JsonLd } from "@/components/seo/json-ld";
 import { LeadForm } from "@/components/vehicle/lead-form";
 import { breadcrumbJsonLd, DEALER_ID, localizedUrl, pageMetadata } from "@/lib/seo";
@@ -45,11 +47,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const FACTS = [0, 1, 2, 3] as const;
+const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
  * Ficha de un modelo de la carta: precio cerrado orientativo, versiones, extras y colores habituales
  * en Alemania y qué se revisa antes de comprarlo. Pensada para quien busca «importar <modelo>».
  * El precio es siempre el final; el ahorro frente a España no se promete aquí (ver lib/carta.ts).
+ * Mismo aire que /importacion pero contenido (es una ficha SEO): sin cinta ni 3D; titulares fijos,
+ * filas numeradas y la lista de otros modelos con el hover de la carta.
  */
 export default async function CartaModelPage({ params }: Props) {
   const { locale, make, model } = await params;
@@ -102,7 +107,7 @@ export default async function CartaModelPage({ params }: Props) {
 
       {/* Precio cerrado + llamadas a la acción */}
       <section className="container-x pb-16 md:pb-24">
-        <Reveal y={16} delay={0.45} className="grid gap-10 border-t border-line pt-8 md:grid-cols-12 md:gap-12">
+        <Reveal y={16} delay={0.45} className="grid gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <p className="eyebrow mb-3">{t("price.label")}</p>
             <p className="font-display tnum text-5xl text-accent md:text-6xl">{formatPrice(from, locale)}</p>
@@ -130,10 +135,16 @@ export default async function CartaModelPage({ params }: Props) {
       {/* Versiones */}
       <section className="border-y border-line bg-bg-elev">
         <div className="container-x grid gap-10 py-24 md:grid-cols-12 md:py-32">
-          <Reveal className="md:col-span-4">
-            <p className="eyebrow mb-4">{t("versions.eyebrow")}</p>
-            <h2 className="display text-4xl md:text-5xl">{t("versions.title")}</h2>
-          </Reveal>
+          <div className="md:col-span-4">
+            <div className="md:sticky md:top-28">
+              <Reveal y={12}>
+                <p className="eyebrow mb-4 text-accent">{t("versions.eyebrow")}</p>
+              </Reveal>
+              <SplitReveal as="h2" className="display text-4xl md:text-5xl">
+                {t("versions.title")}
+              </SplitReveal>
+            </div>
+          </div>
           <Reveal delay={0.1} className="md:col-span-8">
             <table className="w-full border-collapse text-left">
               <thead className="max-md:sr-only">
@@ -145,8 +156,10 @@ export default async function CartaModelPage({ params }: Props) {
               </thead>
               <tbody>
                 {m.versions.map((v) => (
-                  <tr key={v.label} className="border-b border-line max-md:grid max-md:gap-1 max-md:py-5">
-                    <th scope="row" className="font-display text-xl font-normal md:py-5 md:pr-6">{v.label}</th>
+                  <tr key={v.label} className="group border-b border-line max-md:grid max-md:gap-1 max-md:py-5">
+                    <th scope="row" className="font-display text-xl font-normal md:py-5 md:pr-6 md:text-2xl">
+                      <span className="inline-block transition-transform duration-500 ease-out lg:group-hover:translate-x-2">{v.label}</span>
+                    </th>
                     <td className="text-sm text-fg-muted md:py-5 md:pr-6">{power(v)}</td>
                     <td className="tnum text-accent md:py-5 md:text-right">{t("versions.from", { price: formatPrice(v.fromEur, locale) })}</td>
                   </tr>
@@ -159,11 +172,13 @@ export default async function CartaModelPage({ params }: Props) {
 
       {/* Extras y colores habituales en Alemania */}
       <section className="container-x grid gap-12 py-24 md:grid-cols-12 md:py-32">
-        <Reveal className="md:col-span-4">
-          <p className="eyebrow mb-4">{t("market.eyebrow")}</p>
-          <h2 className="display text-4xl md:text-5xl">{t("market.title")}</h2>
-          <p className="mt-6 text-sm text-fg-muted">{t("market.text", { n: formatKm(m.sample, locale).replace(/\s*km$/i, ""), name, year: CARTA_YEARS.from })}</p>
-        </Reveal>
+        <div className="md:col-span-4">
+          <Reveal className="md:sticky md:top-28">
+            <p className="eyebrow mb-4">{t("market.eyebrow")}</p>
+            <h2 className="display text-4xl md:text-5xl">{t("market.title")}</h2>
+            <p className="mt-6 text-sm text-fg-muted">{t("market.text", { n: formatKm(m.sample, locale).replace(/\s*km$/i, ""), name, year: CARTA_YEARS.from })}</p>
+          </Reveal>
+        </div>
         <div className="md:col-span-8">
           <Reveal as="ul" stagger={0.06} delay={0.1}>
             {m.extras.map(([extra, pct]) => (
@@ -180,7 +195,13 @@ export default async function CartaModelPage({ params }: Props) {
           </Reveal>
           <Reveal delay={0.15} className="mt-10">
             <p className="eyebrow mb-3">{t("market.colorsTitle")}</p>
-            <p className="font-display text-2xl">{m.colors.map((c) => t(`colors.${c}`)).join(" · ")}</p>
+            <ul className="flex flex-wrap gap-2">
+              {m.colors.map((c) => (
+                <li key={c} className="tag rounded-sm border border-line-strong px-3 py-2">
+                  {t(`colors.${c}`)}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>
@@ -196,16 +217,20 @@ export default async function CartaModelPage({ params }: Props) {
           <Reveal delay={0.1} className="md:col-span-4 md:col-start-9">
             <p className="eyebrow mb-4">{t("included.eyebrow")}</p>
             <h2 className="display text-3xl md:text-4xl">{t("included.title")}</h2>
-            <ul className="mt-8 grid gap-5">
+            <ul className="mt-8">
               {FACTS.map((i) => (
-                <li key={i} className="border-t border-line pt-4">
-                  <p className="font-display text-xl text-accent">{imp(`facts.${i}.value`)}</p>
-                  <p className="mt-1 text-sm text-fg-muted">{imp(`facts.${i}.label`)}</p>
+                <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-line py-4 first:border-line-strong">
+                  <span aria-hidden="true" className="tnum font-display text-sm text-accent">{num(i)}</span>
+                  <div>
+                    <p className="font-display text-xl">{imp(`facts.${i}.value`)}</p>
+                    <p className="mt-1 text-sm text-fg-muted">{imp(`facts.${i}.label`)}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-            <Link href="/importacion" className="mt-8 inline-block text-sm text-accent underline-offset-4 hover:underline">
-              {t("others.all")} →
+            <Link href="/importacion" className="group mt-4 inline-flex items-center gap-2 text-sm text-accent underline-offset-4 hover:underline">
+              {t("others.all")}
+              <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
           </Reveal>
         </div>
@@ -243,19 +268,19 @@ export default async function CartaModelPage({ params }: Props) {
       {/* Otros modelos */}
       <section className="container-x pb-32">
         <Reveal className="mb-8">
-          <p className="eyebrow mb-4">{t("others.eyebrow")}</p>
+          <p className="eyebrow mb-4 text-accent">{t("others.eyebrow")}</p>
           <h2 className="display text-3xl md:text-4xl">{t("others.title")}</h2>
         </Reveal>
-        <Reveal as="ul" stagger={0.05} className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((o) => (
-            <li key={cartaKey(o)} className="border-b border-line">
-              <Link href={cartaPath(o)} className="group flex items-baseline justify-between gap-4 py-4">
-                <span className="font-display text-lg group-hover:text-accent">{cartaName(o)}</span>
-                <span className="tnum text-sm text-fg-muted">{imp("carta.from", { price: formatPrice(cartaFrom(o), locale) })}</span>
-              </Link>
-            </li>
-          ))}
-        </Reveal>
+        <ModelList
+          className="border-t border-line-strong"
+          items={others.map((o) => ({
+            key: cartaKey(o),
+            href: cartaPath(o),
+            make: o.make,
+            model: o.model,
+            price: imp("carta.from", { price: formatPrice(cartaFrom(o), locale) }),
+          }))}
+        />
       </section>
     </>
   );

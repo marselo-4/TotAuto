@@ -87,7 +87,11 @@
           "text": "Lo compramos, lo traemos y lo matriculamos. Pagas el resto cuando lo recoges."
         }
       },
-      "cta": "Pedir mi coche a la carta"
+      "cta": "Pedir mi coche a la carta",
+      "turntable": {
+        "label": "Maqueta 3D de un deportivo girando sobre una plataforma",
+        "hint": "Arrastra para girar"
+      }
     },
     "stats": {
       "years": "años en el motor",
@@ -120,7 +124,15 @@
       "title": "Abrimos puertas. ¿Te apuntas?",
       "text": "El showroom de Tàrrega se estrena con los coches dentro. Mira el lineup y pide tu invitación.",
       "cta": "Apuntarme"
-    }
+    },
+    "marquee": [
+      "Deportivos",
+      "Alta gama",
+      "Importación a la carta",
+      "Precio cerrado",
+      "Tàrrega",
+      "Con cita previa"
+    ]
   },
   "pages": {
     "stock": {
@@ -413,7 +425,15 @@
         "title": "Eléctricos e híbridos enchufables: 0 % de impuesto de matriculación.",
         "text": "En España el impuesto de matriculación depende de las emisiones de CO₂: por debajo de 120 g/km el tipo es del 0 %. Ahí entran los eléctricos y prácticamente todos los híbridos enchufables, y eso se nota, y mucho, en el precio cerrado.",
         "cta": "Pedir un eléctrico o híbrido"
-      }
+      },
+      "marquee": [
+        "A la carta",
+        "Precio cerrado",
+        "Llave en mano",
+        "Matriculado",
+        "Verificado",
+        "Sin sorpresas"
+      ]
     },
     "sell": {
       "eyebrow": "Compramos tu coche",

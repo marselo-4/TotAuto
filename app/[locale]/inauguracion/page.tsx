@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { SplitReveal } from "@/components/ui/split-reveal";
-import { HeroBackdrop, Marquee } from "@/components/inauguracion/motion-bits";
+import { HeroBackdrop, Marquee } from "@/components/ui/motion-bits";
 import { Lineup, type LineupCar } from "@/components/inauguracion/lineup";
 import { LiveBadge, SignupCounter, SignupsProvider } from "@/components/inauguracion/signups";
 import { SignupForm } from "@/components/inauguracion/signup-form";

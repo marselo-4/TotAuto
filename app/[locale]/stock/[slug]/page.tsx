@@ -127,7 +127,7 @@ export default async function VehiclePage({ params }: Props) {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <p className="eyebrow">{v.make}</p>
+            <p className="eyebrow text-accent">{v.make}</p>
             <h1 className="display mt-2 text-4xl md:text-5xl">
               <span className="sr-only">{v.make} </span>
               {v.model}
@@ -182,7 +182,7 @@ export default async function VehiclePage({ params }: Props) {
 
             {onDemand && (
               <div className="mt-10 rounded-card border border-line bg-bg-elev p-6">
-                <p className="eyebrow mb-2">{stock("onDemand")}</p>
+                <p className="eyebrow mb-2 text-accent">{stock("onDemand")}</p>
                 <p className="font-display text-2xl">{t("onDemand.title")}</p>
                 <p className="mt-3 text-sm text-fg-muted">{t("onDemand.text")}</p>
                 <ul className="mt-4 grid gap-2 text-sm">
@@ -199,19 +199,19 @@ export default async function VehiclePage({ params }: Props) {
 
             {description && <p className="mt-10 text-lg leading-relaxed text-fg-muted">{description}</p>}
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 border-t border-line">
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 border-t border-line-strong">
               {specs
                 .filter(([, val]) => val)
                 .map(([label, val]) => (
                   <div key={label} className="border-b border-line py-3">
-                    <dt className="text-xs uppercase tracking-wider text-fg-faint">{label}</dt>
+                    <dt className="tag text-fg-faint">{label}</dt>
                     <dd className="mt-1">{val}</dd>
                   </div>
                 ))}
             </dl>
             {v.service_history && (
               <div className="mt-6">
-                <p className="text-xs uppercase tracking-wider text-fg-faint">{t("specs.history")}</p>
+                <p className="tag text-fg-faint">{t("specs.history")}</p>
                 <p className="mt-1 text-fg-muted">{v.service_history}</p>
               </div>
             )}
@@ -221,7 +221,7 @@ export default async function VehiclePage({ params }: Props) {
         {/* Formulario */}
         <Reveal className="mt-20 grid gap-10 rounded-card border border-line bg-bg-elev p-7 md:grid-cols-2 md:p-12">
           <div>
-            <p className="eyebrow mb-4">{t("askEyebrow")}</p>
+            <p className="eyebrow mb-4 text-accent">{t("askEyebrow")}</p>
             <h2 className="display text-4xl md:text-5xl">{t("askTitle")}</h2>
             <p className="mt-4 max-w-md text-fg-muted">{t("askText")}</p>
           </div>
@@ -229,8 +229,8 @@ export default async function VehiclePage({ params }: Props) {
         </Reveal>
 
         {related.length > 0 && (
-          <section className="mt-24">
-            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <section className="mt-24 border-t border-line-strong pt-12 md:mt-32 md:pt-16">
+            <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-10">
               <h2 className="display text-4xl md:text-5xl">{t("related")}</h2>
               <Link href="/stock" className="whitespace-nowrap text-sm text-fg-muted hover:text-fg">{t("backToStock")} →</Link>
             </Reveal>

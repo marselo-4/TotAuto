@@ -15,6 +15,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: "/contacto", title: t("metaTitle"), description: t("metaDescription") });
 }
 
+const ROW = "group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-6 md:grid-cols-[3.5rem_1fr_auto]";
+const NUM = "tnum font-display text-sm text-accent";
+const VALUE =
+  "mt-1 block font-display text-2xl transition-transform duration-500 ease-out md:text-3xl lg:group-hover:translate-x-3 lg:group-focus-visible:translate-x-3";
+const ARROW = "text-accent transition-transform duration-300 group-hover:translate-x-1";
+
 const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.address.lat},${site.address.lng}`;
 
 export default async function ContactPage({ params }: Props) {
@@ -27,44 +33,55 @@ export default async function ContactPage({ params }: Props) {
       <JsonLd data={[dealerJsonLd(locale, meta("defaultDescription")), breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/contacto" }])]} />
       <PageIntro eyebrow="Tot Auto" title={t("title")} lead={t("lead")} />
 
-      <section className="container-x grid gap-12 pb-32 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
-          <ul className="grid gap-3">
-            <li>
-              <a href={whatsappLink(t("whatsappMessage"))} target="_blank" rel="noopener" className="block rounded-card border border-line bg-bg-elev p-5 transition-colors hover:border-accent">
-                <p className="eyebrow">WhatsApp</p>
-                <p className="mt-2 text-lg">{t("whatsapp")}</p>
+      <section className="container-x grid gap-14 pb-24 md:pb-32 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          {/* Canales como filas numeradas: al pasar el ratón, el dato de la fila se desplaza */}
+          <Reveal as="ul" stagger={0.08}>
+            <li className="border-t border-line-strong">
+              <a href={whatsappLink(t("whatsappMessage"))} target="_blank" rel="noopener" className={ROW}>
+                <span aria-hidden="true" className={NUM}>01</span>
+                <span className="min-w-0">
+                  <span className="eyebrow block">WhatsApp</span>
+                  <span className={VALUE}>{t("whatsapp")}</span>
+                </span>
+                <span aria-hidden="true" className={ARROW}>→</span>
               </a>
             </li>
-            <li>
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="block rounded-card border border-line bg-bg-elev p-5 transition-colors hover:border-accent">
-                <p className="eyebrow">{t("phone")}</p>
-                <p className="mt-2 text-lg">{site.phone}</p>
+            <li className="border-t border-line">
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className={ROW}>
+                <span aria-hidden="true" className={NUM}>02</span>
+                <span className="min-w-0">
+                  <span className="eyebrow block">{t("phone")}</span>
+                  <span className={`${VALUE} tnum`}>{site.phone}</span>
+                </span>
+                <span aria-hidden="true" className={ARROW}>→</span>
               </a>
             </li>
-            <li>
-              <a href={`mailto:${site.email}`} className="block rounded-card border border-line bg-bg-elev p-5 transition-colors hover:border-accent">
-                <p className="eyebrow">Email</p>
-                <p className="mt-2 text-lg">{site.email}</p>
+            <li className="border-t border-line">
+              <a href={`mailto:${site.email}`} className={ROW}>
+                <span aria-hidden="true" className={NUM}>03</span>
+                <span className="min-w-0">
+                  <span className="eyebrow block">Email</span>
+                  <span className={`${VALUE} break-words`}>{site.email}</span>
+                </span>
+                <span aria-hidden="true" className={ARROW}>→</span>
               </a>
             </li>
-            <li>
-              <a href={mapsUrl} target="_blank" rel="noopener" className="block rounded-card border border-line bg-bg-elev p-5 transition-colors hover:border-accent">
-                <p className="eyebrow">{t("address")}</p>
-                <p className="mt-2 text-lg">{site.address.street}</p>
-                <p className="text-sm text-fg-muted">{site.address.postalCode} {site.address.city} ({site.address.region}) · {t("directions")} →</p>
-              </a>
+            <li className="border-y border-line">
+              <div className="grid grid-cols-[2.5rem_1fr] gap-x-4 py-6 md:grid-cols-[3.5rem_1fr]">
+                <span aria-hidden="true" className={NUM}>04</span>
+                <div>
+                  <p className="eyebrow">{t("visits")}</p>
+                  <p className="mt-2 max-w-sm text-fg-muted">{t("visitsText")}</p>
+                </div>
+              </div>
             </li>
-          </ul>
-          <div className="mt-6 border-t border-line pt-5">
-            <p className="eyebrow">{t("visits")}</p>
-            <p className="mt-2 text-fg-muted">{t("visitsText")}</p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         <Reveal delay={0.1} className="lg:col-span-7">
           <div id="cita" className="scroll-mt-28 rounded-card border border-line bg-bg-elev p-7 md:p-10">
-          <p className="eyebrow mb-3">{t("form.eyebrow")}</p>
+          <p className="eyebrow mb-3 text-accent">{t("form.eyebrow")}</p>
           <h2 className="display text-3xl md:text-4xl">{t("form.title")}</h2>
           <p className="mt-3 max-w-md text-sm text-fg-muted">{t("form.text")}</p>
           <div className="mt-6">
@@ -83,6 +100,25 @@ export default async function ContactPage({ params }: Props) {
           </div>
           </div>
         </Reveal>
+      </section>
+
+      {/* Dónde: la dirección en grande, como en la inauguración */}
+      <section className="border-t border-line">
+        <div className="container-x py-24 md:py-32">
+          <Reveal className="flex flex-wrap items-end justify-between gap-8">
+            <div>
+              <p className="eyebrow mb-4 text-accent">{t("address")}</p>
+              <p className="display text-4xl md:text-6xl">
+                {site.address.street}
+                <span className="block text-fg-muted">{site.address.postalCode} {site.address.city} ({site.address.region})</span>
+              </p>
+            </div>
+            <div className="grid gap-3 sm:flex sm:flex-wrap">
+              <a href={mapsUrl} target="_blank" rel="noopener" className="btn btn-primary">{t("directions")}</a>
+              <a href="#cita" className="btn btn-secondary">{t("form.send")}</a>
+            </div>
+          </Reveal>
+        </div>
       </section>
     </>
   );

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { Tilt } from "@/components/ui/tilt";
 import { STOCK_PHOTO, coverOf, formatKm, formatPrice, imageUrl, isOnDemand, type VehicleWithImages } from "@/lib/vehicle-format";
 
 export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: VehicleWithImages; headingLevel?: "h2" | "h3" }) {
@@ -11,7 +12,9 @@ export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: Vehicle
   const title = `${vehicle.make} ${vehicle.model}`;
 
   return (
-    <article className="group relative h-full overflow-hidden rounded-card border border-line bg-bg-elev transition-colors hover:border-line-strong">
+    // Tilt: profundidad con ratón (unos grados y un brillo); en táctil es un contenedor normal.
+    <Tilt max={4} className="h-full rounded-card">
+    <article className="group relative h-full overflow-hidden rounded-card border border-line bg-bg-elev transition-colors duration-300 hover:border-line-strong">
       <Link href={`/stock/${vehicle.slug}`} className="flex h-full flex-col">
         <div className="relative aspect-[4/3] overflow-hidden bg-bg-elev-2">
           {cover ? (
@@ -66,11 +69,15 @@ export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: Vehicle
                 vehicle.vat_deductible && <p className="mt-1 tag text-fg-faint">{t("vatDeductible")}</p>
               )}
             </div>
-            <span className="shrink-0 text-sm text-accent">{t("viewCar")} →</span>
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-sm text-accent">
+              {t("viewCar")}
+              <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1 group-focus-within:translate-x-1">→</span>
+            </span>
           </div>
         </div>
       </Link>
     </article>
+    </Tilt>
   );
 }
 

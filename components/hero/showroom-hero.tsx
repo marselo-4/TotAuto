@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Link } from "@/i18n/navigation";
 import { SplitReveal } from "@/components/ui/split-reveal";
+import { HeroBackdrop } from "@/components/ui/motion-bits";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -109,17 +110,24 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
 
   if (mode === "poster" || mode === "pending") {
     return (
-      <section ref={section} className="relative flex min-h-svh items-end overflow-hidden">
-        <Image
-          src="/img/stock/hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_35%]"
-        />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/20" />
+      <section ref={section} className="relative isolate flex min-h-svh items-end overflow-hidden">
+        {/* La foto se aleja al bajar (parallax ligado al scroll); es el único gesto del hero */}
+        <HeroBackdrop>
+          <Image
+            src="/img/stock/hero.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_35%]"
+          />
+        </HeroBackdrop>
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/65 to-bg/20" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg/70 to-transparent" />
         <HeroIntro copy={copy} makes={makes} />
+        <p aria-hidden className="eyebrow absolute bottom-8 right-[var(--gutter)] hidden lg:block">
+          {copy.scroll} <span className="inline-block animate-nudge text-accent">↓</span>
+        </p>
       </section>
     );
   }
@@ -185,8 +193,8 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
 function HeroIntro({ copy, makes }: { copy: HeroCopy; makes: string[] }) {
   return (
     <div className="container-x relative w-full pb-8 pt-28 md:pb-24 md:pt-40">
-      <p className="eyebrow mb-4 md:mb-6">{copy.eyebrow}</p>
-      <SplitReveal as="h1" className="display max-w-7xl text-[2.25rem] sm:text-[2.75rem] md:text-6xl lg:text-7xl xl:text-[5.5rem]" delay={0.15} masked={false}>
+      <p className="eyebrow mb-4 text-accent md:mb-6">{copy.eyebrow}</p>
+      <SplitReveal as="h1" className="display hyphens-none text-[clamp(2.5rem,7.5vw,7rem)]" delay={0.15} masked={false}>
         {copy.title}
       </SplitReveal>
       <p className="mt-5 max-w-xl text-fg-muted sm:text-lg md:mt-8 md:text-xl [@media(max-height:600px)]:hidden">{copy.lead}</p>

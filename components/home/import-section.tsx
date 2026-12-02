@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/ui/reveal";
 import { SplitReveal } from "@/components/ui/split-reveal";
+import { CarTurntable } from "@/components/three/car-turntable";
 
 export function ImportSection() {
   const t = useTranslations("home.import");
@@ -13,14 +13,12 @@ export function ImportSection() {
     <section className="border-y border-line bg-bg-elev">
       <div className="container-x grid items-center gap-12 py-24 md:grid-cols-2 md:gap-16 md:py-36">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card md:order-2">
-          <Image
-            src="/img/stock/importacion.jpg"
-            alt={t("imageAlt")}
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
+          <CarTurntable
+            poster="/img/stock/importacion.jpg"
+            posterAlt={t("imageAlt")}
+            label={t("turntable.label")}
+            hint={t("turntable.hint")}
           />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg-elev/70 to-transparent" />
         </Reveal>
         <div className="md:order-1">
           <Reveal>

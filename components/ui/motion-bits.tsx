@@ -40,9 +40,10 @@ export function HeroBackdrop({ children }: { children: ReactNode }) {
 
 /**
  * Cinta de palabras en bucle. Decorativa (aria-hidden): acelera y cambia de sentido con el scroll.
- * Con «reducir movimiento» se queda quieta.
+ * Con «reducir movimiento» se queda quieta. `size="sm"` para cintas secundarias (páginas interiores).
+ * Una por página como mucho: es el gesto de la casa, no un separador.
  */
-export function Marquee({ words }: { words: string[] }) {
+export function Marquee({ words, size = "lg", className = "" }: { words: string[]; size?: "lg" | "sm"; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -78,7 +79,7 @@ export function Marquee({ words }: { words: string[] }) {
     <span className="flex shrink-0 items-center">
       {words.map((w, i) => (
         <span key={i} className="flex items-center">
-          <span className={`display px-6 text-5xl md:px-10 md:text-7xl ${i % 2 ? "text-transparent [-webkit-text-stroke:1px_var(--color-line-strong)]" : ""}`}>
+          <span className={`display ${size === "sm" ? "px-5 text-3xl md:px-8 md:text-5xl" : "px-6 text-5xl md:px-10 md:text-7xl"} ${i % 2 ? "text-transparent [-webkit-text-stroke:1px_var(--color-line-strong)]" : ""}`}>
             {w}
           </span>
           <span className="h-2 w-2 rotate-45 bg-accent" />
@@ -88,7 +89,7 @@ export function Marquee({ words }: { words: string[] }) {
   );
 
   return (
-    <div ref={ref} aria-hidden="true" className="overflow-hidden border-y border-line py-6 md:py-8">
+    <div ref={ref} aria-hidden="true" className={`overflow-hidden border-y border-line ${size === "sm" ? "py-4 md:py-6" : "py-6 md:py-8"} ${className}`}>
       <div data-track className="flex w-max whitespace-nowrap will-change-transform">
         {run}
         {run}

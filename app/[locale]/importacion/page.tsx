@@ -6,10 +6,14 @@ import { breadcrumbJsonLd, DEALER_ID, localizedUrl, pageMetadata } from "@/lib/s
 import { JsonLd } from "@/components/seo/json-ld";
 import { site, whatsappLink } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
+import { SplitReveal } from "@/components/ui/split-reveal";
+import { Marquee } from "@/components/ui/motion-bits";
+import { PerspectiveReveal } from "@/components/ui/perspective-reveal";
+import { Tilt } from "@/components/ui/tilt";
+import { ModelList } from "@/components/importacion/model-list";
 import { LeadForm } from "@/components/vehicle/lead-form";
-import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/vehicle-format";
-import { CARTA, cartaFrom, cartaKey, cartaName, cartaPath } from "@/lib/carta";
+import { CARTA, cartaFrom, cartaKey, cartaPath } from "@/lib/carta";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -27,12 +31,15 @@ const TERMS = [0, 1, 2] as const;
 const TIMING = [0, 1, 2] as const;
 const COMPARE = [0, 1, 2, 3, 4, 5] as const;
 const FAQS = [0, 1, 2, 3, 4, 5, 6] as const;
+const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
  * «Coches a la carta»: importación a medida a precio cerrado.
  * Orden pensado para vender: oferta y condiciones arriba (precio cerrado, 20 % de entrada),
  * luego qué elige el cliente, por qué fiarse, cómo funciona, comparación con importar por libre,
  * objeciones (FAQ) y el encargo.
+ * Movimiento con mesura: cinta tras las condiciones, foto en perspectiva, lista de modelos con hover,
+ * «por qué» con titular fijo y tarjeta de eléctricos con inclinación. Tabla, FAQ y formulario, sobrios.
  */
 export default async function ImportPage({ params }: Props) {
   const { locale } = await params;
@@ -90,16 +97,25 @@ export default async function ImportPage({ params }: Props) {
         </Reveal>
       </section>
 
+      {/* Cinta de la casa: la única de la página */}
+      <Marquee size="sm" words={t.raw("marquee") as string[]} />
+
       {/* La carta: lo que elige el cliente */}
-      <section className="border-y border-line bg-bg-elev">
+      <section className="border-b border-line bg-bg-elev">
         <div className="container-x grid gap-12 py-24 md:grid-cols-12 md:items-center md:gap-16 md:py-32">
-          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card md:col-span-6">
-            <Image src="/img/stock/importacion.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </Reveal>
+          <PerspectiveReveal className="md:col-span-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card">
+              <Image src="/img/stock/importacion.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            </div>
+          </PerspectiveReveal>
           <div className="md:col-span-6">
-            <Reveal>
-              <p className="eyebrow mb-4">{t("menu.eyebrow")}</p>
-              <h2 className="display text-4xl md:text-5xl">{t("menu.title")}</h2>
+            <Reveal y={12}>
+              <p className="eyebrow mb-4 text-accent">{t("menu.eyebrow")}</p>
+            </Reveal>
+            <SplitReveal as="h2" className="display text-4xl md:text-5xl">
+              {t("menu.title")}
+            </SplitReveal>
+            <Reveal y={16} delay={0.15}>
               <p className="mt-6 max-w-lg text-fg-muted">{t("menu.text")}</p>
             </Reveal>
             <Reveal as="ul" stagger={0.06} delay={0.1} className="mt-10">
@@ -117,38 +133,57 @@ export default async function ImportPage({ params }: Props) {
 
       {/* Los modelos más pedidos: índice de las fichas por modelo */}
       <section className="container-x pt-24 md:pt-32">
-        <Reveal className="mb-10 max-w-3xl md:mb-14">
-          <p className="eyebrow mb-4">{t("carta.eyebrow")}</p>
-          <h2 className="display text-4xl md:text-6xl">{t("carta.title")}</h2>
-          <p className="mt-6 max-w-2xl text-fg-muted">{t("carta.text")}</p>
-        </Reveal>
-        <Reveal as="ul" stagger={0.03} className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {CARTA.map((m) => (
-            <li key={cartaKey(m)} className="border-b border-line">
-              <Link href={cartaPath(m)} className="group flex items-baseline justify-between gap-4 py-4">
-                <span className="font-display text-lg group-hover:text-accent">{cartaName(m)}</span>
-                <span className="tnum text-sm text-fg-muted">{t("carta.from", { price: formatPrice(cartaFrom(m), locale) })}</span>
-              </Link>
-            </li>
-          ))}
-        </Reveal>
+        <div className="mb-10 max-w-3xl md:mb-14">
+          <Reveal y={12}>
+            <p className="eyebrow mb-4 text-accent">{t("carta.eyebrow")}</p>
+          </Reveal>
+          <SplitReveal as="h2" className="display text-4xl md:text-6xl lg:text-7xl">
+            {t("carta.title")}
+          </SplitReveal>
+          <Reveal y={16} delay={0.15}>
+            <p className="mt-6 max-w-2xl text-fg-muted">{t("carta.text")}</p>
+          </Reveal>
+        </div>
+        <ModelList
+          className="border-t border-line-strong"
+          items={CARTA.map((m) => ({
+            key: cartaKey(m),
+            href: cartaPath(m),
+            make: m.make,
+            model: m.model,
+            price: t("carta.from", { price: formatPrice(cartaFrom(m), locale) }),
+          }))}
+        />
       </section>
 
       {/* Por qué a la carta: los seis puntos fuertes */}
       <section className="container-x py-24 md:py-32">
-        <Reveal className="mb-12 max-w-4xl md:mb-16">
-          <p className="eyebrow mb-4">{t("why.eyebrow")}</p>
-          <h2 className="display text-4xl md:text-6xl">{t("why.title")}</h2>
-        </Reveal>
-        <Reveal as="ul" stagger={0.08} className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY.map((i) => (
-            <li key={i} className="border-t border-line pt-5">
-              <span className="tnum text-sm text-accent">0{i + 1}</span>
-              <p className="mt-3 font-display text-2xl">{t(`why.items.${i}.title`)}</p>
-              <p className="mt-3 text-fg-muted">{t(`why.items.${i}.text`)}</p>
-            </li>
-          ))}
-        </Reveal>
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Titular fijo en escritorio mientras pasan las seis filas */}
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <Reveal y={12}>
+                <p className="eyebrow mb-4">{t("why.eyebrow")}</p>
+              </Reveal>
+              <SplitReveal as="h2" className="display text-4xl md:text-5xl">
+                {t("why.title")}
+              </SplitReveal>
+            </div>
+          </div>
+          <Reveal as="ul" stagger={0.08} className="lg:col-span-7">
+            {WHY.map((i) => (
+              <li key={i} className="group grid grid-cols-[3rem_1fr] gap-x-4 border-t border-line py-7 first:border-line-strong md:grid-cols-[5rem_1fr] md:py-9">
+                <span aria-hidden="true" className="tnum font-display text-sm text-accent">{num(i)}</span>
+                <div>
+                  <p className="font-display text-2xl transition-transform duration-500 ease-out md:text-3xl lg:group-hover:translate-x-2">
+                    {t(`why.items.${i}.title`)}
+                  </p>
+                  <p className="mt-3 max-w-xl text-fg-muted">{t(`why.items.${i}.text`)}</p>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+        </div>
       </section>
 
       {/* Cómo funciona */}
@@ -158,12 +193,17 @@ export default async function ImportPage({ params }: Props) {
             <p className="eyebrow mb-4">{t("how.eyebrow")}</p>
             <h2 className="display text-4xl md:text-6xl">{t("how.title")}</h2>
           </Reveal>
-          <Reveal as="ol" stagger={0.1} className="grid gap-8 md:grid-cols-4">
+          {/* Cifras grandes en contorno: en móvil, número a la izquierda; en escritorio, cuatro columnas */}
+          <Reveal as="ol" stagger={0.1} className="grid lg:grid-cols-4 lg:gap-8">
             {STEPS.map((i) => (
-              <li key={i} className="border-t border-line pt-5">
-                <span className="font-display text-3xl text-accent">0{i + 1}</span>
-                <p className="mt-3 font-medium">{t(`how.steps.${i}.title`)}</p>
-                <p className="mt-2 text-sm text-fg-muted">{t(`how.steps.${i}.text`)}</p>
+              <li key={i} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-line py-7 first:border-line-strong lg:block lg:border-line-strong lg:py-0 lg:pt-6">
+                <span aria-hidden="true" className="display tnum text-5xl text-transparent [-webkit-text-stroke:1px_var(--color-accent)] lg:block lg:text-7xl">
+                  {num(i)}
+                </span>
+                <div>
+                  <p className="font-display text-xl lg:mt-6">{t(`how.steps.${i}.title`)}</p>
+                  <p className="mt-2 text-sm text-fg-muted">{t(`how.steps.${i}.text`)}</p>
+                </div>
               </li>
             ))}
           </Reveal>
@@ -246,17 +286,24 @@ export default async function ImportPage({ params }: Props) {
 
       {/* Oportunidad: eléctricos e híbridos enchufables tributan al 0 % en el impuesto de matriculación */}
       <section className="container-x pt-24 md:pt-32">
-        <Reveal className="grid gap-8 rounded-card border border-accent/40 bg-accent/5 p-7 md:grid-cols-12 md:items-center md:gap-12 md:p-12">
-          <div className="md:col-span-6">
-            <p className="eyebrow mb-4 text-accent">{t("ev.eyebrow")}</p>
-            <h2 className="display text-3xl md:text-5xl">{t("ev.title")}</h2>
-          </div>
-          <div className="md:col-span-6">
-            <p className="text-fg-muted">{t("ev.text")}</p>
-            <a href="#encargo" className="mt-6 btn btn-primary">
-              {t("ev.cta")}
-            </a>
-          </div>
+        {/* Reveal (GSAP) fuera y Tilt (motion) dentro: nunca el mismo nodo */}
+        <Reveal>
+          <Tilt max={3} className="grid gap-8 overflow-hidden rounded-card border border-accent/40 bg-accent/5 p-7 md:grid-cols-12 md:items-center md:gap-12 md:p-12">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-accent/10 to-transparent animate-sheen motion-reduce:hidden"
+            />
+            <div className="relative md:col-span-6">
+              <p className="eyebrow mb-4 text-accent">{t("ev.eyebrow")}</p>
+              <h2 className="display text-3xl md:text-5xl">{t("ev.title")}</h2>
+            </div>
+            <div className="relative md:col-span-6">
+              <p className="text-fg-muted">{t("ev.text")}</p>
+              <a href="#encargo" className="mt-6 btn btn-primary">
+                {t("ev.cta")}
+              </a>
+            </div>
+          </Tilt>
         </Reveal>
       </section>
 
