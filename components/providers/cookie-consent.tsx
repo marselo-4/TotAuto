@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 
 const COOKIE = "ta_consent";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 type Consent = "granted" | "denied" | null;
 
@@ -46,7 +47,7 @@ export function openCookieSettings() {
 }
 
 /**
- * Banner de cookies + Google Analytics 4 con Consent Mode v2:
+ * Banner de cookies + Google Tag Manager (o GA4 directo si no hay GTM) con Consent Mode v2:
  * GA se carga siempre con el consentimiento denegado por defecto (sin cookies, sin identificar)
  * y pasa a "granted" solo si el usuario acepta. La decisión se guarda un año.
  */
@@ -85,15 +86,28 @@ export function CookieConsent() {
 
   return (
     <>
-      {GA_ID && (
-        <>
-          <Script id="ga-consent-default" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
-gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
-          </Script>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        </>
+      {(GTM_ID || GA_ID) && (
+        <Script id="ga-consent-default" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});`}
+        </Script>
+      )}
+      {GTM_ID ? (
+        // Con GTM, GA4 y el resto de etiquetas se gestionan dentro del contenedor (que hereda el consentimiento)
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=document.getElementsByTagName('script')[0],j=document.createElement('script');j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';f.parentNode.insertBefore(j,f);`}
+        </Script>
+      ) : (
+        GA_ID && (
+          <>
+            <Script id="ga-config" strategy="afterInteractive">
+              {`gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          </>
+        )
       )}
 
       {show && (
