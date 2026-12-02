@@ -14,7 +14,7 @@ export function ImportSection() {
       <div className="container-x grid items-center gap-12 py-24 md:grid-cols-2 md:gap-16 md:py-36">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card md:order-2">
           <Image
-            src="/img/showroom-trasera.jpg"
+            src="/img/stock/importacion.jpg"
             alt={t("imageAlt")}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"

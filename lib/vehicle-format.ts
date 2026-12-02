@@ -16,6 +16,9 @@ export const isOnDemand = (v: Pick<Vehicle, "availability">) => v.availability =
 
 const STORAGE_PUBLIC = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/vehicles/`;
 
+/** Foto de stock (Unsplash) para coches sin fotos propias; siempre se muestra como «imagen orientativa». */
+export const STOCK_PHOTO = "/img/stock/coche-generico.jpg";
+
 export function imageUrl(path: string) {
   return STORAGE_PUBLIC + path;
 }

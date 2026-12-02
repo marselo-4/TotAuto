@@ -94,7 +94,7 @@ export default async function ImportPage({ params }: Props) {
       <section className="border-y border-line bg-bg-elev">
         <div className="container-x grid gap-12 py-24 md:grid-cols-12 md:items-center md:gap-16 md:py-32">
           <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card md:col-span-6">
-            <Image src="/img/showroom-trasera.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Image src="/img/stock/importacion.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </Reveal>
           <div className="md:col-span-6">
             <Reveal>

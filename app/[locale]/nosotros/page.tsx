@@ -53,7 +53,7 @@ export default async function AboutPage({ params }: Props) {
             </li>
           </ul>
           <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card">
-            <Image src="/img/showroom-principal.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+            <Image src="/img/stock/nosotros.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_35%]" />
           </div>
         </Reveal>
       </section>

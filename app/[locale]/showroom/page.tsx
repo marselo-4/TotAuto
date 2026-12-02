@@ -6,7 +6,6 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
-import { Showroom3D } from "@/components/showroom/showroom-3d";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -23,42 +22,20 @@ export default async function ShowroomPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("pages.showroom");
-  const spaces = [0, 1, 2] as const;
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/showroom" }])} />
-      <PageIntro eyebrow="Tàrrega · Lleida" title={t("title")} lead={t("lead")} />
+      <PageIntro eyebrow="Showroom · Tàrrega" title={t("title")} lead={t("lead")} />
 
-      {/* Explorador 3D */}
+      {/* Obra: acabando los últimos detalles (sin renders del local hasta que abra) */}
       <section className="container-x pb-24">
-        <Reveal>
-          <Showroom3D />
+        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card sm:aspect-[16/10] md:aspect-[21/9]">
+          <Image src="/img/stock/showroom-obras.jpg" alt={t("imageAlt")} fill priority sizes="100vw" className="object-cover" />
+          <span className="absolute left-4 top-4 rounded-sm bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-ink">
+            {t("badge")}
+          </span>
         </Reveal>
-        <Reveal delay={0.1} className="mt-4 text-sm text-fg-faint">{t("explore.note")}</Reveal>
-      </section>
-
-      {/* Los espacios */}
-      <section className="border-y border-line bg-bg-elev">
-        <div className="container-x py-24 md:py-32">
-          <Reveal className="mb-12 max-w-2xl">
-            <p className="eyebrow mb-4">{t("spaces.eyebrow")}</p>
-            <h2 className="display text-4xl md:text-6xl">{t("spaces.title")}</h2>
-          </Reveal>
-          <Reveal as="ul" stagger={0.12} className="grid gap-5 md:grid-cols-3">
-            {spaces.map((i) => (
-              <li key={i} className="overflow-hidden rounded-card border border-line bg-bg">
-                <div className="relative aspect-[4/3]">
-                  <Image src={["/img/showroom-principal.jpg", "/img/showroom-trasera.jpg", "/img/showroom-fachada.jpg"][i]} alt={t(`spaces.items.${i}.title`)} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                </div>
-                <div className="p-5">
-                  <p className="font-display text-2xl">{t(`spaces.items.${i}.title`)}</p>
-                  <p className="mt-2 text-sm text-fg-muted">{t(`spaces.items.${i}.text`)}</p>
-                </div>
-              </li>
-            ))}
-          </Reveal>
-        </div>
       </section>
 
       {/* Visita y cómo llegar */}
@@ -86,8 +63,14 @@ export default async function ShowroomPage({ params }: Props) {
             <a href={mapsUrl} target="_blank" rel="noopener" className="rounded-sm border border-line-strong px-6 py-3.5 btn-label hover:border-fg">{t("visit.directions")}</a>
           </div>
         </Reveal>
-        <Reveal delay={0.1} className="relative aspect-[4/3] overflow-hidden rounded-card">
-          <Image src="/img/showroom-fachada.jpg" alt={t("visit.imageAlt")} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Reveal delay={0.1} className="flex flex-col justify-center rounded-card border border-line bg-bg-elev p-7 md:p-10">
+          <p className="eyebrow mb-4">{t("meanwhile.eyebrow")}</p>
+          <h2 className="display text-3xl md:text-4xl">{t("meanwhile.title")}</h2>
+          <p className="mt-5 text-fg-muted">{t("meanwhile.text")}</p>
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+            <Link href="/stock" className="rounded-sm bg-accent px-6 py-3.5 text-center btn-label text-accent-ink hover:opacity-90">{t("meanwhile.ctaStock")}</Link>
+            <Link href="/importacion" className="rounded-sm border border-line-strong px-6 py-3.5 text-center btn-label hover:border-fg">{t("meanwhile.ctaImport")}</Link>
+          </div>
         </Reveal>
       </section>
     </>

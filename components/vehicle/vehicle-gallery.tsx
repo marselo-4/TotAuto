@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { STOCK_PHOTO } from "@/lib/vehicle-format";
 
 export type GalleryImage = { src: string; alt: string };
 
@@ -12,6 +13,7 @@ export type GalleryImage = { src: string; alt: string };
  */
 export function VehicleGallery({ images, make }: { images: GalleryImage[]; make: string }) {
   const t = useTranslations("vehicle.gallery");
+  const tStock = useTranslations("stock");
   const track = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
@@ -60,8 +62,12 @@ export function VehicleGallery({ images, make }: { images: GalleryImage[]; make:
   if (images.length === 0) {
     return (
       <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-bg-elev-2">
-        <div className="absolute inset-0 flex items-end p-8">
-          <span className="font-display text-6xl text-fg-faint">{make}</span>
+        <Image src={STOCK_PHOTO} alt="" fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+        <div className="absolute inset-0 flex items-end justify-between gap-4 p-6 md:p-8">
+          <span className="font-display text-5xl text-fg/80 md:text-6xl">{make}</span>
+          <span className="shrink-0 rounded-sm bg-bg/70 px-2 py-0.5 text-[10px] uppercase tracking-wider text-fg-muted backdrop-blur">
+            {tStock("stockPhoto")}
+          </span>
         </div>
       </div>
     );

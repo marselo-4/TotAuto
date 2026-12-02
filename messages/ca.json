@@ -64,7 +64,7 @@
       "eyebrow": "Cotxes a la carta",
       "title": "Tu el tries. Nosaltres el portem.",
       "lead": "Si no és al showroom, el demanes a la carta: tu hi poses model, any, quilòmetres i equipament; nosaltres el portem d'Europa, verificat i matriculat.",
-      "imageAlt": "Sala del darrere del showroom, zona de fotos",
+      "imageAlt": "Esportiu circulant per una autopista europea",
       "points": {
         "0": "Preu tancat",
         "1": "20 % d'entrada",
@@ -94,28 +94,12 @@
     },
     "showroom": {
       "eyebrow": "El showroom",
-      "title": "Un local a la cantonada, dues sales, llum de galeria.",
-      "lead": "Av. Raval del Carme 79, a Tàrrega. Reformat per veure els cotxes com el que són: peces.",
-      "images": {
-        "facade": "Façana del showroom de nit",
-        "main": "Sala principal amb un cotxe exposat",
-        "reception": "Vista de la sala principal des de la recepció"
-      },
-      "facts": {
-        "0": {
-          "value": "300 m²",
-          "label": "en dues plantes"
-        },
-        "1": {
-          "value": "5–6",
-          "label": "cotxes exposats"
-        },
-        "2": {
-          "value": "Cita privada",
-          "label": "sense presses ni esperes"
-        }
-      },
-      "cta": "Visitar el showroom"
+      "badge": "Properament",
+      "title": "Acabant els últims detalls.",
+      "lead": "Estem acabant la reforma del local de l'Av. Raval del Carme 79, a Tàrrega. Mentrestant, l'estoc i la importació segueixen en marxa: escriu-nos i t'ensenyem qualsevol cotxe.",
+      "imageAlt": "Cotxe cobert amb una funda en un local a les fosques",
+      "ctaStock": "Veure l'estoc",
+      "ctaContact": "Parlar amb nosaltres"
     },
     "contact": {
       "eyebrow": "Contacte",
@@ -151,36 +135,16 @@
       "metaDescription": "Cotxes esportius i d'alta gamma en venda a Tàrrega (Lleida): seleccionats un a un, amb historial verificat i preu a la vista. Si no hi és, el portem a la carta."
     },
     "showroom": {
-      "title": "El showroom",
-      "lead": "Av. Raval del Carme 79, Tàrrega. Un local a la cantonada amb dues façanes de vidre, reformat com una galeria: fons neutre, llum sobre cada cotxe i espai per veure'ls sense pressa.",
-      "explore": {
-        "start": "Explorar en 3D",
-        "hint": "Arrossega per mirar al voltant · roda per apropar",
-        "posterAlt": "Sala principal del showroom vista des de la recepció",
-        "note": "Model 3D construït a partir de l'escaneig del local. Els cotxes són siluetes orientatives.",
-        "spots": {
-          "main": "Sala principal",
-          "passage": "El pas",
-          "back": "Sala del darrere"
-        }
-      },
-      "spaces": {
-        "eyebrow": "Els espais",
-        "title": "Dues sales i una oficina amb vistes.",
-        "items": {
-          "0": {
-            "title": "Sala principal",
-            "text": "La que veus des de la plaça: tres o quatre cotxes exposats sota projectors, terra de terratzo polit i taula d'atenció al costat de l'aparador."
-          },
-          "1": {
-            "title": "Sala del darrere",
-            "text": "Rere l'envà, la zona de fotos i els cotxes acabats d'arribar. Fons gris antracita, logo retroil·luminat i llum LED hexagonal."
-          },
-          "2": {
-            "title": "La cantonada",
-            "text": "Façana llarga de vidre a la plaça i accés lateral per entrar i treure cotxes. De nit, el rètol de lletres corpòries."
-          }
-        }
+      "title": "Acabant els últims detalls",
+      "lead": "Estem acabant la reforma del showroom de l'Av. Raval del Carme 79, a Tàrrega. Molt aviat podràs venir a veure els cotxes en persona; mentrestant, seguim venent i important com sempre.",
+      "badge": "Properament",
+      "imageAlt": "Cotxe cobert amb una funda en un local a les fosques",
+      "meanwhile": {
+        "eyebrow": "Mentrestant",
+        "title": "L'estoc i la importació no esperen.",
+        "text": "T'enviem fotos i vídeo de qualsevol cotxe, resolem dubtes per WhatsApp o telèfon i, si el vols veure en persona, quedem amb cita.",
+        "ctaStock": "Veure l'estoc",
+        "ctaImport": "Importació a mida"
       },
       "visit": {
         "eyebrow": "Visita",
@@ -190,12 +154,11 @@
         "phone": "Telèfon",
         "cta": "Demanar cita",
         "directions": "Com arribar-hi",
-        "imageAlt": "Façana del showroom de nit",
         "visits": "Visites",
         "visitsText": "Amb cita prèvia, segons disponibilitat"
       },
       "metaTitle": "Showroom de cotxes esportius a Tàrrega",
-      "metaDescription": "Visita el showroom de Tot Auto a l'Av. Raval del Carme 79, Tàrrega (Lleida): dues sales d'exposició, recorregut en 3D i visita privada amb cita."
+      "metaDescription": "Tot Auto està acabant els últims detalls del seu showroom a l'Av. Raval del Carme 79, Tàrrega (Lleida). Mentrestant, estoc i importació a mida amb cita prèvia."
     },
     "import": {
       "eyebrow": "Cotxes a la carta · Importació a mida",
@@ -206,7 +169,7 @@
       "cta": "Demanar el meu cotxe a la carta",
       "ctaWhatsapp": "Parlar-ne per WhatsApp",
       "whatsappMessage": "Hola, vull demanar un cotxe a la carta. Busco: ",
-      "imageAlt": "Sala del darrere del showroom, zona de fotos",
+      "imageAlt": "Esportiu circulant per una autopista europea",
       "facts": {
         "0": {
           "value": "Preu tancat",
@@ -508,7 +471,7 @@
       "eyebrow": "Des del 1986",
       "title": "Quaranta anys al motor.",
       "lead": "Un nom de confiança a Lleida des del 1986. Més de 250 concessionaris han estat clients.",
-      "imageAlt": "Sala principal del showroom reformat",
+      "imageAlt": "Interior d'un cotxe d'alta gamma",
       "story": {
         "p1": "Tot Auto va néixer a Tàrrega el 1986 com a especialista en equipament i accessoris per a l'automòbil. Durant quatre dècades hem treballat amb els concessionaris i tallers de tota la província: més de 250 empreses del motor han confiat en nosaltres.",
         "p2": "Aquest ofici, el de saber quin cotxe està bé i quin no, és el que avui posem al servei d'un showroom diferent: pocs cotxes, triats un a un, verificats i presentats com el que són.",
@@ -837,7 +800,8 @@
       "km_asc": "Menys quilòmetres"
     },
     "onDemand": "Sota comanda · Alemanya",
-    "onDemandPrice": "Posat a Tàrrega · 4–6 setmanes"
+    "onDemandPrice": "Posat a Tàrrega · 4–6 setmanes",
+    "stockPhoto": "Imatge orientativa"
   },
   "vehicle": {
     "backToStock": "Tornar a l'estoc",

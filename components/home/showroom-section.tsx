@@ -5,43 +5,36 @@ import { Reveal } from "@/components/ui/reveal";
 import { SplitReveal } from "@/components/ui/split-reveal";
 import { site } from "@/lib/site";
 
+/**
+ * Showroom en obras: mientras se acaba la reforma no se enseñan renders del local, solo un aviso
+ * de «acabando los últimos detalles» que devuelve al stock y al contacto. Cuando abra, se recupera
+ * la versión con fotos del local (historial de git).
+ */
 export function ShowroomSection() {
   const t = useTranslations("home.showroom");
-  const facts = [0, 1, 2] as const;
 
   return (
     <section className="container-x py-24 md:py-36">
-      <Reveal className="mb-12 max-w-3xl md:mb-16">
-        <p className="eyebrow mb-4">{t("eyebrow")}</p>
-        <SplitReveal as="h2" className="display text-4xl md:text-6xl">{t("title")}</SplitReveal>
-        <p className="mt-6 max-w-xl text-lg text-fg-muted">{t("lead")}</p>
-      </Reveal>
-
-      <div className="grid gap-5 md:grid-cols-12">
-        <Reveal className="relative aspect-[16/10] overflow-hidden rounded-card md:col-span-8">
-          <Image src="/img/showroom-fachada.jpg" alt={t("images.facade")} fill sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" />
+      <div className="grid overflow-hidden rounded-card border border-line bg-bg-elev md:grid-cols-12">
+        <Reveal className="relative aspect-[16/10] md:col-span-7 md:aspect-auto md:min-h-[28rem]">
+          <Image src="/img/stock/showroom-obras.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
+          <span className="absolute left-4 top-4 rounded-sm bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-ink">
+            {t("badge")}
+          </span>
         </Reveal>
-        <Reveal delay={0.1} className="relative aspect-[16/10] overflow-hidden rounded-card md:col-span-4 md:aspect-auto">
-          <Image src="/img/showroom-principal.jpg" alt={t("images.main")} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-        </Reveal>
-        <Reveal delay={0.1} className="relative aspect-[16/10] overflow-hidden rounded-card md:col-span-4 md:aspect-auto">
-          <Image src="/img/showroom-recepcion.jpg" alt={t("images.reception")} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-        </Reveal>
-        <Reveal as="div" delay={0.15} className="flex flex-col justify-between rounded-card border border-line bg-bg-elev p-7 md:col-span-8 md:p-10">
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {facts.map((i) => (
-              <li key={i} className="border-t border-line pt-4">
-                <p className="font-display text-3xl">{t(`facts.${i}.value`)}</p>
-                <p className="mt-1 text-sm text-fg-muted">{t(`facts.${i}.label`)}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <p className="text-sm text-fg-muted">
-              {site.address.street} · {site.address.postalCode} {site.address.city}
-            </p>
-            <Link href="/showroom" className="rounded-sm border border-line-strong px-5 py-3 btn-label hover:border-fg">
-              {t("cta")}
+        <Reveal delay={0.1} className="flex flex-col justify-center p-7 md:col-span-5 md:p-12">
+          <p className="eyebrow mb-4">{t("eyebrow")}</p>
+          <SplitReveal as="h2" className="display text-4xl lg:text-5xl">{t("title")}</SplitReveal>
+          <p className="mt-6 text-fg-muted md:text-lg">{t("lead")}</p>
+          <p className="mt-6 text-sm text-fg-faint">
+            {site.address.street} · {site.address.postalCode} {site.address.city}
+          </p>
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+            <Link href="/stock" className="rounded-sm bg-accent px-5 py-3 text-center btn-label text-accent-ink hover:opacity-90">
+              {t("ctaStock")}
+            </Link>
+            <Link href="/contacto" className="rounded-sm border border-line-strong px-5 py-3 text-center btn-label hover:border-fg">
+              {t("ctaContact")}
             </Link>
           </div>
         </Reveal>

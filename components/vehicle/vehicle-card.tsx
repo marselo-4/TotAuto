@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { coverOf, formatKm, formatPrice, imageUrl, isOnDemand, type VehicleWithImages } from "@/lib/vehicle-format";
+import { STOCK_PHOTO, coverOf, formatKm, formatPrice, imageUrl, isOnDemand, type VehicleWithImages } from "@/lib/vehicle-format";
 
 export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: VehicleWithImages; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
@@ -23,9 +23,20 @@ export function VehicleCard({ vehicle, headingLevel = "h3" }: { vehicle: Vehicle
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="absolute inset-0 flex items-end p-5">
-              <span className="font-display text-4xl text-fg-faint">{vehicle.make}</span>
-            </div>
+            // Sin fotos propias (p. ej. bajo pedido: nunca se publican las del anuncio de origen):
+            // foto de stock genérica, marcada como orientativa.
+            <>
+              <Image
+                src={STOCK_PHOTO}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <span className="absolute bottom-3 right-3 rounded-sm bg-bg/70 px-2 py-0.5 text-[10px] uppercase tracking-wider text-fg-muted backdrop-blur">
+                {t("stockPhoto")}
+              </span>
+            </>
           )}
           <div className="absolute left-4 top-4 flex gap-2">
             {vehicle.status === "reserved" && <Badge>{t("reserved")}</Badge>}

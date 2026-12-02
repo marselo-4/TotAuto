@@ -64,7 +64,7 @@
       "eyebrow": "Coches a la carta",
       "title": "Tú lo eliges. Nosotros lo traemos.",
       "lead": "Si no está en el showroom, lo pides a la carta: tú pones modelo, año, kilómetros y equipamiento; nosotros lo traemos de Europa, verificado y matriculado.",
-      "imageAlt": "Sala trasera del showroom, zona de fotos",
+      "imageAlt": "Deportivo circulando por una autopista europea",
       "points": {
         "0": "Precio cerrado",
         "1": "20 % de entrada",
@@ -94,28 +94,12 @@
     },
     "showroom": {
       "eyebrow": "El showroom",
-      "title": "Un local en esquina, dos salas, luz de galería.",
-      "lead": "Av. Raval del Carme 79, en Tàrrega. Reformado para ver los coches como lo que son: piezas.",
-      "images": {
-        "facade": "Fachada del showroom de noche",
-        "main": "Sala principal con un coche expuesto",
-        "reception": "Vista de la sala principal desde la recepción"
-      },
-      "facts": {
-        "0": {
-          "value": "300 m²",
-          "label": "en dos plantas"
-        },
-        "1": {
-          "value": "5–6",
-          "label": "coches expuestos"
-        },
-        "2": {
-          "value": "Cita privada",
-          "label": "sin prisas ni esperas"
-        }
-      },
-      "cta": "Visitar el showroom"
+      "badge": "Próximamente",
+      "title": "Acabando los últimos detalles.",
+      "lead": "Estamos terminando la reforma del local de Av. Raval del Carme 79, en Tàrrega. Mientras tanto, el stock y la importación siguen en marcha: escríbenos y te enseñamos cualquier coche.",
+      "imageAlt": "Coche cubierto con una funda en un local a oscuras",
+      "ctaStock": "Ver el stock",
+      "ctaContact": "Hablar con nosotros"
     },
     "contact": {
       "eyebrow": "Contacto",
@@ -151,36 +135,16 @@
       "metaDescription": "Coches deportivos y de alta gama en venta en Tàrrega (Lleida): seleccionados uno a uno, con historial verificado y precio a la vista. Si no está, lo traemos a la carta."
     },
     "showroom": {
-      "title": "El showroom",
-      "lead": "Av. Raval del Carme 79, Tàrrega. Un local en esquina con dos fachadas de vidrio, reformado como una galería: fondo neutro, luz sobre cada coche y espacio para verlos sin prisa.",
-      "explore": {
-        "start": "Explorar en 3D",
-        "hint": "Arrastra para mirar alrededor · rueda para acercar",
-        "posterAlt": "Sala principal del showroom vista desde la recepción",
-        "note": "Modelo 3D construido a partir del escaneo del local. Los coches son siluetas orientativas.",
-        "spots": {
-          "main": "Sala principal",
-          "passage": "El paso",
-          "back": "Sala trasera"
-        }
-      },
-      "spaces": {
-        "eyebrow": "Los espacios",
-        "title": "Dos salas y una oficina con vistas.",
-        "items": {
-          "0": {
-            "title": "Sala principal",
-            "text": "La que ves desde la plaza: tres o cuatro coches expuestos bajo proyectores, suelo de terrazo pulido y mesa de atención junto al escaparate."
-          },
-          "1": {
-            "title": "Sala trasera",
-            "text": "Tras el tabique, la zona de fotos y los coches recién llegados. Fondo gris antracita, logo retroiluminado y luz LED hexagonal."
-          },
-          "2": {
-            "title": "La esquina",
-            "text": "Fachada larga acristalada a la plaza y acceso lateral para entrar y sacar coches. De noche, el rótulo de letras corpóreas."
-          }
-        }
+      "title": "Acabando los últimos detalles",
+      "lead": "Estamos terminando la reforma del showroom de Av. Raval del Carme 79, en Tàrrega. Muy pronto podrás venir a ver los coches en persona; mientras tanto, seguimos vendiendo e importando como siempre.",
+      "badge": "Próximamente",
+      "imageAlt": "Coche cubierto con una funda en un local a oscuras",
+      "meanwhile": {
+        "eyebrow": "Mientras tanto",
+        "title": "El stock y la importación no esperan.",
+        "text": "Te enviamos fotos y vídeo de cualquier coche, resolvemos dudas por WhatsApp o teléfono y, si quieres verlo en persona, quedamos con cita.",
+        "ctaStock": "Ver el stock",
+        "ctaImport": "Importación a medida"
       },
       "visit": {
         "eyebrow": "Visita",
@@ -190,12 +154,11 @@
         "phone": "Teléfono",
         "cta": "Pedir cita",
         "directions": "Cómo llegar",
-        "imageAlt": "Fachada del showroom de noche",
         "visits": "Visitas",
         "visitsText": "Con cita previa, según disponibilidad"
       },
       "metaTitle": "Showroom de coches deportivos en Tàrrega",
-      "metaDescription": "Visita el showroom de Tot Auto en Av. Raval del Carme 79, Tàrrega (Lleida): dos salas de exposición, recorrido en 3D y visita privada con cita."
+      "metaDescription": "Tot Auto está acabando los últimos detalles de su showroom en Av. Raval del Carme 79, Tàrrega (Lleida). Mientras tanto, stock e importación a medida con cita previa."
     },
     "import": {
       "eyebrow": "Coches a la carta · Importación a medida",
@@ -206,7 +169,7 @@
       "cta": "Pedir mi coche a la carta",
       "ctaWhatsapp": "Hablarlo por WhatsApp",
       "whatsappMessage": "Hola, quiero pedir un coche a la carta. Busco: ",
-      "imageAlt": "Sala trasera del showroom, zona de fotos",
+      "imageAlt": "Deportivo circulando por una autopista europea",
       "facts": {
         "0": {
           "value": "Precio cerrado",
@@ -508,7 +471,7 @@
       "eyebrow": "Desde 1986",
       "title": "Cuarenta años en el motor.",
       "lead": "Un nombre de confianza en Lleida desde 1986. Más de 250 concesionarios han sido clientes.",
-      "imageAlt": "Sala principal del showroom reformado",
+      "imageAlt": "Interior de un coche de alta gama",
       "story": {
         "p1": "Tot Auto nació en Tàrrega en 1986 como especialista en equipamiento y accesorios para el automóvil. Durante cuatro décadas hemos trabajado con los concesionarios y talleres de toda la provincia: más de 250 empresas del motor han confiado en nosotros.",
         "p2": "Ese oficio, el de saber qué coche está bien y cuál no, es el que hoy ponemos al servicio de un showroom distinto: pocos coches, elegidos uno a uno, verificados y presentados como lo que son.",
@@ -837,7 +800,8 @@
       "km_asc": "Menos kilómetros"
     },
     "onDemand": "Bajo pedido · Alemania",
-    "onDemandPrice": "Puesto en Tàrrega · 4–6 semanas"
+    "onDemandPrice": "Puesto en Tàrrega · 4–6 semanas",
+    "stockPhoto": "Imagen orientativa"
   },
   "vehicle": {
     "backToStock": "Volver al stock",
