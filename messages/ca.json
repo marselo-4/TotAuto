@@ -2,7 +2,8 @@
   "meta": {
     "siteName": "Tot Auto",
     "defaultTitle": "Tot Auto · Showroom d'esportius i alta gamma a Tàrrega",
-    "defaultDescription": "Pocs cotxes, tots triats. Esportius i alta gamma seleccionats, cotxes a la carta importats a preu tancat i 40 anys d'ofici al motor. Tàrrega, Lleida."
+    "defaultDescription": "Pocs cotxes, tots triats. Esportius i alta gamma seleccionats, cotxes a la carta importats a preu tancat i 40 anys d'ofici al motor. Tàrrega, Lleida.",
+    "entityDescription": "Tot Auto és un showroom de cotxes esportius i d'alta gamma a Tàrrega (Lleida) que ven unitats seleccionades i importa cotxes a la carta des d'Europa a preu tancat. L'empresa va néixer a Tàrrega el 1986 i atén només amb cita prèvia a l'Av. Raval del Carme, 79."
   },
   "nav": {
     "stock": "Estoc",
@@ -184,7 +185,7 @@
     "import": {
       "eyebrow": "Cotxes a la carta · Importació a mida",
       "metaTitle": "Cotxes a la carta: importació a preu tancat",
-      "metaDescription": "Tria model, any, quilòmetres i equipament. El portem de concessionaris oficials d'Europa amb quilòmetres certificats, a preu tancat i amb un 20 % d'entrada. Tàrrega, Lleida.",
+      "metaDescription": "Tria model, any, quilòmetres i equipament. El portem de concessionaris oficials d'Europa amb quilòmetres certificats i a preu tancat.",
       "title": "Tu el tries. Nosaltres el portem.",
       "lead": "Digue'ns quin cotxe vols: model, any, quilòmetres i equipament. El localitzem en concessionaris oficials d'Europa, en revisem l'historial i te'l lliurem a Tàrrega, matriculat i a preu tancat.",
       "cta": "Demanar el meu cotxe a la carta",
@@ -398,8 +399,21 @@
           "6": {
             "q": "Puc veure el cotxe abans de comprar-lo?",
             "a": "Sí. T'enviem fotos i vídeo detallats i, si vols, organitzem la visita a l'origen. I sempre el pots veure al showroom abans de pagar la resta."
+          },
+          "7": {
+            "q": "Quant costa importar un cotxe d'Alemanya?",
+            "a": "Depèn del model. Treballem a preu tancat: una sola xifra final que inclou cotxe, transport, impostos, ITV i matriculació, lliurat a Tàrrega. Com a orientació, els preus tancats de la nostra carta van des de {min} ({minName}) fins a des de {max} ({maxName}), en unitats del {yearFrom} al {yearTo}."
+          },
+          "8": {
+            "q": "Quant triga a arribar el cotxe?",
+            "a": "De quatre a sis setmanes en total: les primeres propostes en 48 hores i de dues a tres setmanes de transport. El termini real te'l diem en tancar l'encàrrec."
+          },
+          "9": {
+            "q": "On és Tot Auto?",
+            "a": "A l'{address}. Atenem només amb cita prèvia i lliurem el cotxe matriculat a Tàrrega."
           }
-        }
+        },
+        "updated": "Preus orientatius a {date}."
       },
       "form": {
         "eyebrow": "El teu encàrrec",
@@ -617,8 +631,8 @@
     "models": {
       "eyebrow": "Cotxes a la carta · {make}",
       "back": "Cotxes a la carta",
-      "metaTitle": "Importar {name} d'Alemanya: preu tancat des de {price}",
-      "metaDescription": "{name} d'importació a preu tancat des de {price}, lliurat i matriculat a Tàrrega (Lleida). Versions, extres habituals i què revisem abans de comprar-lo.",
+      "metaTitle": "Importar {name} d'Alemanya des de {price}",
+      "metaDescription": "{name} d'importació a preu tancat des de {price}, matriculat i lliurat a Tàrrega (Lleida). Versions, extres i què revisem.",
       "title": "{name} d'importació",
       "serviceName": "Importació a la carta: {name}",
       "cta": "Demanar un {name} a la carta",
@@ -764,6 +778,28 @@
           "intro": "SUV gran de Porsche, amb molta oferta alemanya d'E-Hybrid amb etiqueta Zero i de versions molt equipades amb suspensió pneumàtica i ganxo.",
           "check": "Suspensió pneumàtica, historial en Centre Porsche i estat de la bateria en els E-Hybrid. Verifiquem les opcions de fàbrica una a una i donem prioritat a unitats amb garantia Porsche Approved."
         }
+      },
+      "faq": {
+        "eyebrow": "Preguntes",
+        "title": "Sobre el {name}.",
+        "items": [
+          {
+            "q": "Quant costa importar un {name}?",
+            "a": "El preu tancat parteix de {price} i inclou el cotxe, el transport, els impostos, la ITV i la matriculació, lliurat a Tàrrega. Amb menys quilòmetres o més extres el preu puja; el definitiu es tanca per escrit sobre la unitat concreta, abans de reservar."
+          },
+          {
+            "q": "Pot canviar el preu un cop tancat?",
+            "a": "No. El preu que signes és el final i no es desglossa després: el que veus és el que pagues."
+          },
+          {
+            "q": "Què revisem abans de comprar un {name}?",
+            "a": "L'historial complet de la unitat, que no hagi tingut accidents i que els quilòmetres estiguin certificats. Si alguna cosa no quadra, no es compra."
+          },
+          {
+            "q": "Puc veure el {name} abans de pagar-lo?",
+            "a": "Sí. T'enviem fotos i vídeo detallats i, si vols, organitzem la visita a l'origen. I el pots veure al showroom de Tàrrega, amb cita prèvia, abans de pagar la resta."
+          }
+        ]
       }
     },
     "inauguration": {
@@ -932,7 +968,7 @@
     "ctaWhatsapp": "Preguntar per WhatsApp",
     "ctaCall": "Trucar",
     "whatsappMessage": "Hola, m'interessa el {title} ({year}) que teniu al showroom.",
-    "metaDescription": "{title}, {km}, per {price}. Seleccionat i verificat per Tot Auto, showroom d'esportius i alta gamma a Tàrrega (Lleida).",
+    "metaDescription": "{title}, {km}, per {price}. Verificat per Tot Auto, showroom d'esportius a Tàrrega (Lleida).",
     "specs": {
       "year": "Any",
       "km": "Quilòmetres",

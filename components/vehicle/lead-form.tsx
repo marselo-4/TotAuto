@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { whatsappLink } from "@/lib/site";
+import { readAttribution, track } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
@@ -75,14 +76,24 @@ export function LeadForm({
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, type, vehicleId, locale, extra }),
+        body: JSON.stringify({ ...data, type, vehicleId, locale, extra, attribution: readAttribution() }),
       });
       if (!res.ok) {
         // El detalle técnico se queda en el servidor; al usuario solo le decimos qué hacer
         setStatus("error");
         setErrorCode(res.status === 400 ? "invalid" : "server");
+        track("form_error", { form_id: `lead_${type}`, error_type: res.status === 400 ? "invalid" : "server" });
         return;
       }
+      // Conversión: solo cuando el servidor confirma que el lead está guardado. Sin datos personales.
+      const saved = (await res.json().catch(() => null)) as { id?: string } | null;
+      track("generate_lead", {
+        lead_type: type,
+        form_id: `lead_${type}`,
+        lead_id: saved?.id,
+        locale,
+        page_path: window.location.pathname,
+      });
       setStatus("ok");
       form.reset();
     } catch {

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { dealerJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
 import { listMakes } from "@/lib/vehicles";
 import { ShowroomHero, type HeroCopy } from "@/components/hero/showroom-hero";
 import { FeaturedStock } from "@/components/home/featured-stock";
@@ -24,7 +23,7 @@ const CAPTION_LINKS: Record<number, string> = { 1: "/stock", 2: "/importacion" }
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, meta, makes] = await Promise.all([getTranslations("home"), getTranslations("meta"), listMakes()]);
+  const [t, makes] = await Promise.all([getTranslations("home"), listMakes()]);
 
   const copy: HeroCopy = {
     eyebrow: t("eyebrow"),
@@ -45,7 +44,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <JsonLd data={[dealerJsonLd(locale, meta("defaultDescription")), websiteJsonLd(locale)]} />
       <ShowroomHero copy={copy} makes={makes} />
       {/* La única cinta de la home: el gesto de la casa, justo bajo el hero */}
       <Marquee words={t.raw("marquee") as string[]} />

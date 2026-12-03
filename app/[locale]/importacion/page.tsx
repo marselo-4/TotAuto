@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageIntro } from "@/components/ui/page-intro";
-import { breadcrumbJsonLd, DEALER_ID, localizedUrl, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, localizedUrl, pageMetadata, sellerRef } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { site, whatsappLink } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
@@ -13,7 +13,7 @@ import { Tilt } from "@/components/ui/tilt";
 import { ModelList } from "@/components/importacion/model-list";
 import { LeadForm } from "@/components/vehicle/lead-form";
 import { formatPrice } from "@/lib/vehicle-format";
-import { CARTA, cartaFrom, cartaKey, cartaPath } from "@/lib/carta";
+import { CARTA, CARTA_UPDATED, CARTA_YEARS, cartaFrom, cartaKey, cartaName, cartaPath } from "@/lib/carta";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -30,7 +30,7 @@ const STEPS = [0, 1, 2, 3] as const;
 const TERMS = [0, 1, 2] as const;
 const TIMING = [0, 1, 2] as const;
 const COMPARE = [0, 1, 2, 3, 4, 5] as const;
-const FAQS = [0, 1, 2, 3, 4, 5, 6] as const;
+const FAQS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
@@ -46,13 +46,29 @@ export default async function ImportPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("pages.import");
 
+  // Datos vivos para las preguntas de precio y ubicación: salen de la carta y de los datos del negocio
+  const byPrice = [...CARTA].sort((a, b) => cartaFrom(a) - cartaFrom(b));
+  const cheapest = byPrice[0];
+  const dearest = byPrice[byPrice.length - 1];
+  const faqValues = {
+    min: formatPrice(cartaFrom(cheapest), locale),
+    minName: cartaName(cheapest),
+    max: formatPrice(cartaFrom(dearest), locale),
+    maxName: cartaName(dearest),
+    yearFrom: CARTA_YEARS.from,
+    yearTo: CARTA_YEARS.to,
+    address: `${site.address.street}, ${site.address.postalCode} ${site.address.city} (${site.address.region})`,
+  };
+  const faqs = FAQS.map((i) => ({ q: t(`faq.items.${i}.q`), a: t(`faq.items.${i}.a`, faqValues) }));
+  const updated = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(`${CARTA_UPDATED}T12:00:00`));
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map((i) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
-      name: t(`faq.items.${i}.q`),
-      acceptedAnswer: { "@type": "Answer", text: t(`faq.items.${i}.a`) },
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
 
@@ -63,7 +79,7 @@ export default async function ImportPage({ params }: Props) {
     serviceType: t("serviceName"),
     description: t("metaDescription"),
     url: localizedUrl(locale, "/importacion"),
-    provider: { "@id": DEALER_ID },
+    provider: sellerRef,
     areaServed: ["Lleida", "Catalunya", "España"],
   };
 
@@ -315,15 +331,18 @@ export default async function ImportPage({ params }: Props) {
             <h2 className="display text-4xl md:text-5xl">{t("faq.title")}</h2>
           </Reveal>
           <Reveal as="div" stagger={0.08} className="md:col-span-8">
-            {FAQS.map((i) => (
-              <details key={i} className="group border-b border-line py-5">
+            {faqs.map((f) => (
+              <details key={f.q} className="group border-b border-line py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg [&::-webkit-details-marker]:hidden">
-                  {t(`faq.items.${i}.q`)}
+                  {f.q}
                   <span aria-hidden="true" className="text-fg-faint transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-3 max-w-2xl text-fg-muted">{t(`faq.items.${i}.a`)}</p>
+                <p className="mt-3 max-w-2xl text-fg-muted">{f.a}</p>
               </details>
             ))}
+            <p className="mt-6 text-sm text-fg-faint">
+              <time dateTime={CARTA_UPDATED}>{t("faq.updated", { date: updated })}</time>
+            </p>
           </Reveal>
         </div>
       </section>

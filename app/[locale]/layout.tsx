@@ -5,6 +5,9 @@ import { Archivo } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { SITE_URL, dealerJsonLd, websiteJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { AnalyticsEvents } from "@/components/analytics/analytics-events";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -30,7 +33,7 @@ export async function generateMetadata({
   return {
     title: { default: t("defaultTitle"), template: `%s · ${t("siteName")}` },
     description: t("defaultDescription"),
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(SITE_URL),
     openGraph: {
       siteName: t("siteName"),
       type: "website",
@@ -51,11 +54,16 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const a11y = await getTranslations({ locale, namespace: "a11y" });
+  const [a11y, meta] = await Promise.all([
+    getTranslations({ locale, namespace: "a11y" }),
+    getTranslations({ locale, namespace: "meta" }),
+  ]);
 
   return (
     <html lang={locale} className={`${archivo.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-bg text-fg">
+        {/* El negocio y la web, una vez por página: los servicios y ofertas lo referencian por @id */}
+        <JsonLd data={[dealerJsonLd(meta("entityDescription")), websiteJsonLd()]} />
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
@@ -65,6 +73,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           {/* Pronto en el DOM: con teclado o lector se llega al banner antes que al resto de la página */}
           <CookieConsent />
+          <AnalyticsEvents />
           <SmoothScroll>
             <SiteHeader />
             <main id="contenido" className="flex-1">{children}</main>

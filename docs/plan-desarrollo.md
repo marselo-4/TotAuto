@@ -60,7 +60,7 @@ Entorno local comprobado: Node 26.5, npm 11.17, Supabase CLI instalada, Vercel C
 - **WhatsApp**: enlace `wa.me/<número>?text=` con el coche precargado. Falta el número.
 - **Imágenes**: `next/image` sobre las URLs públicas de Supabase Storage; el panel redimensiona en cliente (máx. 2000 px, WebP) antes de subir.
 - **SEO**: metadata por página e idioma, `sitemap.ts`, `robots.ts`, JSON-LD `AutoDealer` en home y `Vehicle`/`Offer` en cada ficha, `hreflang`. Redirecciones 301 de las 95 URLs viejas (`/catalogo/...`, `index.html`) a `/stock` o `/` en `next.config` para no perder lo indexado.
-- **Analytics**: GA4 existente `G-NPE0S5B82H` con banner de cookies (consentimiento previo).
+- **Analytics**: GA4 existente `G-XNEZEZPD5L` (corregido 02/12/2026; antes constaba G-NPE0S5B82H) con banner de cookies (consentimiento previo).
 
 ### Estructura del repo (`/Users/carlos/totauto`)
 

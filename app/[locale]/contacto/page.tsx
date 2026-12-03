@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageIntro } from "@/components/ui/page-intro";
-import { breadcrumbJsonLd, dealerJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { LeadForm } from "@/components/vehicle/lead-form";
@@ -26,11 +26,11 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.addre
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, meta] = await Promise.all([getTranslations("pages.contact"), getTranslations("meta")]);
+  const t = await getTranslations("pages.contact");
 
   return (
     <>
-      <JsonLd data={[dealerJsonLd(locale, meta("defaultDescription")), breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/contacto" }])]} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/contacto" }])} />
       <PageIntro eyebrow="Tot Auto" title={t("title")} lead={t("lead")} />
 
       <section className="container-x grid gap-14 pb-24 md:pb-32 lg:grid-cols-12 lg:gap-16">

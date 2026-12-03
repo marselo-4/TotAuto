@@ -2,7 +2,8 @@
   "meta": {
     "siteName": "Tot Auto",
     "defaultTitle": "Tot Auto · Showroom de deportivos y alta gama en Tàrrega",
-    "defaultDescription": "Pocos coches, todos elegidos. Deportivos y alta gama seleccionados, coches a la carta importados a precio cerrado y 40 años de oficio en el motor. Tàrrega, Lleida."
+    "defaultDescription": "Pocos coches, todos elegidos. Deportivos y alta gama seleccionados, coches a la carta importados a precio cerrado y 40 años de oficio en el motor. Tàrrega, Lleida.",
+    "entityDescription": "Tot Auto es un showroom de coches deportivos y de alta gama en Tàrrega (Lleida) que vende unidades seleccionadas e importa coches a la carta desde Europa a precio cerrado. La empresa nació en Tàrrega en 1986 y atiende solo con cita previa en Av. Raval del Carme, 79."
   },
   "nav": {
     "stock": "Stock",
@@ -184,7 +185,7 @@
     "import": {
       "eyebrow": "Coches a la carta · Importación a medida",
       "metaTitle": "Coches a la carta: importación a precio cerrado",
-      "metaDescription": "Elige modelo, año, kilómetros y equipamiento. Lo traemos de concesionarios oficiales de Europa con kilómetros certificados, a precio cerrado y con un 20 % de entrada. Tàrrega, Lleida.",
+      "metaDescription": "Elige modelo, año, kilómetros y equipamiento. Lo traemos de concesionarios oficiales de Europa con kilómetros certificados y a precio cerrado.",
       "title": "Tú lo eliges. Nosotros lo traemos.",
       "lead": "Dinos qué coche quieres: modelo, año, kilómetros y equipamiento. Lo localizamos en concesionarios oficiales de Europa, revisamos su historial y te lo entregamos en Tàrrega, matriculado y a precio cerrado.",
       "cta": "Pedir mi coche a la carta",
@@ -398,8 +399,21 @@
           "6": {
             "q": "¿Puedo ver el coche antes de comprarlo?",
             "a": "Sí. Te enviamos fotos y vídeo detallados y, si quieres, organizamos la visita en origen. Y siempre puedes verlo en el showroom antes de pagar el resto."
+          },
+          "7": {
+            "q": "¿Cuánto cuesta importar un coche de Alemania?",
+            "a": "Depende del modelo. Trabajamos a precio cerrado: una sola cifra final que incluye coche, transporte, impuestos, ITV y matriculación, entregado en Tàrrega. Como orientación, los precios cerrados de nuestra carta van desde {min} ({minName}) hasta desde {max} ({maxName}), en unidades de {yearFrom} a {yearTo}."
+          },
+          "8": {
+            "q": "¿Cuánto tarda en llegar el coche?",
+            "a": "De cuatro a seis semanas en total: las primeras propuestas en 48 horas y de dos a tres semanas de transporte. El plazo real te lo decimos al cerrar el encargo."
+          },
+          "9": {
+            "q": "¿Dónde está Tot Auto?",
+            "a": "En {address}. Atendemos solo con cita previa y entregamos el coche matriculado en Tàrrega."
           }
-        }
+        },
+        "updated": "Precios orientativos a {date}."
       },
       "form": {
         "eyebrow": "Tu encargo",
@@ -617,8 +631,8 @@
     "models": {
       "eyebrow": "Coches a la carta · {make}",
       "back": "Coches a la carta",
-      "metaTitle": "Importar {name} de Alemania: precio cerrado desde {price}",
-      "metaDescription": "{name} de importación a precio cerrado desde {price}, entregado y matriculado en Tàrrega (Lleida). Versiones, extras habituales y qué revisamos antes de comprarlo.",
+      "metaTitle": "Importar {name} de Alemania desde {price}",
+      "metaDescription": "{name} de importación a precio cerrado desde {price}, matriculado y entregado en Tàrrega (Lleida). Versiones, extras y qué revisamos.",
       "title": "{name} de importación",
       "serviceName": "Importación de {name} a la carta",
       "cta": "Pedir un {name} a la carta",
@@ -764,6 +778,28 @@
           "intro": "SUV grande de Porsche, con mucha oferta alemana de E-Hybrid con etiqueta Cero y de versiones muy equipadas con suspensión neumática y enganche.",
           "check": "Suspensión neumática, historial en Centro Porsche y estado de la batería en los E-Hybrid. Verificamos las opciones de fábrica una a una y damos prioridad a unidades con garantía Porsche Approved."
         }
+      },
+      "faq": {
+        "eyebrow": "Preguntas",
+        "title": "Sobre el {name}.",
+        "items": [
+          {
+            "q": "¿Cuánto cuesta importar un {name}?",
+            "a": "El precio cerrado parte de {price} e incluye el coche, el transporte, los impuestos, la ITV y la matriculación, entregado en Tàrrega. Con menos kilómetros o más extras el precio sube; el definitivo se cierra por escrito sobre la unidad concreta, antes de reservar."
+          },
+          {
+            "q": "¿Puede cambiar el precio una vez cerrado?",
+            "a": "No. El precio que firmas es el final y no se desglosa después: lo que ves es lo que pagas."
+          },
+          {
+            "q": "¿Qué revisáis antes de comprar un {name}?",
+            "a": "El historial completo de la unidad, que no haya tenido accidentes y que los kilómetros estén certificados. Si algo no cuadra, no se compra."
+          },
+          {
+            "q": "¿Puedo ver el {name} antes de pagarlo?",
+            "a": "Sí. Te enviamos fotos y vídeo detallados y, si quieres, organizamos la visita en origen. Y puedes verlo en el showroom de Tàrrega, con cita previa, antes de pagar el resto."
+          }
+        ]
       }
     },
     "inauguration": {
@@ -932,7 +968,7 @@
     "ctaWhatsapp": "Preguntar por WhatsApp",
     "ctaCall": "Llamar",
     "whatsappMessage": "Hola, me interesa el {title} ({year}) que tenéis en el showroom.",
-    "metaDescription": "{title}, {km}, por {price}. Seleccionado y verificado por Tot Auto, showroom de deportivos y alta gama en Tàrrega (Lleida).",
+    "metaDescription": "{title}, {km}, por {price}. Verificado por Tot Auto, showroom de deportivos en Tàrrega (Lleida).",
     "specs": {
       "year": "Año",
       "km": "Kilómetros",

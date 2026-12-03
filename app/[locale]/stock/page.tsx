@@ -40,9 +40,12 @@ export default async function StockPage({ params, searchParams }: Props) {
     listMakes(),
   ]);
 
-  const jsonLd = [
-    breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/stock" }]),
-    {
+  const hasFilters = Boolean(filters.make || filters.fuel || filters.gearbox || filters.priceMax || filters.availability);
+
+  // La lista solo se declara para el listado completo: un filtro sin resultados no debe emitir una lista vacía
+  const jsonLd: object[] = [breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/stock" }])];
+  if (!hasFilters && vehicles.length > 0) {
+    jsonLd.push({
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: t("metaTitle"),
@@ -53,10 +56,8 @@ export default async function StockPage({ params, searchParams }: Props) {
         name: `${vehicleTitle(v)} ${v.year}`,
         url: localizedUrl(locale, `/stock/${v.slug}`),
       })),
-    },
-  ];
-
-  const hasFilters = Boolean(filters.make || filters.fuel || filters.gearbox || filters.priceMax || filters.availability);
+    });
+  }
 
   return (
     <>

@@ -83,19 +83,28 @@ const postalAddress = {
 };
 
 /** El negocio local. Sin horario: las visitas son solo con cita, según disponibilidad. */
-export function dealerJsonLd(locale: string, description: string) {
+export function dealerJsonLd(description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
     "@id": DEALER_ID,
     name: site.name,
     legalName: site.legalEntity,
+    vatID: site.vatId,
     description,
-    url: localizedUrl(locale, "/"),
+    // URL fija: el mismo @id no puede describir dos URLs distintas según el idioma
+    url: SITE_URL,
     logo: `${SITE_URL}/brand/logo.svg`,
     image: `${SITE_URL}/og.jpg`,
     telephone: site.phone,
     email: site.email,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: site.phone,
+      email: site.email,
+      availableLanguage: ["es", "ca"],
+    },
     address: postalAddress,
     geo: { "@type": "GeoCoordinates", latitude: site.address.lat, longitude: site.address.lng },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${site.address.lat},${site.address.lng}`,
@@ -105,14 +114,14 @@ export function dealerJsonLd(locale: string, description: string) {
   };
 }
 
-export function websiteJsonLd(locale: string) {
+export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: site.name,
-    url: localizedUrl(locale, "/"),
-    inLanguage: locale,
+    url: SITE_URL,
+    inLanguage: [...routing.locales],
     publisher: { "@id": DEALER_ID },
   };
 }

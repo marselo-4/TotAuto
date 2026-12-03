@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Link } from "@/i18n/navigation";
 import { joinInauguration, type SignupState } from "./actions";
 import { useSignups } from "./signups";
+import { track } from "@/lib/analytics";
 
 const initial: SignupState = { status: "idle" };
 
@@ -23,7 +24,9 @@ export function SignupForm() {
   const okRef = useRef<HTMLDivElement>(null);
   // Al enviar, el formulario desaparece: el foco va al mensaje de confirmación
   useEffect(() => {
-    if (state.status === "ok") okRef.current?.focus();
+    if (state.status !== "ok") return;
+    okRef.current?.focus();
+    track("sign_up", { method: "inauguracion", page_path: window.location.pathname });
   }, [state.status]);
 
   const field =

@@ -25,7 +25,14 @@ function entry(path: string, extra: Partial<MetadataRoute.Sitemap[number]>): Met
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const out: MetadataRoute.Sitemap = STATIC.flatMap((s) => entry(s.path, { priority: s.priority, changeFrequency: s.changeFrequency }));
+  const out: MetadataRoute.Sitemap = STATIC.flatMap((s) =>
+    entry(s.path, {
+      priority: s.priority,
+      changeFrequency: s.changeFrequency,
+      // La página de importación lista los precios de la carta: cambia cuando cambia la carta
+      ...(s.path === "/importacion" ? { lastModified: CARTA_UPDATED } : {}),
+    }),
+  );
 
   for (const m of CARTA) {
     out.push(...entry(cartaPath(m), { priority: 0.7, changeFrequency: "monthly", lastModified: CARTA_UPDATED }));

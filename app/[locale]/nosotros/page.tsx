@@ -3,7 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageIntro } from "@/components/ui/page-intro";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, DEALER_ID, localizedUrl, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { CountUp } from "@/components/ui/count-up";
@@ -23,19 +23,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, sold] = await Promise.all([getTranslations("pages.about"), listSoldVehicles()]);
+  const [t, meta, sold] = await Promise.all([getTranslations("pages.about"), getTranslations("meta"), listSoldVehicles()]);
   const milestones = [0, 1, 2, 3] as const;
   const values = [0, 1, 2] as const;
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/nosotros" }])} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/nosotros" }]),
+          { "@context": "https://schema.org", "@type": "AboutPage", url: localizedUrl(locale, "/nosotros"), mainEntity: { "@id": DEALER_ID } },
+        ]}
+      />
       <PageIntro eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
 
       {/* Historia */}
       <section className="container-x grid gap-12 pb-20 md:grid-cols-12 md:pb-28 lg:gap-16">
         <Reveal className="md:col-span-7">
-          <p className="text-lg leading-relaxed text-fg-muted md:text-xl">{t("story.p1")}</p>
+          {/* Qué es Tot Auto hoy, en una frase que se pueda citar tal cual */}
+          <p className="text-lg leading-relaxed md:text-xl">{meta("entityDescription")}</p>
+          <p className="mt-6 text-lg leading-relaxed text-fg-muted md:text-xl">{t("story.p1")}</p>
           <p className="mt-6 text-lg leading-relaxed text-fg-muted md:text-xl">{t("story.p2")}</p>
           <p className="mt-6 text-lg leading-relaxed text-fg-muted md:text-xl">{t("story.p3")}</p>
         </Reveal>

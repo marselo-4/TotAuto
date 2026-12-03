@@ -28,6 +28,17 @@ declare global {
   }
 }
 
+/** Al retirar el consentimiento, borra las cookies de Google que se hubieran creado al aceptar. */
+function clearAnalyticsCookies() {
+  const host = window.location.hostname;
+  const domains = ["", host, `.${host.replace(/^www\./, "")}`];
+  for (const pair of document.cookie.split("; ")) {
+    const name = pair.split("=")[0];
+    if (!/^_(ga|gcl)/.test(name)) continue;
+    for (const d of domains) document.cookie = `${name}=; Max-Age=0; Path=/${d ? `; Domain=${d}` : ""}`;
+  }
+}
+
 function gtag(...args: unknown[]) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(args);
@@ -50,7 +61,9 @@ export function openCookieSettings() {
 /**
  * Banner de cookies + Google Tag Manager (o GA4 directo si no hay GTM) con Consent Mode v2:
  * GA se carga siempre con el consentimiento denegado por defecto (sin cookies, sin identificar)
- * y pasa a "granted" solo si el usuario acepta. La decisión se guarda un año.
+ * y pasa a "granted" solo si el usuario acepta. La decisión se guarda un año. Quien ya aceptó
+ * recupera el consentimiento en el mismo script que fija el valor por defecto, antes de cargar GTM,
+ * para que la primera página vista (la que trae la campaña) no salga como denegada.
  */
 export function CookieConsent() {
   const t = useTranslations("cookies");
@@ -69,12 +82,11 @@ export function CookieConsent() {
     setConsent(readConsent());
   }, []);
 
-  useEffect(() => {
-    if (consent === "granted") gtag("consent", "update", { analytics_storage: "granted" });
-  }, [consent]);
-
   function decide(v: "granted" | "denied") {
     writeConsent(v);
+    // La decisión se aplica al momento, también al retirarla: sin esperar a recargar la página
+    gtag("consent", "update", { analytics_storage: v });
+    if (v === "denied") clearAnalyticsCookies();
     setConsent(v);
     const wasRequested = openRequested;
     openRequested = false;
@@ -90,7 +102,8 @@ export function CookieConsent() {
       {(GTM_IDS.length > 0 || GA_ID) && (
         <Script id="ga-consent-default" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});`}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
+if(/(?:^|; )${COOKIE}=granted/.test(document.cookie))gtag('consent','update',{analytics_storage:'granted'});`}
         </Script>
       )}
       {GTM_IDS.length > 0 ? (

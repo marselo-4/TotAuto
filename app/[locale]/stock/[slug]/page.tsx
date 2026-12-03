@@ -21,6 +21,7 @@ import {
 import { site, whatsappLink } from "@/lib/site";
 import { breadcrumbJsonLd, localizedUrl, pageMetadata, sellerRef } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ViewItem } from "@/components/analytics/view-item";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -91,15 +92,19 @@ export default async function VehiclePage({ params }: Props) {
     model: v.model,
     vehicleModelDate: String(v.year),
     mileageFromOdometer: { "@type": "QuantitativeValue", value: v.km, unitCode: "KMT" },
-    fuelType: v.fuel,
-    vehicleTransmission: v.gearbox,
+    fuelType: stock(`fuel.${v.fuel}`),
+    vehicleTransmission: stock(`gearbox.${v.gearbox}`),
+    vehicleEngine: v.power_cv
+      ? { "@type": "EngineSpecification", enginePower: { "@type": "QuantitativeValue", value: v.power_cv, unitText: "CV" } }
+      : undefined,
     color: v.color ?? undefined,
-    image: images.map((i) => i.src),
+    image: images.length ? images.map((i) => i.src) : undefined,
     offers: {
       "@type": "Offer",
       url: pageUrl,
       price: v.price_eur,
       priceCurrency: "EUR",
+      itemCondition: "https://schema.org/UsedCondition",
       availability: v.status !== "available" ? "https://schema.org/SoldOut" : onDemand ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
       seller: sellerRef,
     },
@@ -116,6 +121,10 @@ export default async function VehiclePage({ params }: Props) {
           jsonLd,
         ]}
       />
+      <ViewItem
+        value={v.price_eur}
+        item={{ item_id: v.slug, item_name: title, item_brand: v.make, item_category: onDemand ? "bajo_pedido" : "stock", item_variant: String(v.year) }}
+      />
       <article className="container-x pb-32 pt-28 md:pb-24 md:pt-36">
         <nav aria-label="breadcrumb" className="mb-6 text-sm text-fg-muted">
           <Link href="/stock" className="hover:text-fg">← {t("backToStock")}</Link>
@@ -130,7 +139,7 @@ export default async function VehiclePage({ params }: Props) {
             <p className="eyebrow text-accent">{v.make}</p>
             <h1 className="display mt-2 text-4xl md:text-5xl">
               <span className="sr-only">{v.make} </span>
-              {v.model}
+              {v.model}{" "}
               {v.version && <span className="block text-fg-muted">{v.version}</span>}
             </h1>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-fg-muted">

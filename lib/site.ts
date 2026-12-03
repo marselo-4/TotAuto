@@ -2,6 +2,7 @@
 export const site = {
   name: "Tot Auto",
   legalEntity: "GUIXASGILS SL", // CIF B25697186, domicilio en Av. Raval del Carme 79 (Tàrrega)
+  vatId: "ESB25697186", // el CIF ya es público en el aviso legal
   phone: "+34 746 084 202",
   // Número de WhatsApp del showroom (formato internacional sin "+")
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "34746084202",
@@ -15,7 +16,7 @@ export const site = {
     lat: 41.651,
     lng: 1.143882,
   },
-  gaId: "G-NPE0S5B82H",
+  gaId: "G-XNEZEZPD5L",
 } as const;
 
 export function whatsappLink(message: string) {

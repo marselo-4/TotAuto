@@ -190,7 +190,7 @@ export default async function InauguracionPage({ params }: Props) {
           <div>
             <p className="eyebrow mb-4">{t("place.eyebrow")}</p>
             <h2 className="display text-4xl md:text-6xl">
-              {site.address.street}
+              {site.address.street}{" "}
               <span className="block text-fg-muted">{site.address.postalCode} {site.address.city}</span>
             </h2>
           </div>

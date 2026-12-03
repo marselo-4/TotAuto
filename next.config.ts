@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
     ],
   },
+  async headers() {
+    // Material interno de marca (propuestas de logo, PDFs): accesible por enlace, pero fuera de los buscadores
+    return [
+      { source: "/brand/propuestas/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/brand/portamatriculas/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
   async redirects() {
     // URLs de la web antigua (sitemap 2024) → rutas nuevas, para no perder lo indexado
     return [

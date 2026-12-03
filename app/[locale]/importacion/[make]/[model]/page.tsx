@@ -8,7 +8,8 @@ import { SplitReveal } from "@/components/ui/split-reveal";
 import { ModelList } from "@/components/importacion/model-list";
 import { JsonLd } from "@/components/seo/json-ld";
 import { LeadForm } from "@/components/vehicle/lead-form";
-import { breadcrumbJsonLd, DEALER_ID, localizedUrl, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, localizedUrl, pageMetadata, sellerRef } from "@/lib/seo";
+import { ViewItem } from "@/components/analytics/view-item";
 import { site, whatsappLink } from "@/lib/site";
 import { formatKm, formatPrice } from "@/lib/vehicle-format";
 import {
@@ -43,10 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: cartaPath(m),
     title: t("metaTitle", values),
     description: t("metaDescription", values),
+    // Sin el sufijo «· Tot Auto»: el precio va al final y no debe cortarse en el resultado
+    absoluteTitle: true,
   });
 }
 
 const FACTS = [0, 1, 2, 3] as const;
+const FAQ_ITEMS = [0, 1, 2, 3] as const;
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
@@ -82,14 +86,43 @@ export default async function CartaModelPage({ params }: Props) {
     serviceType: imp("serviceName"),
     description: t(`items.${key}.intro`),
     url: localizedUrl(locale, path),
-    provider: { "@id": DEALER_ID },
+    provider: sellerRef,
     areaServed: ["Lleida", "Catalunya", "España"],
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "EUR",
       lowPrice: from,
       offerCount: m.versions.length,
+      availability: "https://schema.org/PreOrder",
+      seller: sellerRef,
     },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: t("serviceName", { name }),
+      itemListElement: m.versions.map((v) => ({
+        "@type": "Offer",
+        name: `${name} ${v.label}`,
+        priceCurrency: "EUR",
+        price: v.fromEur,
+        availability: "https://schema.org/PreOrder",
+        seller: sellerRef,
+      })),
+    },
+  };
+
+  const faqValues = { name, price: formatPrice(from, locale) };
+  const faqItems = FAQ_ITEMS.map((i) => ({
+    q: t(`faq.items.${i}.q`, faqValues),
+    a: t(`faq.items.${i}.a`, faqValues),
+  }));
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 
   return (
@@ -101,8 +134,11 @@ export default async function CartaModelPage({ params }: Props) {
             { name: t("title", { name }), path },
           ]),
           serviceJsonLd,
+          faqJsonLd,
+          { "@context": "https://schema.org", "@type": "WebPage", url: localizedUrl(locale, path), name: t("title", { name }), dateModified: CARTA_UPDATED },
         ]}
       />
+      <ViewItem value={from} item={{ item_id: `carta_${key}`, item_name: name, item_brand: m.make, item_category: "carta" }} />
       <PageIntro eyebrow={t("eyebrow", { make: m.make })} title={t("title", { name })} lead={t(`items.${key}.intro`)} />
 
       {/* Precio cerrado + llamadas a la acción */}
@@ -119,7 +155,9 @@ export default async function CartaModelPage({ params }: Props) {
                 yearTo: CARTA_YEARS.to,
               })}
             </p>
-            <p className="mt-3 max-w-xl text-sm text-fg-faint">{t("price.disclaimer", { date: updated })}</p>
+            <p className="mt-3 max-w-xl text-sm text-fg-faint">
+              <time dateTime={CARTA_UPDATED}>{t("price.disclaimer", { date: updated })}</time>
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#encargo" className="btn btn-primary">
                 {t("cta", { name })}
@@ -262,6 +300,24 @@ export default async function CartaModelPage({ params }: Props) {
               </a>
             </p>
           </div>
+        </Reveal>
+      </section>
+
+      {/* Preguntas frecuentes del modelo (visibles y en FAQPage) */}
+      <section className="container-x grid gap-10 pb-24 md:grid-cols-12 md:gap-12 md:pb-32">
+        <Reveal className="md:col-span-4">
+          <p className="eyebrow mb-4 text-accent">{t("faq.eyebrow")}</p>
+          <h2 className="display text-3xl md:text-4xl">{t("faq.title", { name })}</h2>
+        </Reveal>
+        <Reveal delay={0.1} className="md:col-span-8">
+          <dl>
+            {faqItems.map((f) => (
+              <div key={f.q} className="border-t border-line py-6 first:border-line-strong">
+                <dt className="font-display text-xl md:text-2xl">{f.q}</dt>
+                <dd className="mt-3 max-w-2xl text-fg-muted">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </section>
 

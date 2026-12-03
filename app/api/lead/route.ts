@@ -4,6 +4,20 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
 import { site } from "@/lib/site";
 
+// Procedencia de la visita (campaña, anuncio, página de entrada). Sin datos personales.
+const ATTRIBUTION_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "gclid",
+  "gbraid",
+  "wbraid",
+  "landing_path",
+  "referrer",
+] as const;
+
 const LeadSchema = z.object({
   type: z.enum(["vehicle", "import", "sell", "contact"]),
   vehicleId: z.string().uuid().optional(),
@@ -14,6 +28,10 @@ const LeadSchema = z.object({
   consent: z.union([z.literal("on"), z.literal("true"), z.boolean()]),
   locale: z.enum(["es", "ca"]).default("es"),
   extra: z.record(z.string(), z.unknown()).optional(),
+  attribution: z
+    .object(Object.fromEntries(ATTRIBUTION_KEYS.map((k) => [k, z.string().trim().max(300)])))
+    .partial()
+    .optional(),
 });
 
 const TYPE_LABEL: Record<z.infer<typeof LeadSchema>["type"], string> = {
@@ -29,6 +47,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Datos no válidos" }, { status: 400 });
   }
   const lead = parsed.data;
+  // La procedencia se guarda junto al resto de datos extra del lead, con prefijo para distinguirla
+  const origin = Object.fromEntries(
+    Object.entries(lead.attribution ?? {})
+      .filter(([, v]) => typeof v === "string" && v)
+      .map(([k, v]) => [`origen_${k}`, v]),
+  );
+  const extra = { ...(lead.extra ?? {}), ...origin };
 
   if (!process.env.SUPABASE_SECRET_KEY) {
     return NextResponse.json({ error: "Falta SUPABASE_SECRET_KEY en el servidor" }, { status: 500 });
@@ -51,7 +76,7 @@ export async function POST(req: Request) {
       email: lead.email || null,
       message: lead.message || null,
       locale: lead.locale,
-      extra: (lead.extra ?? {}) as Json,
+      extra: extra as Json,
     })
     .select("id")
     .single();
@@ -73,7 +98,7 @@ export async function POST(req: Request) {
         `Teléfono: ${lead.phone}`,
         lead.email ? `Email: ${lead.email}` : null,
         `Idioma: ${lead.locale}`,
-        ...Object.entries(lead.extra ?? {}).map(([k, v]) => `${k}: ${String(v)}`),
+        ...Object.entries(extra).map(([k, v]) => `${k}: ${String(v)}`),
         "",
         lead.message || "(sin mensaje)",
       ].filter((l): l is string => l !== null);

@@ -18,7 +18,7 @@ export async function legalMetadata(locale: string, key: LegalKey): Promise<Meta
   const doc = getLegalDoc(locale, key);
   const text = doc.intro ?? doc.title;
   const intro = text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
-  return pageMetadata({ locale, path: LEGAL_PATH[key], title: doc.title, description: intro, robots: { index: true, follow: false } });
+  return pageMetadata({ locale, path: LEGAL_PATH[key], title: doc.title, description: intro });
 }
 
 export async function LegalPage({ locale, docKey }: { locale: string; docKey: LegalKey }) {
