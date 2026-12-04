@@ -206,7 +206,7 @@ export default async function VehiclePage({ params }: Props) {
               </div>
             )}
 
-            {description && <p className="mt-10 text-lg leading-relaxed text-fg-muted">{description}</p>}
+            {description && <p className="mt-10 whitespace-pre-line break-words text-lg leading-relaxed text-fg-muted">{description}</p>}
 
             <dl className="mt-10 grid grid-cols-2 gap-x-6 border-t border-line-strong">
               {specs
