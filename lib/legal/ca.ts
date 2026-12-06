@@ -1,6 +1,6 @@
 import { RESPONSIBLE as R, type LegalDoc } from "./types";
 
-const UPDATED = "22 d'octubre de 2026";
+const UPDATED = "6 de desembre de 2026";
 
 export const avisoLegal: LegalDoc = {
   title: "Avís legal",
@@ -58,7 +58,7 @@ export const privacidad: LegalDoc = {
         `Avisar-te de la data d'inauguració del showroom i enviar-te la invitació si t'apuntes a la llista (nom, email i, si el dones, telèfon) — base: el teu consentiment (art. 6.1.a RGPD), que pots retirar quan vulguis escrivint a info@totauto.net.`,
         `Gestionar la relació comercial i, si escau, el contracte de compravenda — base: execució del contracte (art. 6.1.b) i obligacions legals (art. 6.1.c).`,
         `Mantenir el contacte comercial sobre vehicles o serveis similars als que et van interessar — base: interès legítim (art. 6.1.f); t'hi pots oposar en qualsevol moment.`,
-        `Analítica d'ús del web mitjançant galetes, només si les acceptes — base: el teu consentiment (art. 6.1.a).`,
+        `Analítica d'ús del web i mesura de la nostra publicitat a Google mitjançant galetes, només si les acceptes — base: el teu consentiment (art. 6.1.a).`,
       ],
     },
     {
@@ -92,14 +92,17 @@ export const cookies: LegalDoc = {
       ],
     },
     {
-      heading: "Galetes d'analítica (només amb el teu consentiment)",
-      paragraphs: [`Fem servir Google Analytics 4 (Google Ireland Ltd.) per saber quines pàgines es visiten i com millorar el web. Mentre no acceptis, Google Analytics funciona en mode sense galetes i no t'identifica.`],
-      list: [`_ga, _ga_* — distingeixen usuaris i sessions. Durada: fins a 2 anys.`],
+      heading: "Galetes d'analítica i de publicitat (només amb el teu consentiment)",
+      paragraphs: [`Fem servir Google Analytics 4 (Google Ireland Ltd.) per saber quines pàgines es visiten i com millorar el web. Si arribes des d'un anunci nostre a Google, Google Ads mesura si la visita acaba en una consulta i pot fer servir aquestes dades per personalitzar la seva publicitat. Mentre no acceptis, les eines de Google funcionen en mode sense galetes i no t'identifiquen.`],
+      list: [
+        `_ga, _ga_* — distingeixen usuaris i sessions. Durada: fins a 2 anys.`,
+        `_gcl_* — recorden que vas arribar des d'un anunci de Google per mesurar-ne el resultat. Durada: fins a 90 dies.`,
+      ],
     },
     {
       heading: "Com gestionar les galetes",
       paragraphs: [
-        `En entrar per primera vegada pots acceptar o rebutjar les galetes d'analítica. Pots canviar la decisió en qualsevol moment des de l'enllaç «Galetes» del peu de pàgina.`,
+        `En entrar per primera vegada pots acceptar o rebutjar les galetes d'analítica i de publicitat. Pots canviar la decisió en qualsevol moment des de l'enllaç «Galetes» del peu de pàgina.`,
         `També pots esborrar o bloquejar les galetes des de la configuració del navegador; si bloqueges les necessàries, algunes funcions poden deixar de funcionar.`,
       ],
     },

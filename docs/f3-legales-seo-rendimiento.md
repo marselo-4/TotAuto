@@ -9,7 +9,7 @@ _22/10/2026._
 
 ## Cookies
 - `components/providers/cookie-consent.tsx`: banner con Aceptar / Rechazar, decisión guardada un año en la cookie `ta_consent`. Enlace «Cookies» en el pie para reabrirlo.
-- Google Analytics 4 (`NEXT_PUBLIC_GA_ID`) se carga con **Consent Mode v2** en `denied` por defecto (modo sin cookies) y pasa a `granted` solo al aceptar. Verificado: `dataLayer` recibe `consent default` y `consent update`.
+- Google Analytics 4 (`NEXT_PUBLIC_GA_ID`) se carga con **Consent Mode v2** en `denied` por defecto (modo sin cookies) y las cuatro señales (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`) pasan a `granted` solo al aceptar; las órdenes de `gtag` se empujan como `arguments` (un array normal lo ignora Google). Verificado: `dataLayer` recibe `consent default` y `consent update`.
 
 ## SEO
 - `app/sitemap.ts`: rutas estáticas en ES y CA con `hreflang`, más las fichas publicadas desde Supabase. `app/robots.ts`: bloquea `/admin` y `/api`.

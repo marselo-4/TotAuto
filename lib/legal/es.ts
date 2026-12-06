@@ -1,6 +1,6 @@
 import { RESPONSIBLE as R, type LegalDoc } from "./types";
 
-const UPDATED = "22 de octubre de 2026";
+const UPDATED = "6 de diciembre de 2026";
 
 export const avisoLegal: LegalDoc = {
   title: "Aviso legal",
@@ -67,7 +67,7 @@ export const privacidad: LegalDoc = {
         `Avisarte de la fecha de inauguración del showroom y enviarte la invitación si te apuntas a la lista (nombre, email y, si lo das, teléfono) — base: tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras escribiendo a info@totauto.net.`,
         `Gestionar la relación comercial y, en su caso, el contrato de compraventa — base: ejecución del contrato (art. 6.1.b) y obligaciones legales (art. 6.1.c).`,
         `Mantener el contacto comercial sobre vehículos o servicios similares a los que te interesaron — base: interés legítimo (art. 6.1.f); puedes oponerte en cualquier momento.`,
-        `Analítica de uso de la web mediante cookies, solo si las aceptas — base: tu consentimiento (art. 6.1.a).`,
+        `Analítica de uso de la web y medición de nuestra publicidad en Google mediante cookies, solo si las aceptas — base: tu consentimiento (art. 6.1.a).`,
       ],
     },
     {
@@ -104,14 +104,17 @@ export const cookies: LegalDoc = {
       ],
     },
     {
-      heading: "Cookies de analítica (solo con tu consentimiento)",
-      paragraphs: [`Usamos Google Analytics 4 (Google Ireland Ltd.) para saber qué páginas se visitan y cómo mejorar la web. Mientras no aceptes, Google Analytics funciona en modo sin cookies y no te identifica.`],
-      list: [`_ga, _ga_* — distinguen usuarios y sesiones. Duración: hasta 2 años.`],
+      heading: "Cookies de analítica y de publicidad (solo con tu consentimiento)",
+      paragraphs: [`Usamos Google Analytics 4 (Google Ireland Ltd.) para saber qué páginas se visitan y cómo mejorar la web. Si llegas desde un anuncio nuestro en Google, Google Ads mide si la visita acaba en una consulta y puede usar esos datos para personalizar su publicidad. Mientras no aceptes, las herramientas de Google funcionan en modo sin cookies y no te identifican.`],
+      list: [
+        `_ga, _ga_* — distinguen usuarios y sesiones. Duración: hasta 2 años.`,
+        `_gcl_* — recuerdan que llegaste desde un anuncio de Google para medir su resultado. Duración: hasta 90 días.`,
+      ],
     },
     {
       heading: "Cómo gestionar las cookies",
       paragraphs: [
-        `Al entrar por primera vez puedes aceptar o rechazar las cookies de analítica. Puedes cambiar tu decisión en cualquier momento desde el enlace «Cookies» del pie de página.`,
+        `Al entrar por primera vez puedes aceptar o rechazar las cookies de analítica y de publicidad. Puedes cambiar tu decisión en cualquier momento desde el enlace «Cookies» del pie de página.`,
         `También puedes borrar o bloquear las cookies desde la configuración de tu navegador; si bloqueas las necesarias, algunas funciones pueden dejar de funcionar.`,
       ],
     },

@@ -1043,7 +1043,7 @@
   },
   "cookies": {
     "title": "Cookies",
-    "text": "Usamos cookies de analítica (Google Analytics) para mejorar la web. Solo se activan si las aceptas.",
+    "text": "Usamos cookies de analítica y de medición publicitaria (Google) para mejorar la web y saber qué anuncios funcionan. Solo se activan si las aceptas.",
     "accept": "Aceptar",
     "reject": "Rechazar",
     "more": "Política de cookies",

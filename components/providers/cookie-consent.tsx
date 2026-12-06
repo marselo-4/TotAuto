@@ -39,9 +39,18 @@ function clearAnalyticsCookies() {
   }
 }
 
-function gtag(...args: unknown[]) {
+// Las cuatro señales de Consent Mode v2 van juntas: el banner pide un único consentimiento
+// (analítica + medición publicitaria de Google) y Google solo cuenta como aceptado el que las concede todas.
+const SIGNALS = ["analytics_storage", "ad_storage", "ad_user_data", "ad_personalization"] as const;
+const consentState = (v: "granted" | "denied") => Object.fromEntries(SIGNALS.map((s) => [s, v]));
+
+// Google solo interpreta como orden de gtag el objeto `arguments`; un array normal lo ignora
+// (el consentimiento no se actualizaría hasta recargar la página).
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function gtag(..._args: unknown[]) {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(args);
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
 }
 
 // Estado compartido para que el enlace "Cookies" del pie pueda reabrir el banner.
@@ -60,8 +69,8 @@ export function openCookieSettings() {
 
 /**
  * Banner de cookies + Google Tag Manager (o GA4 directo si no hay GTM) con Consent Mode v2:
- * GA se carga siempre con el consentimiento denegado por defecto (sin cookies, sin identificar)
- * y pasa a "granted" solo si el usuario acepta. La decisión se guarda un año. Quien ya aceptó
+ * Google se carga siempre con el consentimiento denegado por defecto (sin cookies, sin identificar)
+ * y las cuatro señales (analítica y publicidad) pasan a "granted" solo si el usuario acepta. La decisión se guarda un año. Quien ya aceptó
  * recupera el consentimiento en el mismo script que fija el valor por defecto, antes de cargar GTM,
  * para que la primera página vista (la que trae la campaña) no salga como denegada.
  */
@@ -85,7 +94,7 @@ export function CookieConsent() {
   function decide(v: "granted" | "denied") {
     writeConsent(v);
     // La decisión se aplica al momento, también al retirarla: sin esperar a recargar la página
-    gtag("consent", "update", { analytics_storage: v });
+    gtag("consent", "update", consentState(v));
     if (v === "denied") clearAnalyticsCookies();
     setConsent(v);
     const wasRequested = openRequested;
@@ -103,7 +112,7 @@ export function CookieConsent() {
         <Script id="ga-consent-default" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
-if(/(?:^|; )${COOKIE}=granted/.test(document.cookie))gtag('consent','update',{analytics_storage:'granted'});`}
+if(/(?:^|; )${COOKIE}=granted/.test(document.cookie))gtag('consent','update',${JSON.stringify(consentState("granted"))});`}
         </Script>
       )}
       {GTM_IDS.length > 0 ? (

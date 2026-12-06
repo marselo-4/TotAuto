@@ -1043,7 +1043,7 @@
   },
   "cookies": {
     "title": "Galetes",
-    "text": "Fem servir galetes d'analítica (Google Analytics) per millorar el web. Només s'activen si les acceptes.",
+    "text": "Fem servir galetes d'analítica i de mesura publicitària (Google) per millorar el web i saber quins anuncis funcionen. Només s'activen si les acceptes.",
     "accept": "Acceptar",
     "reject": "Rebutjar",
     "more": "Política de galetes",
