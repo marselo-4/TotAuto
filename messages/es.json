@@ -948,7 +948,7 @@
       "availability": "Disponibilidad",
       "anyAvailability": "Todos",
       "inStock": "En stock (Tàrrega)",
-      "onDemand": "Bajo pedido"
+      "onDemand": "Disponibles a la carta"
     },
     "sort": {
       "featured": "Destacados",
@@ -957,7 +957,7 @@
       "year_desc": "Más nuevos",
       "km_asc": "Menos kilómetros"
     },
-    "onDemand": "Bajo pedido · Alemania",
+    "onDemand": "Disponible a la carta",
     "onDemandPrice": "Puesto en Tàrrega · 4–6 semanas",
     "stockPhoto": "Imagen orientativa",
     "emptyFilteredTitle": "Ningún coche con estos filtros.",
@@ -1003,9 +1003,9 @@
     },
     "importHint": "¿Otra versión, color o kilometraje?",
     "importHintCta": "Te lo traemos a la carta",
-    "whatsappMessageOnDemand": "Hola, me interesa encargar el {title} ({year}) que tenéis bajo pedido.",
+    "whatsappMessageOnDemand": "Hola, me interesa encargar el {title} ({year}) que tenéis disponible a la carta.",
     "onDemand": {
-      "badge": "Bajo pedido",
+      "badge": "Disponible a la carta",
       "price": "Precio final puesto en Tàrrega, matriculado y con la documentación al día.",
       "title": "Listo para traer de Alemania.",
       "text": "Esta unidad está localizada en Alemania y la hemos verificado. Si la encargas, la compramos, la traemos y la matriculamos a tu nombre.",
@@ -1017,8 +1017,8 @@
       "note": "Disponibilidad sujeta a confirmación: la unidad puede venderse en origen antes del encargo."
     },
     "metaTitle": "{title} en venta",
-    "metaTitleOnDemand": "{title} de importación, bajo pedido",
-    "metaDescriptionOnDemand": "{title}, {km}, por {price} puesto en Tàrrega y matriculado. Unidad verificada en origen que Tot Auto importa bajo pedido en 4 a 6 semanas.",
+    "metaTitleOnDemand": "{title} de importación, disponible a la carta",
+    "metaDescriptionOnDemand": "{title}, {km}, por {price} puesto en Tàrrega y matriculado. Unidad verificada en origen y disponible a la carta: Tot Auto la importa en 4 a 6 semanas.",
     "askSubmit": "Preguntar por este coche",
     "ctaVisit": "Pedir cita para verlo"
   },

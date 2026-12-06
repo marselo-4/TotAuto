@@ -1,4 +1,4 @@
-# Coches "bajo pedido" desde ImportRadar
+# Coches «disponibles a la carta» desde ImportRadar
 
 _Añadido el 23/10/2026. Las oportunidades que Carlos tiene **en seguimiento** en ImportRadar (su SaaS,
 repo `buscador-de-oportunidades`) se publican en la web como stock listo para traer de Alemania, con el
@@ -27,7 +27,7 @@ precio de mercado español puesto en Tàrrega._
 
 ## En la web
 
-- Tarjeta: etiqueta «Bajo pedido · Alemania» y «Puesto en Tàrrega · 4–6 semanas» bajo el precio.
+- Tarjeta: etiqueta «Disponible a la carta» (hasta el 04/12/2026, «Bajo pedido · Alemania») y «Puesto en Tàrrega · 4–6 semanas» bajo el precio.
 - Ficha: etiqueta junto al precio, bloque «Listo para traer de Alemania» con lo que incluye y aviso de
   disponibilidad; WhatsApp con mensaje de encargo; JSON-LD con `availability: PreOrder`.
 - Stock: filtro «Disponibilidad» (`?disponibilidad=showroom|pedido`); por defecto los del showroom van antes.

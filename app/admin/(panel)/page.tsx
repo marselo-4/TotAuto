@@ -68,7 +68,7 @@ export default async function AdminVehiclesPage({ searchParams }: { searchParams
                     {v.featured && <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-accent">Destacado</span>}
                     {v.availability === "on_demand" && (
                       <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wider text-fg-muted">
-                        Bajo pedido · {v.origin_country ?? "DE"}
+                        A la carta · {v.origin_country ?? "DE"}
                       </span>
                     )}
                     {v.vehicle_sources?.source_url && (

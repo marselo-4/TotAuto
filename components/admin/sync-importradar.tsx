@@ -15,7 +15,7 @@ export function SyncImportRadarButton() {
         disabled={pending}
         onClick={() => start(async () => setState(await syncImportRadar()))}
         className="rounded-sm border border-line-strong px-5 py-2.5 btn-label hover:border-fg disabled:opacity-60"
-        title="Trae las oportunidades en seguimiento de ImportRadar como borradores bajo pedido"
+        title="Trae las oportunidades en seguimiento de ImportRadar como borradores disponibles a la carta"
       >
         {pending ? "Sincronizando…" : "Traer de ImportRadar"}
       </button>

@@ -948,7 +948,7 @@
       "availability": "Disponibilitat",
       "anyAvailability": "Tots",
       "inStock": "En estoc (Tàrrega)",
-      "onDemand": "Sota comanda"
+      "onDemand": "Disponibles a la carta"
     },
     "sort": {
       "featured": "Destacats",
@@ -957,7 +957,7 @@
       "year_desc": "Més nous",
       "km_asc": "Menys quilòmetres"
     },
-    "onDemand": "Sota comanda · Alemanya",
+    "onDemand": "Disponible a la carta",
     "onDemandPrice": "Posat a Tàrrega · 4–6 setmanes",
     "stockPhoto": "Imatge orientativa",
     "emptyFilteredTitle": "Cap cotxe amb aquests filtres.",
@@ -1003,9 +1003,9 @@
     },
     "importHint": "Una altra versió, color o quilometratge?",
     "importHintCta": "Te'l portem a la carta",
-    "whatsappMessageOnDemand": "Hola, m'interessa encarregar el {title} ({year}) que teniu sota comanda.",
+    "whatsappMessageOnDemand": "Hola, m'interessa encarregar el {title} ({year}) que teniu disponible a la carta.",
     "onDemand": {
-      "badge": "Sota comanda",
+      "badge": "Disponible a la carta",
       "price": "Preu final posat a Tàrrega, matriculat i amb la documentació al dia.",
       "title": "A punt per portar d'Alemanya.",
       "text": "Aquesta unitat és a Alemanya i l'hem verificada. Si l'encarregues, la comprem, la portem i la matriculem al teu nom.",
@@ -1017,8 +1017,8 @@
       "note": "Disponibilitat subjecta a confirmació: la unitat es pot vendre a origen abans de l'encàrrec."
     },
     "metaTitle": "{title} en venda",
-    "metaTitleOnDemand": "{title} d'importació, sota comanda",
-    "metaDescriptionOnDemand": "{title}, {km}, per {price} posat a Tàrrega i matriculat. Unitat verificada a l'origen que Tot Auto importa sota comanda en 4 a 6 setmanes.",
+    "metaTitleOnDemand": "{title} d'importació, disponible a la carta",
+    "metaDescriptionOnDemand": "{title}, {km}, per {price} posat a Tàrrega i matriculat. Unitat verificada a l'origen i disponible a la carta: Tot Auto la importa en 4 a 6 setmanes.",
     "askSubmit": "Preguntar per aquest cotxe",
     "ctaVisit": "Demanar cita per veure'l"
   },

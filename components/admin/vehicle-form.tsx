@@ -69,7 +69,7 @@ export function VehicleForm({ vehicle, source }: { vehicle?: Vehicle; source?: V
             <label className={labelCls} htmlFor="availability">Disponibilidad</label>
             <select id="availability" name="availability" defaultValue={v?.availability ?? "in_stock"} className={field}>
               <option value="in_stock">En el showroom</option>
-              <option value="on_demand">Bajo pedido (se trae de Alemania)</option>
+              <option value="on_demand">Disponible a la carta (se trae de Alemania)</option>
             </select>
           </div>
           {v?.source === "importradar" && (

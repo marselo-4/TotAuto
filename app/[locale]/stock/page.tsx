@@ -32,8 +32,9 @@ export default async function StockPage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const filters = parseStockFilters(await searchParams);
-  const [t, imp, common, vehicles, makes] = await Promise.all([
+  const [t, stock, imp, common, vehicles, makes] = await Promise.all([
     getTranslations("pages.stock"),
+    getTranslations("stock"),
     getTranslations("pages.import"),
     getTranslations("common"),
     listVehicles(filters),
@@ -71,12 +72,12 @@ export default async function StockPage({ params, searchParams }: Props) {
           // Filtros sin resultados: no es que no haya stock, es que no encaja
           <div className="mt-8 grid gap-6 rounded-card border border-line bg-bg-elev p-7 md:grid-cols-2 md:items-center md:p-10">
             <div>
-              <p className="font-display text-2xl md:text-3xl">{t("emptyFilteredTitle")}</p>
-              <p className="mt-3 max-w-md text-fg-muted">{t("emptyFilteredText")}</p>
+              <p className="font-display text-2xl md:text-3xl">{stock("emptyFilteredTitle")}</p>
+              <p className="mt-3 max-w-md text-fg-muted">{stock("emptyFilteredText")}</p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">
               <Link href="/stock" scroll={false} className="btn btn-secondary">
-                {t("filters.clear")}
+                {stock("filters.clear")}
               </Link>
               <Link href="/importacion" className="btn btn-primary">
                 {t("importCard.cta")}
