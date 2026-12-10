@@ -18,6 +18,7 @@ export const inauguration = {
     { make: "Ferrari", model: "F8" },
     { make: "BMW", model: "M3 Competition" },
     { make: "Ferrari", model: "458 Italia" },
+    { make: "Porsche", model: "911 GT3 RS Weissach" },
   ],
   /** Invitados aún por confirmar: salen como huecos «Por confirmar». */
   guestCarsPending: 1,
