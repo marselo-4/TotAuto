@@ -5,7 +5,7 @@
 export const inauguration = {
   date: null as string | null,
   /** Apuntados que no están en la tabla `waitlist` (invitados de palabra): se suman al recuento. */
-  baseSignups: 20,
+  baseSignups: 30,
   /** Banner temporal en la home que lleva a /inauguracion. Poner a false para retirarlo. */
   homeBanner: true,
   /**
