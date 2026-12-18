@@ -18,11 +18,8 @@ export const inauguration = {
     { make: "Ferrari", model: "F8" },
     { make: "BMW", model: "M3 Competition" },
     { make: "Ferrari", model: "458 Italia" },
-<<<<<<< HEAD
     { make: "Porsche", model: "911 GT3 RS Weissach" },
-=======
     { make: "Aston Martin", model: "DBX" },
->>>>>>> 4d18431 (Inauguración: fecha 18/12 a las 18h, Aston Martin DBX entre los invitados y lista cerrada)
   ],
   /** Invitados aún por confirmar: salen como huecos «Por confirmar». Lista cerrada: 0. */
   guestCarsPending: 0,
