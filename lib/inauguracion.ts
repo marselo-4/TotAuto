@@ -3,7 +3,7 @@
  * `date`: fecha ISO («2027-02-14T18:00:00+01:00») cuando esté cerrada; con null la página dice «por anunciar».
  */
 export const inauguration = {
-  date: null as string | null,
+  date: "2026-12-18T18:00:00+01:00" as string | null,
   /** Apuntados que no están en la tabla `waitlist` (invitados de palabra): se suman al recuento. */
   baseSignups: 30,
   /** Banner temporal en la home que lleva a /inauguracion. Poner a false para retirarlo. */
@@ -18,10 +18,14 @@ export const inauguration = {
     { make: "Ferrari", model: "F8" },
     { make: "BMW", model: "M3 Competition" },
     { make: "Ferrari", model: "458 Italia" },
+<<<<<<< HEAD
     { make: "Porsche", model: "911 GT3 RS Weissach" },
+=======
+    { make: "Aston Martin", model: "DBX" },
+>>>>>>> 4d18431 (Inauguración: fecha 18/12 a las 18h, Aston Martin DBX entre los invitados y lista cerrada)
   ],
-  /** Invitados aún por confirmar: salen como huecos «Por confirmar». */
-  guestCarsPending: 1,
+  /** Invitados aún por confirmar: salen como huecos «Por confirmar». Lista cerrada: 0. */
+  guestCarsPending: 0,
 } as const;
 
 /**

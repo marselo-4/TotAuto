@@ -57,7 +57,7 @@ export default async function InauguracionPage({ params }: Props) {
   const [tableCount, cars] = await Promise.all([tableSignups(), lineupCars()]);
 
   const dateText = inauguration.date
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "Europe/Madrid" }).format(new Date(inauguration.date))
+    ? new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Madrid" }).format(new Date(inauguration.date))
     : t("facts.dateTbc");
   const facts = [
     { label: t("facts.date"), value: dateText },
