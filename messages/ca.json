@@ -803,8 +803,17 @@
       }
     },
     "inauguration": {
+      "thanks": {
+        "eyebrow": "Inauguració · Showroom Tàrrega",
+        "title": "Moltes gràcies a tots per venir.",
+        "statValue": "+600",
+        "statLabel": "assistents",
+        "aftermovie": "Pròximament publicarem l'aftermovie.",
+        "cta": "Veure el stock",
+        "ctaPlace": "Com arribar"
+      },
       "metaTitle": "Inauguració del showroom a Tàrrega",
-      "metaDescription": "Tot Auto inaugura el seu showroom d'esportius a l'Av. Raval del Carme 79, Tàrrega. Apunta-t'hi per rebre la data i la teva invitació, i mira el lineup de cotxes.",
+      "metaDescription": "Gràcies a tothom per venir a la inauguració del showroom de Tot Auto a Tàrrega. Més de 600 assistents.",
       "hero": {
         "eyebrow": "Inauguració · Showroom Tàrrega",
         "title": "Obrim portes.",
