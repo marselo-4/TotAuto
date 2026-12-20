@@ -7,7 +7,7 @@ export const inauguration = {
   /** Apuntados que no están en la tabla `waitlist` (invitados de palabra): se suman al recuento. */
   baseSignups: 30,
   /** Banner temporal en la home que lleva a /inauguracion. Poner a false para retirarlo. */
-  homeBanner: true,
+  homeBanner: false,
   /**
    * Coches invitados (exterior del showroom). No tienen ficha ni datos: solo marca y modelo.
    * Lista cerrada por Tot Auto: no hay sitio para que los asistentes traigan el suyo.
