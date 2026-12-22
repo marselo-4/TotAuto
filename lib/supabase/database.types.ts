@@ -12,7 +12,9 @@ export type Database = {
     Tables: {
       leads: {
         Row: {
+          assigned_to: string | null;
           created_at: string;
+          status: Database["public"]["Enums"]["lead_status"];
           email: string | null;
           extra: Json;
           id: string;
@@ -25,7 +27,9 @@ export type Database = {
           vehicle_id: string | null;
         };
         Insert: {
+          assigned_to?: string | null;
           created_at?: string;
+          status?: Database["public"]["Enums"]["lead_status"];
           email?: string | null;
           extra?: Json;
           id?: string;
@@ -38,7 +42,9 @@ export type Database = {
           vehicle_id?: string | null;
         };
         Update: {
+          assigned_to?: string | null;
           created_at?: string;
+          status?: Database["public"]["Enums"]["lead_status"];
           email?: string | null;
           extra?: Json;
           id?: string;
@@ -51,6 +57,13 @@ export type Database = {
           vehicle_id?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: "leads_assigned_to_fkey";
+            columns: ["assigned_to"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "leads_vehicle_id_fkey";
             columns: ["vehicle_id"];
@@ -306,6 +319,7 @@ export type Database = {
     Enums: {
       fuel_type: "gasolina" | "diesel" | "hibrido" | "hibrido_enchufable" | "electrico";
       gearbox_type: "manual" | "automatico";
+      lead_status: "pendiente" | "en_conversacion" | "visita" | "pedido" | "transporte" | "matriculacion" | "entregado" | "descartado";
       lead_type: "vehicle" | "import" | "sell" | "contact";
       user_role: "admin" | "seller";
       vehicle_availability: "in_stock" | "on_demand";
@@ -325,6 +339,7 @@ export const Constants = {
     Enums: {
       fuel_type: ["gasolina", "diesel", "hibrido", "hibrido_enchufable", "electrico"],
       gearbox_type: ["manual", "automatico"],
+      lead_status: ["pendiente", "en_conversacion", "visita", "pedido", "transporte", "matriculacion", "entregado", "descartado"],
       lead_type: ["vehicle", "import", "sell", "contact"],
       user_role: ["admin", "seller"],
       vehicle_availability: ["in_stock", "on_demand"],

@@ -155,6 +155,25 @@ export async function deleteVehicle(id: string) {
   redirect("/admin");
 }
 
+/* ---------- Leads ---------- */
+
+async function updateLead(id: string, patch: { status?: (typeof Constants.public.Enums.lead_status)[number]; assigned_to?: string | null }) {
+  const supabase = await createClient();
+  // RLS decide: el admin cualquiera, el resto solo los suyos. Si no deja, no devuelve filas.
+  const { data, error } = await supabase.from("leads").update(patch).eq("id", z.string().uuid().parse(id)).select("id");
+  if (error) throw new Error(error.message);
+  if (!data.length) throw new Error("No tienes permiso para cambiar este lead.");
+  revalidatePath("/admin/leads");
+}
+
+export async function setLeadStatus(id: string, status: (typeof Constants.public.Enums.lead_status)[number]) {
+  await updateLead(id, { status: z.enum(Constants.public.Enums.lead_status).parse(status) });
+}
+
+export async function assignLead(id: string, userId: string | null) {
+  await updateLead(id, { assigned_to: z.string().uuid().nullable().parse(userId) });
+}
+
 /* ---------- ImportRadar ---------- */
 
 export type SyncState = { result?: SyncResult; error?: string } | undefined;

@@ -25,7 +25,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
             </Link>
             <nav className="flex items-center gap-4 text-sm text-fg-muted">
               <Link href="/admin" className="hover:text-fg">Coches</Link>
-              {isAdmin && <Link href="/admin/leads" className="hover:text-fg">Leads</Link>}
+              <Link href="/admin/leads" className="hover:text-fg">Leads</Link>
               {/* Descarga de archivo (route handler), no una página: enlace nativo a propósito */}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href="/admin/export" className="hover:text-fg">Exportar CSV</a>

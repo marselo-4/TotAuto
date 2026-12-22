@@ -6,7 +6,7 @@ _F2, 22/10/2026. Solo en castellano. Acceso con usuario y contraseña de Supabas
 - **Coches** (`/admin`): lista con filtros por estado (borrador, disponible, reservado, vendido), cambio de estado en línea, enlace a la ficha pública. Un `seller` ve solo sus coches; el `admin` los ve todos (lo decide RLS, no el código).
 - **Nuevo coche** (`/admin/vehicles/new`): se crea como borrador y pasa a la pantalla de fotos. El slug se genera solo (`marca-modelo-año`, con sufijo si repite).
 - **Editar** (`/admin/vehicles/[id]`): fotos (subida múltiple, se convierten a WebP de 2000 px en el navegador, orden con flechas, portada, borrar) y todos los datos. Borrar coche elimina también sus fotos del bucket.
-- **Leads** (`/admin/leads`, solo admin): mensajes de la web con tipo, coche, campos extra y si llegaron a HubSpot.
+- **Leads** (`/admin/leads`): mensajes de la web con tipo, coche, campos extra y si llegaron a HubSpot. Cada lead tiene un **estado** (pendiente, en conversación, visita, pedido, transporte, matriculación, entregado, descartado) y un **usuario asignado**, ambos en desplegable. El admin ve todos y es el único que asigna; el resto ve solo los suyos y puede cambiarles el estado (lo decide RLS). Filtros por estado, asignado, tipo y texto (nombre, teléfono, email o mensaje).
 - **Exportar CSV** (`/admin/export`): descarga con todos los campos y las URLs de las fotos separadas por `|`, separador `;` y BOM para que Excel lo abra bien. Base para subir a coches.net / AutoScout24 / Wallapop.
 
 ## Cómo funciona
@@ -21,4 +21,3 @@ _F2, 22/10/2026. Solo en castellano. Acceso con usuario y contraseña de Supabas
 ## Pendiente / ideas
 - Arrastrar y soltar para reordenar fotos (hoy, flechas).
 - Edición de perfil (nombre, empresa) desde el panel.
-- Marcar leads como atendidos.
