@@ -36,16 +36,22 @@ export default async function ShowroomPage({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: t("metaTitle"), path: "/showroom" }])} />
       <PageIntro eyebrow="Showroom · Tàrrega" title={t("title")} lead={t("lead")} />
 
-      {/* Obra: acabando los últimos detalles (sin renders del local hasta que abra).
-          El gesto de la página: la foto se aleja dentro de su marco al bajar. */}
-      <section className="container-x pb-24">
+      {/* El local. El gesto de la página: la foto principal se aleja dentro de su marco al bajar. */}
+      <section className="container-x">
         <Reveal className="relative isolate aspect-[4/3] overflow-hidden rounded-card sm:aspect-[16/10] md:aspect-[21/9]">
           <HeroBackdrop>
-            <Image src="/img/stock/showroom-obras.jpg" alt={t("imageAlt")} fill priority sizes="100vw" className="object-cover" />
+            <Image src="/img/local/sala-trasera.jpg" alt={t("imageAlt")} fill priority sizes="100vw" className="object-cover" />
           </HeroBackdrop>
           <span className="absolute left-4 top-4 rounded-sm bg-accent px-2.5 py-1 tag text-accent-ink">
             {t("badge")}
           </span>
+        </Reveal>
+        <Reveal as="ul" stagger={0.1} className="mt-3 grid gap-3 md:mt-5 md:grid-cols-3 md:gap-5">
+          {(["mesa", "entrada", "columnas"] as const).map((photo) => (
+            <li key={photo} className="relative aspect-[4/3] overflow-hidden rounded-card">
+              <Image src={`/img/local/${photo}.jpg`} alt={t(`gallery.${photo}`)} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+            </li>
+          ))}
         </Reveal>
       </section>
 
@@ -94,7 +100,7 @@ export default async function ShowroomPage({ params }: Props) {
         </Reveal>
       </section>
 
-      {/* Mientras tanto */}
+      {/* A distancia */}
       <section className="border-t border-line bg-bg-elev">
         <div className="container-x py-24 md:py-32">
           <Reveal className="flex flex-wrap items-end justify-between gap-8">

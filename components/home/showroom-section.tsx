@@ -7,9 +7,7 @@ import { SplitReveal } from "@/components/ui/split-reveal";
 import { site } from "@/lib/site";
 
 /**
- * Showroom en obras: mientras terminamos el lavado de cara no se enseñan renders del local, solo un aviso
- * de «acabando los últimos detalles» que devuelve al stock y al contacto. Cuando abra, se recupera
- * la versión con fotos del local (historial de git).
+ * El local: foto real de la sala, con enlaces al stock y al contacto.
  * Gesto de la sección: la foto llega tumbada y se endereza con el scroll (PerspectiveReveal).
  */
 export function ShowroomSection() {
@@ -38,7 +36,7 @@ export function ShowroomSection() {
       </div>
 
       <PerspectiveReveal className="relative mt-12 aspect-[4/3] overflow-hidden rounded-card border border-line bg-bg-elev sm:aspect-[16/9] md:mt-16 lg:aspect-[21/9]">
-        <Image src="/img/stock/showroom-obras.jpg" alt={t("imageAlt")} fill sizes="(min-width: 1440px) 1344px, 100vw" className="object-cover" />
+        <Image src="/img/local/sala-trasera.jpg" alt={t("imageAlt")} fill sizes="(min-width: 1440px) 1344px, 100vw" className="object-cover" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
         <span className="absolute left-4 top-4 rounded-sm bg-accent px-2.5 py-1 tag text-accent-ink md:left-6 md:top-6">
           {t("badge")}

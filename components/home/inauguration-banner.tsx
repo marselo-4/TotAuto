@@ -28,7 +28,7 @@ export async function InaugurationBanner() {
           >
             {/* Fondo: el coche bajo la funda, muy tenue, que se acerca al pasar el ratón */}
             <Image
-              src="/img/stock/showroom-obras.jpg"
+              src="/img/local/sala-trasera.jpg"
               alt=""
               fill
               sizes="(min-width: 1440px) 1344px, 100vw"

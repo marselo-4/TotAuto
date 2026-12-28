@@ -102,10 +102,10 @@
     },
     "showroom": {
       "eyebrow": "El showroom",
-      "badge": "Próximamente",
-      "title": "Acabando los últimos detalles.",
-      "lead": "Estamos dando los últimos retoques al nuevo aspecto del local de Av. Raval del Carme 79, en Tàrrega. Mientras tanto, el stock y la importación siguen en marcha: escríbenos y te enseñamos cualquier coche.",
-      "imageAlt": "Coche cubierto con una funda en un local a oscuras",
+      "badge": "Visitas con cita",
+      "title": "Ven a verlos en persona.",
+      "lead": "Nuestro showroom está en Av. Raval del Carme 79, en Tàrrega. Pide cita y ve los coches con calma, sin esperas.",
+      "imageAlt": "Sala del showroom de Tot Auto con varios coches expuestos",
       "ctaStock": "Ver el stock",
       "ctaContact": "Hablar con nosotros"
     },
@@ -159,13 +159,13 @@
       "metaDescription": "Coches deportivos y de alta gama en venta en Tàrrega (Lleida): seleccionados uno a uno, con historial verificado y precio a la vista. Si no está, lo traemos a la carta."
     },
     "showroom": {
-      "title": "Acabando los últimos detalles",
-      "lead": "Estamos dando un lavado de cara al showroom de Av. Raval del Carme 79, en Tàrrega. Muy pronto podrás venir a ver los coches en persona; mientras tanto, seguimos vendiendo e importando como siempre.",
-      "badge": "Próximamente",
-      "imageAlt": "Coche cubierto con una funda en un local a oscuras",
+      "title": "El showroom",
+      "lead": "Av. Raval del Carme 79, Tàrrega. Un espacio luminoso para ver cada coche de cerca y sin prisa, con cita previa.",
+      "badge": "Visitas con cita",
+      "imageAlt": "Sala del showroom de Tot Auto con varios coches expuestos",
       "meanwhile": {
-        "eyebrow": "Mientras tanto",
-        "title": "El stock y la importación no esperan.",
+        "eyebrow": "A distancia",
+        "title": "¿Te queda lejos?",
         "text": "Te enviamos fotos y vídeo de cualquier coche, resolvemos dudas por WhatsApp o teléfono y, si quieres verlo en persona, quedamos con cita.",
         "ctaStock": "Ver el stock",
         "ctaImport": "Importación a medida"
@@ -182,7 +182,12 @@
         "visitsText": "Con cita previa, según disponibilidad"
       },
       "metaTitle": "Showroom de coches deportivos en Tàrrega",
-      "metaDescription": "Tot Auto está acabando los últimos detalles de su showroom en Av. Raval del Carme 79, Tàrrega (Lleida). Mientras tanto, stock e importación a medida con cita previa."
+      "metaDescription": "Visita el showroom de Tot Auto en Av. Raval del Carme 79, Tàrrega (Lleida): coches deportivos y de alta gama expuestos. Visitas con cita previa.",
+      "gallery": {
+        "mesa": "Mesa de atención junto a los coches expuestos",
+        "entrada": "Deportivo gris junto al rótulo de Tot Auto",
+        "columnas": "Zona de atención entre columnas, con el rótulo de Tot Auto al fondo"
+      }
     },
     "import": {
       "eyebrow": "Coches a la carta · Importación a medida",
@@ -518,7 +523,7 @@
       "eyebrow": "Desde 1986",
       "title": "Cuarenta años en el motor.",
       "lead": "Un nombre de confianza en Lleida desde 1986. Más de 250 concesionarios han sido clientes.",
-      "imageAlt": "Interior de un coche de alta gama",
+      "imageAlt": "Mesa de atención y coches en el showroom de Tot Auto",
       "story": {
         "p1": "Tot Auto nació en Tàrrega en 1986 como especialista en equipamiento y accesorios para el automóvil. Durante cuatro décadas hemos trabajado con los concesionarios y talleres de toda la provincia: más de 250 empresas del motor han confiado en nosotros.",
         "p2": "Ese oficio, el de saber qué coche está bien y cuál no, es el que hoy ponemos al servicio de un showroom distinto: pocos coches, elegidos uno a uno, verificados y presentados como lo que son.",

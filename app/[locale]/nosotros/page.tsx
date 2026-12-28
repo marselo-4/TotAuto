@@ -49,7 +49,7 @@ export default async function AboutPage({ params }: Props) {
         {/* El gesto de la página: la foto llega tumbada y se endereza con el scroll */}
         <PerspectiveReveal className="md:col-span-5">
           <div className="relative aspect-[4/3] overflow-hidden rounded-card md:aspect-[4/5]">
-            <Image src="/img/stock/nosotros.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_35%]" />
+            <Image src="/img/local/mesa.jpg" alt={t("imageAlt")} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[28%_50%]" />
           </div>
         </PerspectiveReveal>
       </section>

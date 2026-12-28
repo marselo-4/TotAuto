@@ -30,7 +30,7 @@ export default async function InauguracionPage({ params }: Props) {
 
       <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
         <HeroBackdrop>
-          <Image src="/img/stock/showroom-obras.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
+          <Image src="/img/local/sala-trasera.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
         </HeroBackdrop>
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/75 to-bg/30" />
         <div className="absolute inset-0 bg-gradient-to-r from-bg/80 to-transparent" />

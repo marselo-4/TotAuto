@@ -114,7 +114,7 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
         {/* La foto se aleja al bajar (parallax ligado al scroll); es el único gesto del hero */}
         <HeroBackdrop>
           <Image
-            src="/img/stock/hero.jpg"
+            src="/img/local/sala-principal.jpg"
             alt=""
             fill
             priority
@@ -122,7 +122,7 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
             className="object-cover object-[50%_35%]"
           />
         </HeroBackdrop>
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/65 to-bg/20" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/10" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg/70 to-transparent" />
         <HeroIntro copy={copy} makes={makes} />
         <p aria-hidden className="eyebrow absolute bottom-8 right-[var(--gutter)] hidden lg:block">
@@ -137,7 +137,7 @@ export function ShowroomHero({ copy, makes = [] }: { copy: HeroCopy; makes?: str
     <section ref={section} className="relative" style={{ height: "400svh" }}>
       <div className="sticky top-0 h-svh overflow-hidden">
         {/* Póster debajo mientras carga el canvas */}
-        <Image src="/img/stock/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" />
+        <Image src="/img/local/sala-principal.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-40" />
         {ready && <ShowroomScene progress={progress} quality={mode === "3d-high" ? "high" : "low"} active={active} />}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-bg/30" />
 
