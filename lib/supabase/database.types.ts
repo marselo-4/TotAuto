@@ -80,6 +80,7 @@ export type Database = {
           full_name: string;
           id: string;
           role: Database["public"]["Enums"]["user_role"];
+          team: boolean;
         };
         Insert: {
           company?: string | null;
@@ -87,6 +88,7 @@ export type Database = {
           full_name?: string;
           id: string;
           role?: Database["public"]["Enums"]["user_role"];
+          team?: boolean;
         };
         Update: {
           company?: string | null;
@@ -94,6 +96,7 @@ export type Database = {
           full_name?: string;
           id?: string;
           role?: Database["public"]["Enums"]["user_role"];
+          team?: boolean;
         };
         Relationships: [];
       };

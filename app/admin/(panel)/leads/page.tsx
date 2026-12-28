@@ -12,7 +12,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Usuarios a los que asignar. Si un perfil no tiene nombre se muestra la parte local de su email. */
 async function listAssignees(supabase: Awaited<ReturnType<typeof createClient>>): Promise<Assignee[]> {
-  const { data: profiles, error } = await supabase.from("profiles").select("id, full_name").order("created_at");
+  // RLS solo deja ver el propio perfil a quien no es admin: los nombres del equipo se leen en el servidor
+  const db = process.env.SUPABASE_SECRET_KEY ? createAdminClient() : supabase;
+  const { data: profiles, error } = await db.from("profiles").select("id, full_name").eq("team", true).order("created_at");
   if (error) throw new Error(error.message);
   const emails = new Map<string, string>();
   if (profiles.some((p) => !p.full_name) && process.env.SUPABASE_SECRET_KEY) {
@@ -51,7 +53,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const [{ data, error }, { data: all }, assignees] = await Promise.all([
     query,
     supabase.from("leads").select("status"),
-    isAdmin ? listAssignees(supabase) : undefined,
+    listAssignees(supabase),
   ]);
   if (error) throw new Error(error.message);
   const leads = data ?? [];
@@ -63,13 +65,13 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
       <div className="mb-6">
         <h1 className="display text-4xl">Leads</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          {isAdmin ? "Mensajes recibidos desde la web." : "Los leads que tienes asignados."} {filtered ? `${leads.length} con estos filtros.` : "Los últimos 200."}
+          Mensajes recibidos desde la web. {filtered ? `${leads.length} con estos filtros.` : "Los últimos 200."}
         </p>
       </div>
       <LeadFilters values={{ estado: estado ?? "", asignado, tipo: tipo ?? "", q }} counts={counts} assignees={assignees} />
       {leads.length === 0 ? (
         <p className="text-fg-muted">
-          {filtered ? "Ningún lead coincide con estos filtros." : isAdmin ? "Todavía no ha llegado ningún mensaje." : "Todavía no tienes leads asignados."}
+          {filtered ? "Ningún lead coincide con estos filtros." : "Todavía no ha llegado ningún mensaje."}
         </p>
       ) : (
         <ul className="grid gap-3">
@@ -105,8 +107,13 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                   </dl>
                 )}
                 {l.message && <p className="mt-3 whitespace-pre-line text-sm text-fg-muted">{l.message}</p>}
-                <div className="mt-3 border-t border-line pt-3">
-                  <LeadControls id={l.id} status={l.status} assignedTo={l.assigned_to} assignees={assignees} />
+                <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line pt-3">
+                  <LeadControls id={l.id} status={l.status} assignedTo={l.assigned_to} assignees={isAdmin ? assignees : undefined} canEdit={isAdmin || l.assigned_to === user?.id} />
+                  {!isAdmin && (
+                    <span className="text-xs text-fg-muted">
+                      {l.assigned_to ? `Asignado a ${assignees.find((a) => a.id === l.assigned_to)?.name ?? "otro usuario"}` : "Sin asignar"}
+                    </span>
+                  )}
                 </div>
               </li>
             );

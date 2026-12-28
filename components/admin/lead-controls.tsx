@@ -19,14 +19,14 @@ const TONE: Record<LeadStatus, string> = {
 
 const SELECT = "rounded-full border bg-bg px-3 py-1.5 text-xs outline-none disabled:opacity-60";
 
-/** Estado y responsable de un lead. Sin `assignees` (usuario no admin) solo se cambia el estado. */
-export function LeadControls({ id, status, assignedTo, assignees }: { id: string; status: LeadStatus; assignedTo: string | null; assignees?: Assignee[] }) {
+/** Estado y responsable de un lead. Sin `assignees` (usuario no admin) no se puede reasignar; sin `canEdit`, solo lectura. */
+export function LeadControls({ id, status, assignedTo, assignees, canEdit }: { id: string; status: LeadStatus; assignedTo: string | null; assignees?: Assignee[]; canEdit: boolean }) {
   const [pending, start] = useTransition();
   return (
     <div className="flex flex-wrap items-center gap-2">
       <select
         value={status}
-        disabled={pending}
+        disabled={pending || !canEdit}
         onChange={(e) => start(() => setLeadStatus(id, e.target.value as LeadStatus))}
         className={`${SELECT} ${TONE[status]}`}
         aria-label="Estado del lead"
