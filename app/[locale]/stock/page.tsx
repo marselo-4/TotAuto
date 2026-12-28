@@ -124,6 +124,12 @@ export default async function StockPage({ params, searchParams }: Props) {
             </li>
           </ul>
         )}
+        <p className="mt-8 text-fg-muted">
+          {t("wallapopText")}{" "}
+          <a href={site.wallapop} target="_blank" rel="noopener" className="group text-fg underline-offset-4 hover:underline">
+            {t("wallapopCta")} <span aria-hidden="true" className="inline-block text-accent transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
+        </p>
       </section>
 
       {/* Lo que vende el negocio además del stock: importación a medida y compra de coches */}

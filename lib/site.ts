@@ -16,6 +16,8 @@ export const site = {
     lat: 41.651,
     lng: 1.143882,
   },
+  // Perfil de Wallapop donde también se publican los coches en stock
+  wallapop: "https://es.wallapop.com/user/carlosm-483708023",
   gaId: "G-XNEZEZPD5L",
 } as const;
 

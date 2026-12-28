@@ -27,6 +27,7 @@ export function SiteFooter() {
         <ul className="grid gap-2 text-sm text-fg-muted">
           <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-fg">{site.phone}</a></li>
           <li><a href={`mailto:${site.email}`} className="hover:text-fg">{site.email}</a></li>
+          <li><a href={site.wallapop} target="_blank" rel="noopener" className="hover:text-fg">Wallapop</a></li>
           <li className="pt-2"><Link href="/legal/aviso-legal" className="hover:text-fg">{t("legalNotice")}</Link></li>
           <li><Link href="/legal/privacidad" className="hover:text-fg">{t("privacy")}</Link></li>
           <li><Link href="/legal/cookies" className="hover:text-fg">{t("cookies")}</Link> · <CookieSettingsLink className="hover:text-fg" /></li>
